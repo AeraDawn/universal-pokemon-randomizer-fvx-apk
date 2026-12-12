@@ -36,6 +36,7 @@ android {
         targetSdk = 35
         versionCode = randomizerVersionId
         versionName = "$randomizerVersionName-android"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
@@ -93,4 +94,8 @@ base {
 dependencies {
     implementation(project(":core"))
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs_nio:2.1.3")
+
+    // only for the on-device tests (src/androidTest); the app itself uses no libraries
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }

@@ -11,6 +11,11 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
+lint {
+    // same checks as the app's lint configuration, which also checks this module
+    checkOnly += setOf("NewApi", "InlinedApi", "InvalidPackage")
+}
+
 tasks.withType<JavaCompile>().configureEach {
     options.release.set(17)
     options.encoding = "UTF-8"

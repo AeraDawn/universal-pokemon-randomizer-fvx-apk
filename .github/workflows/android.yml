@@ -2,6 +2,8 @@
 # Before that it runs the tests: the desktop project's unit tests, and the Android build's own tests
 # (the compatibility layer against real java.awt/javax.imageio, and the desktop tests run against
 # the Android build of the randomizer core). Lint checks the code for Android API levels.
+# Then the on-device tests run in Android emulators (the oldest supported and a current Android),
+# and only if everything passed is the APK published as a release.
 name: Android APK
 
 on:
@@ -69,27 +71,6 @@ jobs:
           path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
 
-      - name: Publish APK as a release
-        if: github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          apk=$(ls android/app/build/outputs/apk/release/*.apk)
-          version=$(sed -nE 's/.*LATEST = new Version\([0-9]+, "([^"]+)".*/\1/p' random/src/main/java/com/uprfvx/random/Version.java)
-          tag="android-${GITHUB_REF_NAME}"
-          title="Android APK (${version}, ${GITHUB_REF_NAME} branch)"
-          notes="Universal Pokemon Randomizer FVX ${version} for Android, built from ${GITHUB_SHA::7} on the ${GITHUB_REF_NAME} branch. Generations 1-6. See android/README.md."
-          if gh release view "$tag" >/dev/null 2>&1; then
-            gh release edit "$tag" --title "$title" --notes "$notes" --prerelease --target "$GITHUB_SHA"
-            gh release upload "$tag" "$apk" --clobber
-          else
-            gh release create "$tag" "$apk" --title "$title" --notes "$notes" --prerelease --target "$GITHUB_SHA"
-          fi
-          # keep only the newest APK on the release
-          for old in $(gh release view "$tag" --json assets -q '.assets[].name'); do
-            [ "$old" = "$(basename "$apk")" ] || gh release delete-asset "$tag" "$old" -y
-          done
-
       # Temporary, while setting up the Android build: copies the build logs to the "ci-logs"
       # branch, so they can be read without signing in to GitHub.
       - name: Publish build logs
@@ -110,3 +91,100 @@ jobs:
           git add -A
           git commit -qm "CI logs for ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-logs
+
+  device-tests:
+    needs: apk
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api-level: 26   # Android 8.0, the oldest version the app supports
+            target: default
+          - api-level: 35   # Android 15
+            target: google_apis
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: On-device tests (Android API ${{ matrix.api-level }})
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          working-directory: android
+          script: ./gradlew :app:connectedDebugAndroidTest --stacktrace > ../device-tests.log 2>&1 || (tail -n 200 ../device-tests.log; exit 1)
+
+      - name: Device test summary
+        if: always()
+        run: python3 .github/scripts/junit_summary.py "On-device tests, Android API ${{ matrix.api-level }}" $(find android/app/build/outputs/androidTest-results -type d) >> "$GITHUB_STEP_SUMMARY"
+
+      # Temporary, while setting up the Android build (see the apk job).
+      - name: Publish test logs
+        if: always() && github.event_name == 'push'
+        run: |
+          mkdir -p /tmp/ci-logs
+          cp -f device-tests.log /tmp/ci-logs/ 2>/dev/null || true
+          cp -r android/app/build/outputs/androidTest-results /tmp/ci-logs/ 2>/dev/null || true
+          cd /tmp/ci-logs
+          git init -q -b ci-logs-api${{ matrix.api-level }}
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          echo "${GITHUB_SHA} ${GITHUB_REF_NAME} run ${GITHUB_RUN_ID}" > RUN.txt
+          git add -A
+          git commit -qm "CI logs for ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-logs-api${{ matrix.api-level }}
+
+  release:
+    needs: [apk, device-tests]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download APK
+        uses: actions/download-artifact@v4
+        with:
+          name: UPR-FVX-android-apk
+          path: android/app/build/outputs/apk/release
+
+      - name: Publish APK as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk=$(ls android/app/build/outputs/apk/release/*.apk)
+          version=$(sed -nE 's/.*LATEST = new Version\([0-9]+, "([^"]+)".*/\1/p' random/src/main/java/com/uprfvx/random/Version.java)
+          tag="android-${GITHUB_REF_NAME}"
+          title="Android APK (${version}, ${GITHUB_REF_NAME} branch)"
+          notes="Universal Pokemon Randomizer FVX ${version} for Android, built from ${GITHUB_SHA::7} on the ${GITHUB_REF_NAME} branch. Generations 1-6. See android/README.md."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release edit "$tag" --title "$title" --notes "$notes" --prerelease --target "$GITHUB_SHA"
+            gh release upload "$tag" "$apk" --clobber
+          else
+            gh release create "$tag" "$apk" --title "$title" --notes "$notes" --prerelease --target "$GITHUB_SHA"
+          fi
+          # keep only the newest APK on the release
+          for old in $(gh release view "$tag" --json assets -q '.assets[].name'); do
+            [ "$old" = "$(basename "$apk")" ] || gh release delete-asset "$tag" "$old" -y
+          done
+

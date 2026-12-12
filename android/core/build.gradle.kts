@@ -147,6 +147,11 @@ tasks.test {
     }
 }
 
+lint {
+    // same checks as the app's lint configuration, which also checks this module
+    checkOnly += setOf("NewApi", "InlinedApi", "InvalidPackage")
+}
+
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
     // the desktop code has plenty of warnings that don't matter here

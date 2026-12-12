@@ -124,7 +124,7 @@ public class MainActivity extends Activity {
         col.addView(button("Copy settings string", v -> copyToClipboard("UPR settings",
                 AppState.settings.toString()), false));
         col.addView(button("Reset to default settings", v -> {
-            AppState.settings = new Settings();
+            AppState.settings = AppState.defaultSettings();
             AppState.settingsSource = "default settings";
             refresh();
         }, false));
