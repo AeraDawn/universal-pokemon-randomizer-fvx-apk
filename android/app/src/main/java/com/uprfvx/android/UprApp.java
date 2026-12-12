@@ -4,6 +4,8 @@ import android.app.Application;
 import android.content.res.AssetManager;
 import android.util.Log;
 
+import com.uprfvx.romio.RootPath;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -26,6 +28,12 @@ public class UprApp extends Application {
         super.onCreate();
         File dataDir = new File(getFilesDir(), DATA_DIR);
         System.setProperty("uprfvx.dataDirectory", dataDir.getAbsolutePath());
+        // Where the core keeps the files it unpacks from DS/3DS games while working on them.
+        // By default that is the working directory, which isn't writable on Android; the core would
+        // then keep everything in memory instead of working like it does on the desktop.
+        AppState.romioTempDir = new File(getCacheDir(), "romio-tmp");
+        AppState.clearRomioTempDir();
+        RootPath.path = AppState.romioTempDir.getAbsolutePath() + File.separator;
         try {
             unpackData(dataDir);
         } catch (IOException e) {

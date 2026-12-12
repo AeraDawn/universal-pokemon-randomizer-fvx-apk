@@ -306,6 +306,7 @@ public class MainActivity extends Activity {
         String displayName = Files.displayName(getContentResolver(), uri, "rom");
         runInBackground("Loading " + displayName + "…", () -> {
             AppState.unloadRomHandler();
+            AppState.clearRomioTempDir();
             File dir = new File(getCacheDir(), "rom");
             Files.deleteRecursively(dir);
             if (!dir.mkdirs()) throw new RuntimeException("Could not create " + dir);
@@ -365,6 +366,7 @@ public class MainActivity extends Activity {
     private void reloadRomInBackground() {
         File romFile = AppState.romFile;
         AppState.unloadRomHandler();
+        AppState.clearRomioTempDir();
         if (romFile == null || !romFile.isFile()) return;
         RomOpener.Results results = AppState.ROM_OPENER.openRomFile(romFile);
         if (results.wasOpeningSuccessful()) {
@@ -518,56 +520,128 @@ public class MainActivity extends Activity {
         }
 
         runInBackground(AppState.text("GUI.savingText"), () -> {
-            // as RandomizerGUI.createSettingsFromState() and CliRandomizer do
-            settings.setRomName(rh.getROMName());
-            settings.tweakForRom(rh);
-
-            File outDir = new File(getCacheDir(), "out");
-            Files.deleteRecursively(outDir);
-            if (!outDir.mkdirs()) throw new RuntimeException("Could not create " + outDir);
-            File outFile = new File(outDir, Files.safeName(Files.baseName(outputName)) + "." + rh.getDefaultExtension());
-
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            PrintStream log;
             try {
-                log = new PrintStream(baos, false, "UTF-8");
-            } catch (java.io.UnsupportedEncodingException e) {
-                log = new PrintStream(baos);
-            }
-            GameRandomizer randomizer = new GameRandomizer(settings, cpg, rh, AppState.bundle(), false);
-            GameRandomizer.Results results = randomizer.randomize(outFile.getAbsolutePath(), log, seed);
-            log.close();
+                // as RandomizerGUI.createSettingsFromState() and CliRandomizer do
+                settings.setRomName(rh.getROMName());
+                settings.tweakForRom(rh);
 
-            if (results.wasSaveSuccessful()) {
-                try {
-                    Files.copyFileToUri(getContentResolver(), outFile, output);
-                } catch (Exception e) {
-                    throw new RuntimeException("The game was randomized, but could not be saved to " + outputName, e);
-                } finally {
-                    Files.deleteRecursively(outDir);
-                }
-                AppState.lastLog = baos.toByteArray();
-                AppState.lastOutputName = outputName;
-                String settingsString = settings.toString();
-                int checkValue = results.getCheckValue();
-                boolean logOk = results.wasLogSuccessful();
-                main.post(() -> showSuccess(outputName, seed, checkValue, settingsString, logOk));
-            } else {
+                File outDir = new File(getCacheDir(), "out");
                 Files.deleteRecursively(outDir);
-                Exception e = results.getException();
-                String message = e instanceof RandomizationException
-                        ? "The randomization failed: " + e.getMessage()
-                        : "The randomized game could not be saved.";
-                main.post(() -> showError("Randomization failed", message, e));
+                if (!outDir.mkdirs()) throw new RuntimeException("Could not create " + outDir);
+                File outFile = new File(outDir, Files.safeName(Files.baseName(outputName)) + "." + rh.getDefaultExtension());
+
+                ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                PrintStream log;
+                try {
+                    log = new PrintStream(baos, false, "UTF-8");
+                } catch (java.io.UnsupportedEncodingException e) {
+                    log = new PrintStream(baos);
+                }
+                GameRandomizer randomizer = new GameRandomizer(settings, cpg, rh, AppState.bundle(), false);
+                GameRandomizer.Results results = randomizer.randomize(outFile.getAbsolutePath(), log, seed);
+                log.close();
+
+                if (results.wasSaveSuccessful()) {
+                    long outputSize = outFile.length();
+                    long inputSize = AppState.romFile != null ? AppState.romFile.length() : -1;
+                    try {
+                        main.post(() -> status.setText("Checking the randomized game…"));
+                        String problem = checkOutput(outFile, rh);
+                        if (problem != null) {
+                            deleteDocument(output);
+                            main.post(() -> showError("Randomization failed",
+                                    "The randomized game was written, but it doesn't load correctly: " + problem
+                                            + "\n\nNothing was saved. Please report this, with the game and settings used.",
+                                    null));
+                            return;
+                        }
+                        main.post(() -> status.setText("Saving " + outputName + "…"));
+                        Files.copyFileToUri(getContentResolver(), outFile, output);
+                        long saved = Files.size(getContentResolver(), output);
+                        if (saved >= 0 && saved != outputSize) {
+                            throw new java.io.IOException("Only " + saved + " of " + outputSize
+                                    + " bytes ended up in the saved file.");
+                        }
+                    } catch (Exception e) {
+                        deleteDocument(output);
+                        throw new RuntimeException("The game was randomized, but could not be saved to " + outputName, e);
+                    } finally {
+                        Files.deleteRecursively(outDir);
+                    }
+                    AppState.lastLog = baos.toByteArray();
+                    AppState.lastOutputName = outputName;
+                    String settingsString = settings.toString();
+                    int checkValue = results.getCheckValue();
+                    boolean logOk = results.wasLogSuccessful();
+                    main.post(() -> showSuccess(outputName, seed, checkValue, settingsString, logOk,
+                            inputSize, outputSize));
+                } else {
+                    Files.deleteRecursively(outDir);
+                    deleteDocument(output);
+                    Exception e = results.getException();
+                    String message = e instanceof RandomizationException
+                            ? "The randomization failed: " + e.getMessage()
+                            : "The randomized game could not be saved.";
+                    main.post(() -> showError("Randomization failed", message, e));
+                }
+            } finally {
+                // the RomHandler has been changed by randomizing; load the game again for the next run
+                reloadRomInBackground();
             }
-            // the RomHandler has been changed by randomizing; load the game again for the next run
-            reloadRomInBackground();
         });
     }
 
-    private void showSuccess(String outputName, long seed, int checkValue, String settingsString, boolean logOk) {
+    /**
+     * Opens the randomized game again with the core's own ROM loader, as a check that it was
+     * written correctly. Returns null if it loads, otherwise what went wrong.
+     * (Skipped for 3DS games, which need too much memory to have two loaded at once.)
+     */
+    private static String checkOutput(File outFile, RomHandler original) {
+        if (original.generationOfPokemon() >= 6) return null;
+        RomOpener.Results check;
+        try {
+            check = AppState.ROM_OPENER.openRomFile(outFile);
+        } catch (Throwable t) {
+            return "reading it back failed (" + t + ")";
+        }
+        if (!check.wasOpeningSuccessful()) {
+            return "the randomizer doesn't recognize it any more (" + check.getFailType() + ")";
+        }
+        RomHandler rh = check.getRomHandler();
+        try {
+            if (!rh.getROMCode().equals(original.getROMCode())) {
+                return "it reads as a different game (" + rh.getROMCode() + ")";
+            }
+            return null;
+        } finally {
+            if (rh.getResourceLifetime() == RomHandler.ResourceLifetime.SAME_AS_ROMHANDLER) {
+                try {
+                    rh.closeResources();
+                } catch (Exception ignored) {
+                    // only a check
+                }
+            }
+        }
+    }
+
+    /** Removes a file the user picked for saving, when nothing (or nothing usable) went into it. */
+    private void deleteDocument(Uri uri) {
+        try {
+            android.provider.DocumentsContract.deleteDocument(getContentResolver(), uri);
+        } catch (Exception ignored) {
+            // the provider may not allow it; the file is then left empty
+        }
+    }
+
+    private static String megabytes(long bytes) {
+        return bytes < 0 ? "?" : String.format(java.util.Locale.ROOT, "%.1f MB", bytes / 1_000_000.0);
+    }
+
+    private void showSuccess(String outputName, long seed, int checkValue, String settingsString, boolean logOk,
+                             long inputSize, long outputSize) {
         if (isFinishing()) return;
-        String message = "Saved " + outputName + ".\n\nSeed: " + seed
+        String message = "Saved " + outputName + " (" + megabytes(outputSize) + "; the original game is "
+                + megabytes(inputSize) + ").\n\nSeed: " + seed
                 + "\nCheck value: " + String.format("%08X", checkValue)
                 + (logOk ? "" : "\n\nThe log could not be fully written.")
                 + "\n\n" + AppState.text("GUI.saveLogDialog.text");

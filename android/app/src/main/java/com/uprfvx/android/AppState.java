@@ -69,6 +69,17 @@ final class AppState {
                 .replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&").trim();
     }
 
+    /** The core's temporary folder (RootPath.path), set by UprApp. */
+    static File romioTempDir;
+
+    /** Empties the core's temporary folder; only call it when no RomHandler is loaded. */
+    static void clearRomioTempDir() {
+        if (romioTempDir == null) return;
+        Files.deleteRecursively(romioTempDir);
+        //noinspection ResultOfMethodCallIgnored
+        romioTempDir.mkdirs();
+    }
+
     static volatile boolean busy;
 
     static RomHandler romHandler;

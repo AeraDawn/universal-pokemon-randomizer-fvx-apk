@@ -59,6 +59,17 @@ public class OnDeviceTest {
     }
 
     @Test
+    public void coreTempFolderIsWritable() {
+        // the DS/3DS code unpacks game files to RootPath.path, as on the desktop
+        File tmp = new File(com.uprfvx.romio.RootPath.path);
+        assertTrue(tmp.getAbsolutePath(), tmp.getAbsolutePath().startsWith(app().getCacheDir().getAbsolutePath()));
+        File probe = new File(tmp, "tmp_probe");
+        assertTrue(probe.mkdir() || probe.isDirectory());
+        assertTrue(probe.canWrite());
+        Files.deleteRecursively(probe);
+    }
+
+    @Test
     public void customNamesCanBeRead() throws Exception {
         CustomNamesSet names = CustomNamesSet.readNamesFromFile();
         assertFalse(names.trainerNames().isEmpty());

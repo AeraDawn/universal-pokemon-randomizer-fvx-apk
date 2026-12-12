@@ -92,6 +92,18 @@ final class Files {
         }
     }
 
+    /** The size of a document in bytes, or -1 if the provider doesn't say. */
+    static long size(ContentResolver resolver, Uri uri) {
+        try (Cursor c = resolver.query(uri, new String[]{OpenableColumns.SIZE}, null, null, null)) {
+            if (c != null && c.moveToFirst() && !c.isNull(0)) {
+                return c.getLong(0);
+            }
+        } catch (RuntimeException ignored) {
+            // some providers don't support the query
+        }
+        return -1;
+    }
+
     static String baseName(String fileName) {
         int dot = fileName.lastIndexOf('.');
         return dot > 0 ? fileName.substring(0, dot) : fileName;
