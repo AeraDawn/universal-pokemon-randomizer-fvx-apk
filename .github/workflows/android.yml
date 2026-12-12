@@ -56,7 +56,7 @@ jobs:
         working-directory: android
         run: |
           set -o pipefail
-          ./gradlew :compat:test :core:test :app:lintRelease :app:assembleRelease --continue --stacktrace \
+          ./gradlew :compat:test :core:test :corelint:lintRelease :app:lintRelease :app:assembleRelease --continue --stacktrace \
             -Porg.gradle.java.installations.fromEnv=JAVA_HOME_23_X64 2>&1 | tee ../android-build.log
 
       - name: Android test summary
@@ -78,7 +78,8 @@ jobs:
         run: |
           mkdir -p /tmp/ci-logs
           cp -f *.log /tmp/ci-logs/ 2>/dev/null || true
-          cp -f android/app/build/reports/lint-results-release.txt /tmp/ci-logs/ 2>/dev/null || true
+          cp -f android/app/build/reports/lint-results-release.txt android/corelint/build/reports/lint-results-core.txt /tmp/ci-logs/ 2>/dev/null || true
+          unzip -l android/app/build/outputs/apk/release/*.apk > /tmp/ci-logs/apk-contents.txt 2>&1 || true
           ls -la android/app/build/outputs/apk/release/ > /tmp/ci-logs/apk-files.txt 2>&1 || true
           for d in android/compat/build/test-results/test android/core/build/test-results/test $(find . -path '*/build/test-results/test' -not -path './android/*' -type d); do
             [ -d "$d" ] && cp -r "$d" "/tmp/ci-logs/$(echo "$d" | tr / _)" || true

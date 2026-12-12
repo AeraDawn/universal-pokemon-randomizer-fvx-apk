@@ -68,7 +68,8 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    sourceSets["main"].assets.srcDir(prepareAppAssets)
+    // (a plain folder: AGP doesn't take a task here; preBuild depends on prepareAppAssets below)
+    sourceSets["main"].assets.srcDir(prepareAppAssets.get().destinationDir)
 
     packaging {
         resources {
@@ -85,6 +86,10 @@ android {
         textReport = true
         textOutput = file("build/reports/lint-results-release.txt")
     }
+}
+
+tasks.named("preBuild") {
+    dependsOn(prepareAppAssets)
 }
 
 base {

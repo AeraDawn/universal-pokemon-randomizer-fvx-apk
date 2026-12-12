@@ -29,7 +29,14 @@ public class TypeColor extends Color {
 
         String fileString;
         try {
-            fileString = new String(is.readAllBytes(), StandardCharsets.UTF_8);
+            // (not InputStream.readAllBytes(), which older Android versions lack)
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = is.read(buf)) > 0) {
+                bytes.write(buf, 0, n);
+            }
+            fileString = bytes.toString("UTF-8");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

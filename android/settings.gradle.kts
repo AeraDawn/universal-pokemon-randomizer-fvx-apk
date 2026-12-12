@@ -24,3 +24,4 @@ rootProject.name = "upr-fvx-android"
 include(":compat")
 include(":core")
 include(":app")
+include(":corelint") // lint checks for the core, see corelint/build.gradle.kts

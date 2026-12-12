@@ -8,7 +8,6 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
@@ -74,7 +73,7 @@ public class OldCustomNamesImporter {
         // Read the block and translate it into a list of names.
         byte[] namesData = FileFunctions.readFullyIntoBuffer(in, size);
         List<String> names = new ArrayList<>();
-        Scanner sc = new Scanner(new ByteArrayInputStream(namesData), StandardCharsets.UTF_8);
+        Scanner sc = new Scanner(new ByteArrayInputStream(namesData), "UTF-8");
         while (sc.hasNextLine()) {
             String name = sc.nextLine().trim();
             if (!name.isEmpty()) {
@@ -103,7 +102,7 @@ public class OldCustomNamesImporter {
     private static SinglesAndDoublesNames readPreRNCNTrainerNames(String path) throws IOException {
         SinglesAndDoublesNames trainerNames = new SinglesAndDoublesNames(new ArrayList<>(), new ArrayList<>());
         if (fileExists(path)) {
-            Scanner sc = new Scanner(openFile(path), StandardCharsets.UTF_8);
+            Scanner sc = new Scanner(openFile(path), "UTF-8");
             while (sc.hasNextLine()) {
                 String trainername = sc.nextLine().trim();
                 if (trainername.isEmpty()) {
@@ -126,7 +125,7 @@ public class OldCustomNamesImporter {
     private static SinglesAndDoublesNames readPreRNCNTrainerClasses(String path) throws IOException {
         SinglesAndDoublesNames trainerClasses = new SinglesAndDoublesNames(new ArrayList<>(), new ArrayList<>());
         if (fileExists(path)) {
-            Scanner sc = new Scanner(openFile(path), StandardCharsets.UTF_8);
+            Scanner sc = new Scanner(openFile(path), "UTF-8");
             while (sc.hasNextLine()) {
                 String trainerClassName = sc.nextLine().trim();
                 if (trainerClassName.isEmpty()) {
@@ -153,7 +152,7 @@ public class OldCustomNamesImporter {
     private static List<String> readPreRNCNNicknames(String path) throws IOException {
         List<String> pokemonNicknames = new ArrayList<>();
         if (fileExists(path)) {
-            Scanner sc = new Scanner(openFile(path), StandardCharsets.UTF_8);
+            Scanner sc = new Scanner(openFile(path), "UTF-8");
             while (sc.hasNextLine()) {
                 String nickname = sc.nextLine().trim();
                 if (nickname.isEmpty()) {

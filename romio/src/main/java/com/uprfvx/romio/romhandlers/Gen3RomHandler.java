@@ -96,7 +96,7 @@ public class Gen3RomHandler extends AbstractGBRomHandler {
         if (is == null) {
             throw new RuntimeException("Text table not found: " + tablePath);
         }
-        Scanner sc = new Scanner(is, StandardCharsets.UTF_8);
+        Scanner sc = new Scanner(is, "UTF-8");
         while (sc.hasNextLine()) {
             String q = sc.nextLine();
             if (!q.trim().isEmpty()) {
