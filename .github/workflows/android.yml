@@ -54,7 +54,7 @@ jobs:
         working-directory: android
         run: |
           set -o pipefail
-          ./gradlew :compat:test :core:test :app:lintRelease :app:assembleRelease --stacktrace \
+          ./gradlew :compat:test :core:test :app:lintRelease :app:assembleRelease --continue --stacktrace \
             -Porg.gradle.java.installations.fromEnv=JAVA_HOME_23_X64 2>&1 | tee ../android-build.log
 
       - name: Android test summary

@@ -88,6 +88,9 @@ val prepareCoreTestSources by tasks.registering(Sync::class) {
     include("**/*.java")
     exclude("com/uprfvx/romio/romhandlers/**", "com/uprfvx/random/randomizers/**",
         "com/uprfvx/random/updaters/**", "com/uprfvx/random/cli/**")
+    // uses Java 25 syntax (flexible constructor bodies); it tests plain game-data logic and runs
+    // in the desktop build's tests anyway
+    exclude("com/uprfvx/romio/gamedata/cueh/CopyUpEvolutionsHelperTest.java")
     filteringCharset = "UTF-8"
     filter { line ->
         line.replace("java.awt", "com.uprfvx.compat.awt")
