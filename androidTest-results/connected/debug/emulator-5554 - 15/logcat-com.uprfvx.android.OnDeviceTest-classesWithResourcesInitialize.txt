@@ -1,0 +1,32 @@
+12-12 01:27:53.140  4516  4531 I TestRunner: started: classesWithResourcesInitialize(com.uprfvx.android.OnDeviceTest)
+12-12 01:27:53.154  4563  4563 D CompatChangeReporter: Compat change id reported: 253665015; UID 10151; state: ENABLED
+12-12 01:27:53.162   554  1688 W InputManager-JNI: Input channel object '3b971c com.uprfvx.android/com.uprfvx.android.SettingsActivity (client)' was disposed without first being removed with the input manager!
+12-12 01:27:53.169   554  1690 D ConnectivityService: requestNetwork for uid/pid:1000/554 asUid: 10151 activeRequest: null callbackRequest: 143 [NetworkRequest [ REQUEST id=144, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10151 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+12-12 01:27:53.184  1220  1220 I TopTaskTracker: onTaskRemoved: taskId=8
+12-12 01:27:53.184  1220  1220 I TopTaskTracker: onTaskRemoved: taskId=8
+12-12 01:27:53.186   554  4604 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-12 01:27:53.186   554  4604 I EGL_emulation: Opening libGLESv2_emulation.so
+12-12 01:27:53.191   554   825 D ConnectivityService: NetReassign [144 : null → 100] [c 0] [a 1] [i 1]
+12-12 01:27:53.192   554   818 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=144, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10151 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 01:27:53.192   554   818 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=144, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10151 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 01:27:53.192   554   818 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=144, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10151 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 01:27:53.192   554   818 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=144, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10151 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 01:27:53.192   554   643 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10151, packageName = null, attributionTag = null, token = android.os.Binder@5078f57, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-12 01:27:53.195   554  4604 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 01:27:53.204  4563  4608 I cr_VariationsUtils: Scheduling seed download job
+12-12 01:27:53.204  4516  4521 W .uprfvx.android: Suspending all threads took: 23.605ms
+12-12 01:27:53.210   356   356 D Zygote  : Forked child process 4611
+12-12 01:27:53.212  1590  4590 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.google.android.googlequicksearchbox/cache/WebView/Profile 1/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-12 01:27:53.212  1590  4590 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-12 01:27:53.212  1590  4590 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.google.android.googlequicksearchbox/cache/WebView/Profile 1/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-12 01:27:53.212  1590  4590 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-12 01:27:53.230  4611  4611 I iew:webview_apk: Using CollectorTypeCMC GC.
+12-12 01:27:53.230  4611  4611 W iew:webview_apk: Unexpected CPU variant for x86: x86_64.
+12-12 01:27:53.230  4611  4611 W iew:webview_apk: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-12 01:27:53.232  4611  4611 E iew:webview_apk: Not starting debugger since process cannot load the jdwp agent.
+12-12 01:27:53.233  4611  4611 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-12 01:27:53.236  4563  4585 I cr_VariationsUtils: Downloading new seed [fastMode=FALSE]
+12-12 01:27:53.238   355  4623 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10151 0}
+12-12 01:27:53.238   355  4624 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 01:27:53.238   355  4625 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 01:27:53.241  4516  4531 I TestRunner: finished: classesWithResourcesInitialize(com.uprfvx.android.OnDeviceTest)

@@ -1,0 +1,207 @@
+12-12 01:27:51.586  4516  4531 I TestRunner: started: screensOpen(com.uprfvx.android.OnDeviceTest)
+12-12 01:27:51.591   554   573 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10209, packageName = null, attributionTag = null, token = android.os.Binder@5078f57, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-12 01:27:51.598  1220  1220 W SplitSelectStateCtor: Missing session instanceIds
+12-12 01:27:51.598  1220  1220 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-12 01:27:51.602  1220  1220 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=8, baseIntent=Intent { flg=0x14000000 cmp=com.uprfvx.android/.MainActivity }
+12-12 01:27:51.605   906  1023 D SplashScreenView: Build android.window.SplashScreenView{c410f1d V.E...... ......ID 0,0-0,0}
+12-12 01:27:51.605   906  1023 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-12 01:27:51.605   906  1023 D SplashScreenView: Branding: view: android.view.View{7bc7592 G.ED..... ......I. 0,0-0,0 #1020503 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-12 01:27:51.630   429   429 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-12 01:27:51.641  4516  4516 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@5730ed5 in: PRE_ON_CREATE
+12-12 01:27:51.643  4516  4516 D CompatChangeReporter: Compat change id reported: 279646685; UID 10209; state: ENABLED
+12-12 01:27:51.647  4516  4516 D CompatChangeReporter: Compat change id reported: 63938206; UID 10209; state: ENABLED
+12-12 01:27:51.651  1220  1639 D EGL_emulation: app_time_stats: avg=97.51ms min=3.04ms max=1100.05ms count=12
+12-12 01:27:51.670  1220  1220 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-12 01:27:51.684  1220  1220 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+12-12 01:27:51.689  4516  4516 D CompatChangeReporter: Compat change id reported: 303326708; UID 10209; state: ENABLED
+12-12 01:27:51.692  1220  1639 D EGL_emulation: app_time_stats: avg=96887.40ms min=96887.40ms max=96887.40ms count=1
+12-12 01:27:51.720  4516  4516 D CompatChangeReporter: Compat change id reported: 309578419; UID 10209; state: ENABLED
+12-12 01:27:51.738  4516  4516 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@5730ed5 in: CREATED
+12-12 01:27:51.740  4516  4516 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@5730ed5 in: STARTED
+12-12 01:27:51.747  4516  4516 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@5730ed5 in: RESUMED
+12-12 01:27:51.767   906  1038 D EGL_emulation: app_time_stats: avg=26014.48ms min=26014.48ms max=26014.48ms count=1
+12-12 01:27:51.768  4516  4516 W HWUI    : Unknown dataspace 0
+12-12 01:27:51.771  4516  4520 I .uprfvx.android: Compiler allocated 4219KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+12-12 01:27:51.793   429   487 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10209 pid=0
+12-12 01:27:51.793   429   487 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10209 => denied (81 us)
+12-12 01:27:51.794   429   510 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10209 pid=4516
+12-12 01:27:51.794   429   510 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10209 => denied (101 us)
+12-12 01:27:51.794   429   510 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10209 pid=4516
+12-12 01:27:51.794   429   510 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10209 => denied (65 us)
+12-12 01:27:51.795   429   487 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10209 pid=0
+12-12 01:27:51.795   429   487 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10209 => denied (1077 us)
+12-12 01:27:51.795  4516  4535 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-12 01:27:51.797  4516  4535 I EGL_emulation: Opening libGLESv2_emulation.so
+12-12 01:27:51.820  4516  4535 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 01:27:51.833   145   145 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 01:27:51.834  4516  4535 I Gralloc4: mapper 4.x is not supported
+12-12 01:27:52.138   554  1690 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10209 pid=0
+12-12 01:27:52.138   554  1690 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10209 => denied (317 us)
+12-12 01:27:52.138   554  1690 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10209 pid=0
+12-12 01:27:52.138   554  1690 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10209 => denied (28 us)
+12-12 01:27:52.138   554  1690 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10209 pid=0
+12-12 01:27:52.138   554  1690 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10209 => denied (8 us)
+12-12 01:27:52.146   554   576 W ziparchive: Unable to open '/data/app/~~WMG16g-Yufv48euVH89BEg==/com.uprfvx.android-zi4HFknHi5fH63Vxk6Bu9A==/base.dm': No such file or directory
+12-12 01:27:52.150   554   576 I ActivityTaskManager: Displayed com.uprfvx.android/.MainActivity for user 0: +556ms
+12-12 01:27:52.157   906  1022 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@3da158c
+12-12 01:27:52.158   554  1726 W InputManager-JNI: Input channel object '77c20e7 Splash Screen com.uprfvx.android (client)' was disposed without first being removed with the input manager!
+12-12 01:27:52.159  1220  1220 D BaseDepthController: setSurface:
+12-12 01:27:52.159  1220  1220 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-12 01:27:52.159  1220  1220 D BaseDepthController: 	mSurface: null
+12-12 01:27:52.159  1220  1220 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+12-12 01:27:52.159  1220  1220 I ActivityThread: Schedule relaunch activity: com.google.android.apps.nexuslauncher.NexusLauncherActivity
+12-12 01:27:52.160  1220  1220 I ActivityThread: Schedule relaunch activity: com.google.android.apps.nexuslauncher.NexusLauncherActivity
+12-12 01:27:52.160  1220  1220 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+12-12 01:27:52.160  1220  1220 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:4)
+12-12 01:27:52.160  1220  1220 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:1)
+12-12 01:27:52.160  1220  1220 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:34)
+12-12 01:27:52.160  1220  1220 D StatsLog: LAUNCHER_ONSTOP
+12-12 01:27:52.166  1220  1220 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-12 01:27:52.167  1220  1869 D OneSearchSuggestProvider: Shut down the binder channel
+12-12 01:27:52.169   554   670 I ImeTracker: com.uprfvx.android:4c121bbd: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-12 01:27:52.169   554   670 I ImeTracker: com.uprfvx.android:4c121bbd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 01:27:52.170  1220  1220 D CannedAnimCoordinator: Wrong controller access from h2.i@7bb048, actual provider null
+12-12 01:27:52.171  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-12 01:27:52.172  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-12 01:27:52.172  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.uprfvx.android, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-12 01:27:52.174  1220  1220 D b/254119092: unregistering activity lifecycle callbacks from onActivityDestroyed.
+12-12 01:27:52.174  1220  1220 D b/254119092: clearActivity
+12-12 01:27:52.174  1220  1220 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 01:27:52.176  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-12 01:27:52.176  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.onStartInputInternal():2077 Reset input view per cached request.
+12-12 01:27:52.176  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.clearInputMethodServiceData():1613 clearInputMethodServiceData for resetInputView
+12-12 01:27:52.177  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.discardAllKeyboardViewAndInputView():1818 discardAllKeyboardViewAndInputView()
+12-12 01:27:52.177  1327  1327 I KeyboardModeManager: KeyboardModeManager.setInputViewKeyboardViewHolderProvider():625 setInputView() : supportsOneHandedMode=true supportsSplitMode=true
+12-12 01:27:52.177  1327  1327 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():104 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-12 01:27:52.177  1327  1327 I KeyboardModeManager: KeyboardModeManager.setInputViewKeyboardViewHolderProvider():613 setInputView() : supportsOneHandedMode=true, supportSplitMode=true
+12-12 01:27:52.177  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.initializeInputMethodServiceData():1382 initializeInputMethodServiceData for kct{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_device=phone_device_size=default_enable_flick_symbols=false_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_digits=true_enable_secondary_symbols=false_enable_show_foldable_layout_on_small_tablet=true_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_rtl_layout=false_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-12 01:27:52.178  1327  1327 I StyledKeyboardThemeBuilder: StyledKeyboardThemeBuilder.build():132 Pref: [], themeName: [silk:], darkMode: [false], cacheKey: [overlay_builtin_dynamic_color_light_base.binarypb:dynamic-gm3-light-fffefbff-ff475d92-21eef06c8465a51eb0abebf952ba428b]
+12-12 01:27:52.178  1327  1327 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme_border_stylesheet_noshadow_gsans_pillkey_silkpopup_hover_light_phone_navredesign_300_overlay_builtin_dynamic_color_light_base.binarypb:dynamic-gm3-light-fffefbff-ff475d92-21eef06c8465a51eb0abebf952ba428b_port
+12-12 01:27:52.181  1327  1327 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-12 01:27:52.182  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.onCreateInputView():1884 onCreateInputView()
+12-12 01:27:52.186   355   355 I netd    : tetherGetStats() -> {[]} <0.28ms>
+12-12 01:27:52.192  1220  1220 D RecentsView: reset - mEnableDrawingLiveTile: false, mRecentsAnimationController: null
+12-12 01:27:52.194  1220  1220 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.android.launcher3.uioverrides.QuickstepLauncher$2@65d19fe
+12-12 01:27:52.197   429   429 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-12 01:27:52.204  1327  1327 I KeyboardModeManager: KeyboardModeManager.setInputViewKeyboardViewHolderProvider():625 setInputView() : supportsOneHandedMode=true supportsSplitMode=true
+12-12 01:27:52.204  1327  1327 I AndroidIME: KeyboardViewManager.updateKeyboardBackgroundFrameVisibility():314 Set background frame visibility. old:8, new:8
+12-12 01:27:52.205  1327  1327 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():104 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-12 01:27:52.205  1327  1327 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 82 height for app when ime window height:616, header height:38 and isFullscreenMode:false, so the max keyboard body height is:496
+12-12 01:27:52.205  1327  1327 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 82 height for app when ime window height:616, header height:38 and isFullscreenMode:false, so the max keyboard body height is:496
+12-12 01:27:52.205  1327  1327 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 82 height for app when ime window height:616, header height:38 and isFullscreenMode:false, so the max keyboard body height is:496
+12-12 01:27:52.205  1327  1327 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 82 height for app when ime window height:616, header height:38 and isFullscreenMode:false, so the max keyboard body height is:496
+12-12 01:27:52.205  1327  1327 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():104 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-12 01:27:52.205  1327  1327 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 82 height for app when ime window height:616, header height:38 and isFullscreenMode:false, so the max keyboard body height is:496
+12-12 01:27:52.205  1327  1327 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 82 height for app when ime window height:616, header height:38 and isFullscreenMode:false, so the max keyboard body height is:496
+12-12 01:27:52.205  1327  1327 I KeyboardModeManager: KeyboardModeManager.setInputViewKeyboardViewHolderProvider():613 setInputView() : supportsOneHandedMode=true, supportSplitMode=true
+12-12 01:27:52.206  1327  1327 I KeyboardModeManager: KeyboardModeManager.setInputViewKeyboardViewHolderProvider():625 setInputView() : supportsOneHandedMode=true supportsSplitMode=true
+12-12 01:27:52.206  1327  1327 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():104 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-12 01:27:52.206  1327  1327 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 82 height for app when ime window height:616, header height:38 and isFullscreenMode:false, so the max keyboard body height is:496
+12-12 01:27:52.207  1327  1327 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 82 height for app when ime window height:616, header height:38 and isFullscreenMode:false, so the max keyboard body height is:496
+12-12 01:27:52.207  1327  1327 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 82 height for app when ime window height:616, header height:38 and isFullscreenMode:false, so the max keyboard body height is:496
+12-12 01:27:52.207  1327  1327 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 82 height for app when ime window height:616, header height:38 and isFullscreenMode:false, so the max keyboard body height is:496
+12-12 01:27:52.207  1327  1327 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():104 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-12 01:27:52.207  1327  1327 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 82 height for app when ime window height:616, header height:38 and isFullscreenMode:false, so the max keyboard body height is:496
+12-12 01:27:52.207  1327  1327 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():45 leave 82 height for app when ime window height:616, header height:38 and isFullscreenMode:false, so the max keyboard body height is:496
+12-12 01:27:52.207  1327  1327 I KeyboardModeManager: KeyboardModeManager.setInputViewKeyboardViewHolderProvider():613 setInputView() : supportsOneHandedMode=true, supportSplitMode=true
+12-12 01:27:52.207  1327  1327 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-12 01:27:52.210   554  1688 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10209, packageName = null, attributionTag = null, token = android.os.Binder@5078f57, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-12 01:27:52.212  4516  4516 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@5730ed5 in: PAUSED
+12-12 01:27:52.217  4516  4516 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.SettingsActivity@c813918 in: PRE_ON_CREATE
+12-12 01:27:52.220  4516  4516 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-12 01:27:52.256  1220  1220 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-12 01:27:52.257  1220  1220 D DeviceSearchAlg: search timeout = %d200
+12-12 01:27:52.257  1220  1220 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-12 01:27:52.257  1220  1220 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-12 01:27:52.261  1220  1220 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+12-12 01:27:52.261  1220  1220 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+12-12 01:27:52.264  1220  1220 D ModelCallbacks: startBinding: hotseat layout was vertical: false and is setting to false
+12-12 01:27:52.265  1220  1220 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 0 and y = 0
+12-12 01:27:52.265  1220  1220 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 1 and y = 0
+12-12 01:27:52.265  1220  1220 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 3 and y = 0
+12-12 01:27:52.265  1220  1220 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 4 and y = 0
+12-12 01:27:52.266  1220  1220 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 2 and y = 0
+12-12 01:27:52.277  1444  1444 I AiAiEcho: SearchContextManagerImpl::setSearchContext resultTypes=[141151] extras=[Bundle[{launcher.maxInlineIcons=3, dynamic_ranking_m3_enabled=true, qs_tiles_asi_enabled=true, allowlist_enabled=false, one_search_enabled=true, system_clock=true, version_code=12, gms_play_query_lower_bound=2, gms_play_query_upper_bound=20, recent_search_block_enabled=true, gms_play_feature_supported=true, launcher.gridSize=5, showhiddentargets_enabled=false, ose_info=1}]] sessionId=[com.google.android.apps.nexuslauncher:27bd27c1-3cf3-49b0-bae7-33a3c4734f6a,0]
+12-12 01:27:52.281  1220  1220 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+12-12 01:27:52.284  1220  1257 D InputMonitorCompat: Input monitor (minus-one-disp0) created
+12-12 01:27:52.284  1220  1220 W SplitSelectStateCtor: Missing session instanceIds
+12-12 01:27:52.284  1220  1220 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-12 01:27:52.286  1220  1220 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+12-12 01:27:52.286  1220  1220 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:4)
+12-12 01:27:52.286  1220  1220 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:1)
+12-12 01:27:52.286  1220  1220 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:34)
+12-12 01:27:52.286  1220  1220 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-12 01:27:52.287  1220  1220 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+12-12 01:27:52.288  1220  1220 I SsCardPagerAdapter: [rmv] Rendering flag - enabled: false
+12-12 01:27:52.288  1220  1220 I SsCardPagerAdapter: Use UI template for the feature: 1
+12-12 01:27:52.292  1220  1220 D SsBaseTemplateCard: No text view can be set up
+12-12 01:27:52.292  1220  1220 D SsBaseTemplateCard: Passed-in item info is null
+12-12 01:27:52.292  1220  1220 D SsBaseTemplateCard: Passed-in item info is null
+12-12 01:27:52.292  1220  1220 D SsBaseTemplateCard: Passed-in item info is null
+12-12 01:27:52.292  1220  1220 I SsBaseTemplateCard: Secondary card pane is null
+12-12 01:27:52.294  1220  1220 D InputMonitorCompat: Input event receiver for monitor (minus-one-disp0) disposed
+12-12 01:27:52.294  1220  1220 D InputMonitorCompat: Input monitor (minus-one-disp0) disposed
+12-12 01:27:52.295  1220  1220 D TISBindHelper: TIS service connected
+12-12 01:27:52.295  1220  1220 D b/254119092: Set mActivity=com.google.android.apps.nexuslauncher.NexusLauncherActivity@4d02a2f
+12-12 01:27:52.295  1220  1220 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 01:27:52.295  1220  1220 D b/254119092: registering activity lifecycle callbacks from setActivity().
+12-12 01:27:52.295   554  1726 W InputManager-JNI: Input channel object '[Gesture Monitor] minus-one (client)' was disposed without first being removed with the input manager!
+12-12 01:27:52.300  1220  1257 D InputMonitorCompat: Input event receiver for monitor (minus-one-disp0) created
+12-12 01:27:52.303  1220  1257 D SearchTargetUtil: query= size=1
+12-12 01:27:52.303  1220  1257 D SearchTargetUtil: layoutType=icon_row resultType=4096 packageName= extras=Bundle{aiai_settings_enabled=true,icon_container_enabled=true,zero_state_query_ready=true,zero_state_all_apps_web_suggest_count=3,rank=1.0,toast_settings_toggle_values=16777476,key_ipc_start=134735,hide_subtitle=true,enable_launch_animations=true,zero_state_qsb_web_suggest_count=10,}ParentID: null targetID: SESSION_INFO:0::zero_state_flags
+12-12 01:27:52.338  4516  4516 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.SettingsActivity@c813918 in: CREATED
+12-12 01:27:52.339  4516  4516 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.SettingsActivity@c813918 in: STARTED
+12-12 01:27:52.339  4516  4516 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.SettingsActivity@c813918 in: RESUMED
+12-12 01:27:52.340  4516  4520 I .uprfvx.android: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+12-12 01:27:52.404  4516  4516 D AutofillManager: notifyViewReadyInner:1073741824
+12-12 01:27:52.405  4516  4516 D AutofillManager: notifyViewReadyInner:1073741825
+12-12 01:27:52.405  4516  4516 D AutofillManager: notifyViewReadyInner:1073741826
+12-12 01:27:52.405  4516  4516 D AutofillManager: notifyViewReadyInner:1073741827
+12-12 01:27:52.405  4516  4516 D AutofillManager: notifyViewReadyInner:1073741828
+12-12 01:27:52.405  4516  4516 D AutofillManager: notifyViewReadyInner:1073741829
+12-12 01:27:52.405  4516  4516 D AutofillManager: notifyViewReadyInner:1073741830
+12-12 01:27:52.405  4516  4516 D AutofillManager: notifyViewReadyInner:1073741831
+12-12 01:27:52.406  4516  4516 D AutofillManager: notifyViewReadyInner:1073741832
+12-12 01:27:52.406  4516  4516 D AutofillManager: notifyViewReadyInner:1073741833
+12-12 01:27:52.406  4516  4516 D AutofillManager: notifyViewReadyInner:1073741834
+12-12 01:27:52.406  4516  4516 D AutofillManager: notifyViewReadyInner:1073741835
+12-12 01:27:52.599   554   576 I ActivityTaskManager: Displayed com.uprfvx.android/.SettingsActivity for user 0: +388ms
+12-12 01:27:52.622  4516  4516 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-12 01:27:52.624  4516  4516 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@5730ed5 in: STOPPED
+12-12 01:27:52.635   554   670 I ImeTracker: com.uprfvx.android:8c1832b4: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-12 01:27:52.636  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-12 01:27:52.637  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-12 01:27:52.637  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.uprfvx.android, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-12 01:27:52.637  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-12 01:27:52.637  1327  1327 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-12 01:27:52.655  1327  1333 I putmethod.latin: JIT allocated 54KB for compiled code of boolean fjt.a(kwp, java.lang.Object[])
+12-12 01:27:52.656  1327  1333 I putmethod.latin: Compiler allocated 4801KB to compile boolean fjt.a(kwp, java.lang.Object[])
+12-12 01:27:52.660  4516  4516 D InsetsController: hide(ime(), fromIme=true)
+12-12 01:27:52.660  4516  4516 I ImeTracker: com.uprfvx.android:8c1832b4: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-12 01:27:52.684  4516  4516 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.SettingsActivity@c813918 in: PAUSED
+12-12 01:27:52.686  1220  1220 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=7, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity }
+12-12 01:27:52.689  4516  4516 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@5730ed5 in: DESTROYED
+12-12 01:27:52.689  4516  4516 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@f614121
+12-12 01:27:52.693   554  1492 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-12 01:27:52.694  1220  1869 D OneSearchSuggestProvider: 	... 8 more
+12-12 01:27:52.694   554  1688 W InputManager-JNI: Input channel object '435f565 com.uprfvx.android/com.uprfvx.android.MainActivity (client)' was disposed without first being removed with the input manager!
+12-12 01:27:52.696  4516  4531 I TestRunner: finished: screensOpen(com.uprfvx.android.OnDeviceTest)

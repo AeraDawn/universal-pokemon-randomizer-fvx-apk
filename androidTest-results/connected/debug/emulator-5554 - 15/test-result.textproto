@@ -1,0 +1,483 @@
+# 2026-12-12T01:27:56.473828025Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 9
+}
+test_status: PASSED
+test_result {
+  test_case {
+    test_class: "OnDeviceTest"
+    test_package: "com.uprfvx.android"
+    test_method: "customNamesCanBeRead"
+    start_time {
+      seconds: 1797038871
+      nanos: 745000000
+    }
+    end_time {
+      seconds: 1797038871
+      nanos: 760000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/logcat-com.uprfvx.android.OnDeviceTest-customNamesCanBeRead.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "OnDeviceTest"
+    test_package: "com.uprfvx.android"
+    test_method: "romOpenerRejectsNonRomsWithoutCrashing"
+    start_time {
+      seconds: 1797038871
+      nanos: 771000000
+    }
+    end_time {
+      seconds: 1797038871
+      nanos: 998000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/logcat-com.uprfvx.android.OnDeviceTest-romOpenerRejectsNonRomsWithoutCrashing.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "OnDeviceTest"
+    test_package: "com.uprfvx.android"
+    test_method: "settingsRoundTripAndEditorSchema"
+    start_time {
+      seconds: 1797038872
+    }
+    end_time {
+      seconds: 1797038872
+      nanos: 29000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/logcat-com.uprfvx.android.OnDeviceTest-settingsRoundTripAndEditorSchema.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "OnDeviceTest"
+    test_package: "com.uprfvx.android"
+    test_method: "screensOpen"
+    start_time {
+      seconds: 1797038872
+      nanos: 31000000
+    }
+    end_time {
+      seconds: 1797038873
+      nanos: 139000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/logcat-com.uprfvx.android.OnDeviceTest-screensOpen.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "OnDeviceTest"
+    test_package: "com.uprfvx.android"
+    test_method: "classesWithResourcesInitialize"
+    start_time {
+      seconds: 1797038873
+      nanos: 572000000
+    }
+    end_time {
+      seconds: 1797038873
+      nanos: 676000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/logcat-com.uprfvx.android.OnDeviceTest-classesWithResourcesInitialize.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "OnDeviceTest"
+    test_package: "com.uprfvx.android"
+    test_method: "dataFolderIsUnpackedAndUsedByTheCore"
+    start_time {
+      seconds: 1797038873
+      nanos: 754000000
+    }
+    end_time {
+      seconds: 1797038873
+      nanos: 755000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/logcat-com.uprfvx.android.OnDeviceTest-dataFolderIsUnpackedAndUsedByTheCore.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "OnDeviceTest"
+    test_package: "com.uprfvx.android"
+    test_method: "gen2CompressorWorks"
+    start_time {
+      seconds: 1797038873
+      nanos: 758000000
+    }
+    end_time {
+      seconds: 1797038874
+      nanos: 437000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/logcat-com.uprfvx.android.OnDeviceTest-gen2CompressorWorks.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "OnDeviceTest"
+    test_package: "com.uprfvx.android"
+    test_method: "guiStringsAndMiscTweaksLoad"
+    start_time {
+      seconds: 1797038874
+      nanos: 439000000
+    }
+    end_time {
+      seconds: 1797038874
+      nanos: 440000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/logcat-com.uprfvx.android.OnDeviceTest-guiStringsAndMiscTweaksLoad.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "OnDeviceTest"
+    test_package: "com.uprfvx.android"
+    test_method: "customPlayerGraphicsMatchTheDesktop"
+    start_time {
+      seconds: 1797038874
+      nanos: 441000000
+    }
+    end_time {
+      seconds: 1797038875
+      nanos: 850000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/logcat-com.uprfvx.android.OnDeviceTest-customPlayerGraphicsMatchTheDesktop.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/cpuinfo"
+    }
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 15/testlog/test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

@@ -1,0 +1,77 @@
+12-12 01:27:53.987  4516  4531 I TestRunner: started: customPlayerGraphicsMatchTheDesktop(com.uprfvx.android.OnDeviceTest)
+12-12 01:27:54.141  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.141  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.141  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.141  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.141  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.221  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.221  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.272  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.272  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.272  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.321  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.321  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.373  1163  3218 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-12 01:27:54.373  1163  3218 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-12 01:27:54.376  3378  3414 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=62 ]
+12-12 01:27:54.376  3378  3528 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[4c783983-fb75]>Handler" thread_id=70 ]
+12-12 01:27:54.390  3378  3528 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=70 ]
+12-12 01:27:54.404  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.404  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.404  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.404  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.428  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.496  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.496  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.497  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.526  2100  2103 W id.gms.unstable: Missing inline cache for int fkid.a(java.lang.Object)
+12-12 01:27:54.529  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.572  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.602  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.602  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.639  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.639  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.639  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.660  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.686  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.715  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.715  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.715  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.716  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.746  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.746  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.796  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.830  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.858  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.858  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.858  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.858  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.877  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.949  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:54.972  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.034  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.034  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.034  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.059  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.059  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.103  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.128  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.128  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.177  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.177  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.225  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.225  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.225  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.225  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.253  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.253  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.254  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.281  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.281  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.306  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.306  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.306  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.323  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.368  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.368  4516  4523 W System  : A resource failed to call close.
+12-12 01:27:55.404  4516  4531 I TestRunner: finished: customPlayerGraphicsMatchTheDesktop(com.uprfvx.android.OnDeviceTest)

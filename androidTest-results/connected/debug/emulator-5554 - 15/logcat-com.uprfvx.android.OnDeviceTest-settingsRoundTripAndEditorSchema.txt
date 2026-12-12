@@ -1,0 +1,2 @@
+12-12 01:27:51.561  4516  4531 I TestRunner: started: settingsRoundTripAndEditorSchema(com.uprfvx.android.OnDeviceTest)
+12-12 01:27:51.585  4516  4531 I TestRunner: finished: settingsRoundTripAndEditorSchema(com.uprfvx.android.OnDeviceTest)

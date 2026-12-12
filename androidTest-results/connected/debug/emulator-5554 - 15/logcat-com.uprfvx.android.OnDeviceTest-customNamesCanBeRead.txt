@@ -1,0 +1,2 @@
+12-12 01:27:51.299  4516  4531 I TestRunner: started: customNamesCanBeRead(com.uprfvx.android.OnDeviceTest)
+12-12 01:27:51.305  4516  4531 I TestRunner: finished: customNamesCanBeRead(com.uprfvx.android.OnDeviceTest)

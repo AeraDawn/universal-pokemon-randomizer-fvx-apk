@@ -1,0 +1,47 @@
+INFO: Constructing runner from config.
+INFO: Configuring Android Instrumentation driver: android_instrumentation_runtime {
+  instrumentation_info {
+    app_package: "com.uprfvx.android"
+    test_package: "com.uprfvx.android.test"
+    test_runner_class: "androidx.test.runner.AndroidJUnitRunner"
+  }
+  instrumentation_args {
+    args_map {
+      key: "additionalTestOutputDir"
+      value: "/sdcard/Android/media/com.uprfvx.android/additional_test_output"
+    }
+  }
+}
+am_instrument_timeout: 31536000
+
+INFO: Configuring AndroidTestApkInstallerPlugin: apks_to_install {
+  apk_paths: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/apk/debug/UPR-FVX-1.6.3-android-debug.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+apks_to_install {
+  apk_paths: "/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/apk/androidTest/debug/UPR-FVX-1.6.3-android-debug-androidTest.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+
+INFO: No installables found in test fixture. Nothing to install.
+INFO: Installing [/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/apk/debug/UPR-FVX-1.6.3-android-debug.apk] on device emulator-5554.
+INFO: Installing [/home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/apk/androidTest/debug/UPR-FVX-1.6.3-android-debug-androidTest.apk] on device emulator-5554.
+INFO: Start logcat streaming.
+INFO: Running Android Instrumentation driver.
+INFO: Copying files from device to host: /sdcard/Android/media/com.uprfvx.android/additional_test_output to /home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/android/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 15
+INFO: Stop logcat streaming.
+INFO: Uninstalling com.uprfvx.android for device emulator-5554.
+INFO: Uninstalling com.uprfvx.android.test for device emulator-5554.
+INFO: Execute com.uprfvx.android.OnDeviceTest.customNamesCanBeRead: PASSED
+INFO: Execute com.uprfvx.android.OnDeviceTest.romOpenerRejectsNonRomsWithoutCrashing: PASSED
+INFO: Execute com.uprfvx.android.OnDeviceTest.settingsRoundTripAndEditorSchema: PASSED
+INFO: Execute com.uprfvx.android.OnDeviceTest.screensOpen: PASSED
+INFO: Execute com.uprfvx.android.OnDeviceTest.classesWithResourcesInitialize: PASSED
+INFO: Execute com.uprfvx.android.OnDeviceTest.dataFolderIsUnpackedAndUsedByTheCore: PASSED
+INFO: Execute com.uprfvx.android.OnDeviceTest.gen2CompressorWorks: PASSED
+INFO: Execute com.uprfvx.android.OnDeviceTest.guiStringsAndMiscTweaksLoad: PASSED
+INFO: Execute com.uprfvx.android.OnDeviceTest.customPlayerGraphicsMatchTheDesktop: PASSED
