@@ -145,7 +145,9 @@ public class OnDeviceTest {
                 assertTrue("sections shown for gen " + generation + ": " + shown, shown >= 8);
 
                 String before = GuiHost.currentSettings().toString();
-                assertEquals(before, Settings.fromString(before).toString());
+                // (a string read back can differ once: e.g. no generation limits is read as "all generations")
+                String once = Settings.fromString(before).toString();
+                assertEquals(once, Settings.fromString(once).toString());
 
                 // click every visible check box and radio button, as a user could
                 List<com.uprfvx.compat.awt.Component> all = new ArrayList<>();

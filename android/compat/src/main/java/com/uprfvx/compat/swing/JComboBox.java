@@ -164,6 +164,8 @@ public class JComboBox<E> extends JComponent {
         return renderer;
     }
 
+    private JList<E> popupList;
+
     public void setRenderer(ListCellRenderer<? super E> renderer) {
         this.renderer = renderer;
     }
@@ -173,7 +175,9 @@ public class JComboBox<E> extends JComponent {
     public String getDisplayText(int index) {
         E value = model.getElementAt(index);
         if (renderer != null) {
-            Component c = ((ListCellRenderer) renderer).getListCellRendererComponent(null, value, index, false, false);
+            // Swing passes the popup's list; renderers may set its tool tip etc.
+            if (popupList == null) popupList = new JList<>();
+            Component c = ((ListCellRenderer) renderer).getListCellRendererComponent(popupList, value, index, false, false);
             if (c instanceof JLabel) return ((JLabel) c).getText();
         }
         return value == null ? "" : value.toString();
