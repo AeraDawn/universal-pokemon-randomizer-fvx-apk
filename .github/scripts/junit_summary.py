@@ -1,6 +1,9 @@
 """Prints a Markdown summary of JUnit XML results (for the GitHub Actions job summary).
 
 Usage: junit_summary.py TITLE RESULT_DIR [RESULT_DIR ...]
+
+Each failure is also reported as a GitHub Actions error annotation (on stderr), with the start of
+its stack trace, so it shows on the run's page.
 """
 import glob
 import os
@@ -28,7 +31,11 @@ def main():
                 if problem is not None:
                     failed += 1
                     message = (problem.get("message") or "").splitlines()[0:1]
-                    failures.append(f"{case.get('classname')}.{case.get('name')}: {message[0] if message else ''}")
+                    name = f"{case.get('classname')}.{case.get('name')}"
+                    failures.append(f"{name}: {message[0] if message else ''}")
+                    trace = "\n".join((problem.text or problem.get("message") or "").splitlines()[:40])
+                    trace = trace.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+                    print(f"::error title={title}: {name}::{trace}", file=sys.stderr)
     print(f"### {title}\n")
     print(f"{total} tests, {failed} failed, {skipped} skipped\n")
     for f in failures[:50]:
