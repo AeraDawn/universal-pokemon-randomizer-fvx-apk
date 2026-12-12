@@ -49,12 +49,16 @@ own code in `utils`, `romio` and `random`, compiled for Android when the app is 
 |---|---|
 | `compat` | Stand-ins for the desktop Java APIs that Android doesn't have and that the randomizer uses: `java.awt` images (`BufferedImage`, `IndexColorModel`, …), `javax.imageio` (a PNG reader and writer that keeps palettes), and two exception classes. |
 | `core` | Builds the desktop source folders for Android. At build time the sources are copied with only mechanical changes: imports of the desktop-only APIs point to `compat`; the Swing GUI, the command line version and Generation 7 are left out; the Windows-only Lunar Compress wrapper is replaced (the randomizer already uses its Java compressor on other systems). |
+| `corelint` | Only for checking: compiles the same core sources as an Android library so Android Lint can check every Java API call against Android 8.0 (lint doesn't do that for plain Java modules). Not part of the APK. |
 | `app` | The Android front end. It does what the desktop window does around the core: opens ROMs with `RomOpener`, keeps a `Settings`, runs `GameRandomizer`, and moves files in and out through Android's file picker. The settings editor reads `Settings.java` to list the settings, so new settings show up without changes here. |
 
 The desktop project needed only small changes for this, and they keep the desktop version working the same:
 
 - The few places that used Java 21+ syntax or library methods (`_` in lambdas, `switch` patterns,
   `List.getFirst()`, `Math.clamp`) use their Java 17 equivalents, which Android supports.
+- A few Java library calls that are missing on older Android versions use long-standing equivalents
+  (`Scanner(..., "UTF-8")`, `collect(Collectors.toList())`). `Random.nextInt/nextDouble(origin, bound)`
+  go through `RandomSource` helpers with the JDK's own algorithm, so a seed gives the same game as before.
 - The `data` folder can be moved with the `uprfvx.dataDirectory` system property (default: `data`, as before).
 - Finding Custom Player Graphics packs moved from the Swing class `CPGSelection` to `CPGPacks`, so the
   command line version and the app can use it without the GUI.
@@ -69,7 +73,13 @@ The Android workflow (`.github/workflows/android.yml`) runs:
   drawing into indexed images),
 - the desktop unit tests that don't need ROM files, run against the Android build of the core,
 - Android Lint, checking the app and core for APIs newer than the minimum Android version (8.0) and for
-  Java APIs missing on Android.
+  Java APIs missing on Android,
+- on-device tests in Android emulators, on Android 8.0 (the oldest supported) and Android 15
+  (`app/src/androidTest`): the data folder, custom names, every Custom Player Graphics pack (its ROM data
+  is compared with the desktop JVM's), settings strings through the settings editor, ROM detection,
+  the GUI strings, and opening the screens.
+
+The APK is only published as a release when all of these pass.
 
 ## Building it yourself
 
@@ -79,7 +89,8 @@ You need JDK 17 and the Android SDK (Android Studio includes both). Then, in thi
 ./gradlew :app:assembleRelease
 ```
 
-The APK is in `app/build/outputs/apk/release/`. To also run the tests, add `:compat:test :core:test`;
+The APK is in `app/build/outputs/apk/release/`. To also run the tests, add `:compat:test :core:test`
+(and `:app:connectedDebugAndroidTest` with a device or emulator connected);
 the core tests need a JDK 23 installed (Gradle finds it, or point to it with
 `-Porg.gradle.java.installations.paths=/path/to/jdk23`).
 
