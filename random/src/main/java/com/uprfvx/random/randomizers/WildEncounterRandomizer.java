@@ -589,7 +589,7 @@ public class WildEncounterRandomizer extends Randomizer {
                             picked = itor.next();
                         } else {
                             //prefer primary of first species
-                            Type preferredTheme = zone.getFirst().getFirst()
+                            Type preferredTheme = zone.get(0).get(0)
                                     .getSpecies().getPrimaryType(true);
                             if(picked != preferredTheme) {
                                 picked = itor.next();
@@ -642,7 +642,7 @@ public class WildEncounterRandomizer extends Randomizer {
             Collections.shuffle(types, random);
             Type areaType;
             do {
-                areaType = types.removeFirst();
+                areaType = types.remove(0);
             } while (remainingByType.get(areaType).isEmpty() && !types.isEmpty());
             if(types.isEmpty() && remainingByType.get(areaType).isEmpty()) {
                 throw new IllegalStateException("RemainingByType contained no Species of any valid type!");
@@ -891,7 +891,7 @@ public class WildEncounterRandomizer extends Randomizer {
             // This is very unlikely to happen in practice, even with very
             // restrictive settings, so it should be okay to break logic here.
             while (area.stream().distinct().count() == 1) {
-                area.getFirst().getSpeciesHolder().setSpecies(rSpecService.randomSpecies(random));
+                area.get(0).getSpeciesHolder().setSpecies(rSpecService.randomSpecies(random));
             }
         }
 

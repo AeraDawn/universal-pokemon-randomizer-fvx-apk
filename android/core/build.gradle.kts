@@ -1,0 +1,146 @@
+// The randomizer core for Android: the desktop project's own utils/romio/random source code,
+// compiled for Java 17 against the stand-ins in :compat.
+//
+// Nothing is copied into this folder by hand. At build time the sources are taken from the desktop
+// modules, with only these mechanical changes:
+//  - imports of java.awt / javax.imageio / javax.naming / javax.print point to the :compat stand-ins,
+//  - the Swing GUI and the CLI are left out (MiscTweakStrings, which only reads strings, is kept),
+//  - Generation 7 (Sun/Moon/Ultra Sun/Ultra Moon) is left out of the Android build,
+//  - the JNA wrapper for the Windows-only Lunar Compress .dll is replaced (see src/main/java).
+plugins {
+    `java-library`
+    // lets Android Lint check this code too (Android API levels, desktop-only APIs)
+    id("com.android.lint")
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+val desktopRoot: File = rootProject.projectDir.parentFile
+
+val excludedSources = listOf(
+    // GUI (Swing) and command line front ends
+    "com/uprfvx/random/cli/**",
+    "com/uprfvx/romio/romio/ROMFilter.java", // a Swing file filter
+    // Windows-only native library wrapper (replaced in src/main/java)
+    "compressors/LunarCompressLibrary.java",
+    // Generation 7 is not part of the Android build
+    "com/uprfvx/romio/romhandlers/Gen7RomHandler.java",
+    "com/uprfvx/romio/romhandlers/romentries/Gen7RomEntry.java",
+    "com/uprfvx/romio/constants/enctaggers/Gen7EncounterAreaTagger.java",
+)
+
+val prepareCoreSources by tasks.registering(Sync::class) {
+    description = "Copies the desktop randomizer sources, pointing desktop-only APIs at the :compat stand-ins."
+    for (module in listOf("utils", "romio", "random")) {
+        from(File(desktopRoot, "$module/src/main/java"))
+    }
+    include("**/*.java")
+    exclude { element ->
+        val path = element.relativePath.pathString
+        path.contains("/gui/") && !path.endsWith("gui/MiscTweakStrings.java")
+    }
+    exclude(excludedSources)
+    filteringCharset = "UTF-8"
+    filter { line ->
+        line.replace("java.awt", "com.uprfvx.compat.awt")
+            .replace("javax.imageio", "com.uprfvx.compat.imageio")
+            .replace("javax.naming", "com.uprfvx.compat.naming")
+            .replace("javax.print.attribute", "com.uprfvx.compat.print")
+            // RomOpener's list of RomHandler factories: drop Gen 7 (Java allows the trailing comma left behind)
+            .replace("new Gen7RomHandler.Factory()", "")
+    }
+    into(layout.buildDirectory.dir("generated/upr-core/java"))
+}
+
+val prepareCoreResources by tasks.registering(Sync::class) {
+    description = "Copies the desktop randomizer's classpath resources (ROM entries, tables, patches, texts)."
+    from(File(desktopRoot, "utils/src/main/resources")) {
+        exclude("*.dll")
+    }
+    from(File(desktopRoot, "romio/src/main/resources")) {
+        exclude("com/uprfvx/romio/romentries/gen7_offsets.ini")
+    }
+    from(File(desktopRoot, "random/src/main/resources")) {
+        // these are read from disk instead, so the app ships them as assets (see :app)
+        exclude("data/custom_player_graphics/**")
+        exclude("data/custom_player_graphics_unused/**")
+        exclude("data/trainer_and_mon_names/**")
+        exclude("com/uprfvx/random/gui/*.gif")
+    }
+    into(layout.buildDirectory.dir("generated/upr-core/resources"))
+}
+
+tasks.named<JavaCompile>("compileJava") {
+    options.release.set(17)
+}
+
+// The desktop project's unit tests that don't need ROM files, run against this Android build of the
+// core (same source transformation as above), to check that the core behaves the same with :compat.
+// The tests that need ROMs (RomHandler/Randomizer/Updater tests) and the CLI tests are left out,
+// as they are in the desktop build's default "test" task.
+val prepareCoreTestSources by tasks.registering(Sync::class) {
+    for (module in listOf("utils", "romio", "random")) {
+        from(File(desktopRoot, "$module/src/test/java"))
+    }
+    include("**/*.java")
+    exclude("com/uprfvx/romio/romhandlers/**", "com/uprfvx/random/randomizers/**",
+        "com/uprfvx/random/updaters/**", "com/uprfvx/random/cli/**")
+    filteringCharset = "UTF-8"
+    filter { line ->
+        line.replace("java.awt", "com.uprfvx.compat.awt")
+            .replace("javax.imageio", "com.uprfvx.compat.imageio")
+    }
+    into(layout.buildDirectory.dir("generated/upr-core/test-java"))
+}
+
+val prepareCoreTestResources by tasks.registering(Sync::class) {
+    for (module in listOf("utils", "romio", "random")) {
+        from(File(desktopRoot, "$module/src/test/resources"))
+    }
+    into(layout.buildDirectory.dir("generated/upr-core/test-resources"))
+}
+
+sourceSets {
+    main {
+        java.srcDir(prepareCoreSources)
+        resources.srcDir(prepareCoreResources)
+    }
+    test {
+        java.srcDir(prepareCoreTestSources)
+        resources.srcDir(prepareCoreTestResources)
+    }
+}
+
+// The desktop tests use newer Java syntax (e.g. unnamed variables "_"), so they are compiled and run
+// with a newer JDK. The core itself stays Java 17 bytecode.
+val testJavaVersion = (findProperty("uprTestJavaVersion") as String?)?.toInt() ?: 23
+tasks.named<JavaCompile>("compileTestJava") {
+    javaCompiler.set(javaToolchains.compilerFor { languageVersion.set(JavaLanguageVersion.of(testJavaVersion)) })
+    options.release.set(testJavaVersion)
+}
+
+tasks.test {
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(testJavaVersion)) })
+    useJUnitPlatform()
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
+    // the desktop code has plenty of warnings that don't matter here
+    options.compilerArgs.addAll(listOf("-nowarn", "-Xlint:none"))
+}
+
+dependencies {
+    api(project(":compat"))
+
+    testImplementation(platform("org.junit:junit-bom:5.10.3"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}

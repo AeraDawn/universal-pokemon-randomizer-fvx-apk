@@ -12,3 +12,5 @@
 # Binary files should be left untouched
 *.jar           binary
 
+/android/gradlew text eol=lf
+*.keystore      binary

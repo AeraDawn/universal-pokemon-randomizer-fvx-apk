@@ -386,6 +386,9 @@ public class Gen2Constants {
     }
 
     public static byte typeToByte(Type type) {
+        if (type == null) {
+            return 0x13; // ???-type
+        }
         return switch (type) {
             case NORMAL -> 0x00;
             case FIGHTING -> 0x01;
@@ -395,7 +398,6 @@ public class Gen2Constants {
             case ROCK -> 0x05;
             case BUG -> 0x07;
             case GHOST -> 0x08;
-            case null -> 0x13; // ???-type
             case FIRE -> 0x14;
             case WATER -> 0x15;
             case GRASS -> 0x16;

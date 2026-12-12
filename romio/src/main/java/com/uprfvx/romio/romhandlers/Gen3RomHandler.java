@@ -1414,7 +1414,7 @@ public class Gen3RomHandler extends AbstractGBRomHandler {
         if (items.size() != 1) {
             return;
         }
-        Item item = items.getFirst();
+        Item item = items.get(0);
         if (romEntry.getRomType() == Gen3Constants.RomType_FRLG) {
             // offset from normal starter offset as a word
             int baseOffset = romEntry.getIntValue("StarterPokemon");
@@ -1833,7 +1833,7 @@ public class Gen3RomHandler extends AbstractGBRomHandler {
             // after
             int pokemonPointerOffset = trOffset + (entryLen - 4);
             new DataRewriter<Trainer>().rewriteData(pokemonPointerOffset, tr, this::trainerPokemonToBytes,
-                    (_) -> readTrainerPokemonDataLength(trOffset));
+                    (unused) -> readTrainerPokemonDataLength(trOffset));
 
             writeByte(trOffset, (byte) tr.getPoketype());
             writeFixedLengthString(tr.getName(), trOffset + 4, nameLen);
@@ -1921,7 +1921,7 @@ public class Gen3RomHandler extends AbstractGBRomHandler {
         // The Mossdeep Steven trainer is special because it is *not* really a trainer to the game, just Pokemon data.
         // The randomizer surrounds this data with a Trainer object so it can be randomized.
 		int mossdeepStevenOffset = romEntry.getIntValue("MossdeepStevenTeamOffset");
-		Trainer mossdeepSteven = trainers.getLast();
+		Trainer mossdeepSteven = trainers.get(trainers.size() - 1);
 
         // The below code *could* be implemented using trainerPokemonToBytes(mossdeepSteven), but then extra
         // precautions would need to be taken so the mossdeepSteven Trainer's properties aren't changed.
@@ -2254,23 +2254,23 @@ public class Gen3RomHandler extends AbstractGBRomHandler {
 
     private void getRoamers(List<StaticEncounter> statics) throws IOException {
         if (romEntry.getRomType() == Gen3Constants.RomType_Ruby) {
-            int firstSpecies = readWord(rom, romEntry.getRoamingPokemon().getFirst().speciesOffsets[0]);
+            int firstSpecies = readWord(rom, romEntry.getRoamingPokemon().get(0).speciesOffsets[0]);
             if (firstSpecies == 0) {
                 // Before applying the patch, the first species offset will be pointing to
                 // the lower bytes of 0x2000000, so when it reads a word, it will be 0.
                 applyRubyRoamerPatch();
             }
-            StaticPokemon roamer = romEntry.getRoamingPokemon().getFirst();
+            StaticPokemon roamer = romEntry.getRoamingPokemon().get(0);
             StaticEncounter se = new StaticEncounter(roamer.getPokemon(this));
             se.setLevel(roamer.getLevel(rom, 0));
             statics.add(se);
         } else if (romEntry.getRomType() == Gen3Constants.RomType_Sapp) {
-            StaticPokemon roamer = romEntry.getRoamingPokemon().getFirst();
+            StaticPokemon roamer = romEntry.getRoamingPokemon().get(0);
             StaticEncounter se = new StaticEncounter(roamer.getPokemon(this));
             se.setLevel(roamer.getLevel(rom, 0));
             statics.add(se);
         } else if (romEntry.getRomType() == Gen3Constants.RomType_FRLG && romEntry.hasTweakFile("RoamingPokemonTweak")) {
-            int firstSpecies = readWord(rom, romEntry.getRoamingPokemon().getFirst().speciesOffsets[0]);
+            int firstSpecies = readWord(rom, romEntry.getRoamingPokemon().get(0).speciesOffsets[0]);
             if (firstSpecies == 0xFFFF) {
                 // This means that the IPS patch hasn't been applied yet, since the first species
                 // ID location is free space.
@@ -2283,7 +2283,7 @@ public class Gen3RomHandler extends AbstractGBRomHandler {
                 statics.add(se);
             }
         } else if (romEntry.getRomType() == Gen3Constants.RomType_Em) {
-            int firstSpecies = readWord(rom, romEntry.getRoamingPokemon().getFirst().speciesOffsets[0]);
+            int firstSpecies = readWord(rom, romEntry.getRoamingPokemon().get(0).speciesOffsets[0]);
             if (firstSpecies >= pokesInternal.length) {
                 // Before applying the patch, the first species offset is a pointer with a huge value.
                 // Thus, this check is a good indicator that the patch needs to be applied.
@@ -2305,8 +2305,8 @@ public class Gen3RomHandler extends AbstractGBRomHandler {
 
     private void setRoamers(List<StaticEncounter> statics) {
         if (romEntry.getRomType() == Gen3Constants.RomType_Ruby || romEntry.getRomType() == Gen3Constants.RomType_Sapp) {
-            StaticEncounter roamerEncounter = statics.getLast();
-            StaticPokemon roamer = romEntry.getRoamingPokemon().getFirst();
+            StaticEncounter roamerEncounter = statics.get(statics.size() - 1);
+            StaticPokemon roamer = romEntry.getRoamingPokemon().get(0);
             roamer.setPokemon(this, roamerEncounter.getSpecies());
             for (int i = 0; i < roamer.levelOffsets.length; i++) {
                 roamer.setLevel(rom, roamerEncounter.getLevel(), i);
@@ -2325,7 +2325,7 @@ public class Gen3RomHandler extends AbstractGBRomHandler {
             int[] southernIslandOffsets = romEntry.getArrayValue("StaticSouthernIslandOffsets");
             for (int i = 0; i < romEntry.getRoamingPokemon().size(); i++) {
                 StaticEncounter southernIslandEncounter = statics.get(southernIslandOffsets[i]);
-                StaticEncounter roamerEncounter = southernIslandEncounter.getLinkedEncounters().getFirst();
+                StaticEncounter roamerEncounter = southernIslandEncounter.getLinkedEncounters().get(0);
                 StaticPokemon roamer = romEntry.getRoamingPokemon().get(i);
                 roamer.setPokemon(this, roamerEncounter.getSpecies());
                 for (int j = 0; j < roamer.levelOffsets.length; j++) {
@@ -2700,7 +2700,7 @@ public class Gen3RomHandler extends AbstractGBRomHandler {
         } else if (found.size() > 1) {
             return -2; // not unique
         } else {
-            return found.getFirst();
+            return found.get(0);
         }
     }
 
@@ -3193,7 +3193,7 @@ public class Gen3RomHandler extends AbstractGBRomHandler {
                 }
             } else if (romEntry.getRomType() == Gen3Constants.RomType_FRLG) {
                 for (int levelRange = 0; levelRange < 10; levelRange++) {
-                    pickupItems.getFirst().getProbabilities()[levelRange] = 15;
+                    pickupItems.get(0).getProbabilities()[levelRange] = 15;
                     for (int i = 1; i < 7; i++) {
                         pickupItems.get(i).getProbabilities()[levelRange] = 10;
                     }

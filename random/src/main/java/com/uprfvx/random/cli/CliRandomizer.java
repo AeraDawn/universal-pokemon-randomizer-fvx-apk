@@ -3,7 +3,7 @@ package com.uprfvx.random.cli;
 import com.uprfvx.random.GameRandomizer;
 import com.uprfvx.random.Settings;
 import com.uprfvx.random.customnames.CustomNamesSet;
-import com.uprfvx.random.gui.CPGSelection;
+import com.uprfvx.random.CPGPacks;
 import com.uprfvx.random.random.SeedPicker;
 import com.uprfvx.romio.gamedata.PlayerCharacterType;
 import com.uprfvx.romio.graphics.packs.CustomPlayerGraphics;
@@ -129,7 +129,7 @@ public class CliRandomizer {
             return null;
         }
         GraphicsPack pack = null;
-        List<GraphicsPack> packs = CPGSelection.getAllCPGPacks(romHandler);
+        List<GraphicsPack> packs = CPGPacks.getAllCPGPacks(romHandler);
         for (GraphicsPack gp : packs) {
             if (gp.getName().equals(name)) {
                 pack = gp;

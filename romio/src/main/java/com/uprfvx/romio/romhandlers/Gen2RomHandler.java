@@ -1900,7 +1900,7 @@ public class Gen2RomHandler extends AbstractGBCRomHandler {
         } else if (found.size() > 1) {
             return -2; // not unique
         } else {
-            return found.getFirst();
+            return found.get(0);
         }
     }
 
@@ -3169,7 +3169,7 @@ public class Gen2RomHandler extends AbstractGBCRomHandler {
         // even though it just moves/resizes the same chunk of data
         DataRewriter<byte[]> dataRewriter = new SpecificBankDataRewriter<>(romEntry.getIntValue("TrainerPalettesBank"));
         dataRewriter.rewriteData(primaryPointerOffset, data, secondaryPointerOffsets,
-                data1 -> resizeTrainerPalettes(data1, newSize), _ -> data.length);
+                data1 -> resizeTrainerPalettes(data1, newSize), unused -> data.length);
     }
 
     private byte[] readPlayerPalettesBeforeMove() {

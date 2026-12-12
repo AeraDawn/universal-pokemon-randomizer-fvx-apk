@@ -709,9 +709,9 @@ public class RandomizationLogger {
         List<Item> heldItems = romHandler.getStarterHeldItems();
 
         for (int i = 0; i < starters.size(); i++) {
-            if (heldItems.size() == 1 && heldItems.getFirst() != null) {
+            if (heldItems.size() == 1 && heldItems.get(0) != null) {
                 log.printf(getBS("Log.sp.setWithItem"), i + 1, starters.get(i).getFullName(),
-                        heldItems.getFirst().getName());
+                        heldItems.get(0).getName());
             } else if (heldItems.size() == starters.size() && heldItems.get(i) != null) {
                 log.printf(getBS("Log.sp.setWithItem"), i + 1, starters.get(i).getFullName(),
                         heldItems.get(i).getName());
@@ -1212,12 +1212,14 @@ public class RandomizationLogger {
     }
 
     private String getSOSString(Encounter e) {
+        if (e.getSosType() == null) {
+            return "THIS SHOULD NOT BE SEEN, PLEASE REPORT BUG";
+        }
         return switch (e.getSosType()) {
             case RAIN -> getBS("Log.wp.rainSOS");
             case HAIL -> getBS("Log.wp.hailSOS");
             case SAND -> getBS("Log.wp.sandSOS");
             case GENERIC -> getBS("Log.wp.genericSOS");
-            case null -> "THIS SHOULD NOT BE SEEN, PLEASE REPORT BUG";
         };
     }
 

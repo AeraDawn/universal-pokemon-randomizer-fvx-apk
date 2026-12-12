@@ -933,7 +933,7 @@ public class Gen7RomHandler extends Abstract3DSRomHandler {
         // Now that we've handled the hardcoded Shedinja evolution, delete it so that
         // we do *not* handle it in WriteEvolutions
         nincada.getEvolutionsFrom().remove(1);
-        extraEvolution.getEvolutionsTo().removeFirst();
+        extraEvolution.getEvolutionsTo().remove(0);
     }
 
     @Override
@@ -1409,7 +1409,7 @@ public class Gen7RomHandler extends Abstract3DSRomHandler {
 
     private void writeEncounterTable(byte[] encounterTable, int offset, List<Encounter> encounters) {
         Iterator<Encounter> encounterIterator = encounters.iterator();
-        Encounter firstEncounter = encounters.getFirst();
+        Encounter firstEncounter = encounters.get(0);
         encounterTable[offset] = (byte) firstEncounter.getLevel();
         encounterTable[offset + 1] = (byte) firstEncounter.getMaxLevel();
         int numberOfEncounterSlots = encounters.size() / 8;
@@ -1667,7 +1667,7 @@ public class Gen7RomHandler extends Abstract3DSRomHandler {
                     tpk.setIVs(IOFunctions.readFullInt(trpoke, pokeOffs + 8));
                     if (romEntry.getRomType() == Gen7Constants.Type_USUM) {
                         if (i == 78) {
-                            if (poke == 3 && tpk.getLevel() == 16 && tr.getPokemon().getFirst().getLevel() == 16) {
+                            if (poke == 3 && tpk.getLevel() == 16 && tr.getPokemon().get(0).getLevel() == 16) {
                                 tpk.setLevel(14);
                             }
                         }
@@ -1704,7 +1704,7 @@ public class Gen7RomHandler extends Abstract3DSRomHandler {
 
     private List<String> loadTrainerNames() {
         List<String> tnames = getStrings(false, romEntry.getIntValue("TrainerNamesTextOffset"));
-        tnames.removeFirst(); // blank one
+        tnames.remove(0); // blank one
 
         return tnames;
     }
@@ -1816,7 +1816,7 @@ public class Gen7RomHandler extends Abstract3DSRomHandler {
 
         List<String> tnames = getStrings(false, romEntry.getIntValue("TrainerNamesTextOffset"));
         List<String> newTNames = new ArrayList<>(trainerNames);
-        newTNames.addFirst(tnames.getFirst()); // the 0-entry, preserve it
+        newTNames.add(0, tnames.get(0)); // the 0-entry, preserve it
         setStrings(false, romEntry.getIntValue("TrainerNamesTextOffset"), newTNames);
         try {
             writeStringsForAllLanguages(newTNames, romEntry.getIntValue("TrainerNamesTextOffset"));
@@ -2362,7 +2362,7 @@ public class Gen7RomHandler extends Abstract3DSRomHandler {
         }
         for (ThreeDSLinkedEncounter le : romEntry.getLinkedEncounters()) {
             StaticEncounter baseEncounter = statics.get(le.getBase());
-            statics.set(le.getLinked(), baseEncounter.getLinkedEncounters().getFirst());
+            statics.set(le.getLinked(), baseEncounter.getLinkedEncounters().get(0));
         }
     }
 
@@ -2637,7 +2637,7 @@ public class Gen7RomHandler extends Abstract3DSRomHandler {
         } else if (found.size() > 1) {
             return -2; // not unique
         } else {
-            return found.getFirst();
+            return found.get(0);
         }
     }
 
@@ -2971,7 +2971,7 @@ public class Gen7RomHandler extends Abstract3DSRomHandler {
 
         Evolution rockruffBaseToDusk = new Evolution(rockruffBase, lycanrocDusk, EvolutionType.LEVEL_DUSK, 25);
         // inserts it at the start to give priority over LEVEL_NIGHT evolution
-        rockruffBase.getEvolutionsFrom().addFirst(rockruffBaseToDusk);
+        rockruffBase.getEvolutionsFrom().add(0, rockruffBaseToDusk);
         lycanrocDusk.getEvolutionsTo().add(rockruffBaseToDusk);
 
         Evolution rockruffOTToMidday = new Evolution(rockruffOT, lycanrocMidday, EvolutionType.LEVEL_DAY, 25);
@@ -3370,7 +3370,7 @@ public class Gen7RomHandler extends Abstract3DSRomHandler {
                 Species baby = pokes[i];
                 while (!baby.getEvolutionsTo().isEmpty()) {
                     // Grab the first "to evolution" even if there are multiple
-                    baby = baby.getEvolutionsTo().getFirst().getFrom();
+                    baby = baby.getEvolutionsTo().get(0).getFrom();
                 }
                 writeWord(babyFile, 0, baby.getNumber());
                 writeWord(masterFile, i * 2, baby.getNumber());

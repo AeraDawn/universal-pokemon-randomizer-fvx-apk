@@ -1226,12 +1226,15 @@ public class Species implements Comparable<Species> {
         copy.hasSetSecondaryType = original.hasSetSecondaryType;
 
         //base stats
-        copy.baseStats = switch (original.baseStats) {
-            case null -> null;
-            case Gen1BaseStats origGen1BaseStats -> new Gen1BaseStats(origGen1BaseStats);
-            case ShedinjaBaseStats origShedinjaBaseStats -> new ShedinjaBaseStats(origShedinjaBaseStats);
-            default -> new BaseStats(original.baseStats);
-        };
+        if (original.baseStats == null) {
+            copy.baseStats = null;
+        } else if (original.baseStats instanceof Gen1BaseStats origGen1BaseStats) {
+            copy.baseStats = new Gen1BaseStats(origGen1BaseStats);
+        } else if (original.baseStats instanceof ShedinjaBaseStats origShedinjaBaseStats) {
+            copy.baseStats = new ShedinjaBaseStats(origShedinjaBaseStats);
+        } else {
+            copy.baseStats = new BaseStats(original.baseStats);
+        }
         copy.originalBST = original.originalBST;
 
         //abilities

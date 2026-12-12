@@ -70,7 +70,7 @@ public class SpeciesBaseStatRandomizer extends Randomizer {
         };
 
         EvolvedSpeciesAction evolvedSpeciesAction =
-                (evFrom, evTo, _) -> copyModifierAction.accept(evFrom, evTo);
+                (evFrom, evTo, unused) -> copyModifierAction.accept(evFrom, evTo);
 
         AltFormeAction altFormeAction = (baseForme, altForme) -> {
             copyModifierAction.accept(baseForme, altForme);
@@ -180,14 +180,14 @@ public class SpeciesBaseStatRandomizer extends Randomizer {
             pk.getBaseStats().setBST(donator.getBST(true));
         };
 
-        EvolvedSpeciesAction evolvedSpeciesAction = (evFrom, evTo, _) -> {
+        EvolvedSpeciesAction evolvedSpeciesAction = (evFrom, evTo, unused) -> {
             // Assumes lines are even; Applin could break this.
             // So could split evos where the BST differs...
             // though up until Gen 7, the only split evos where the BST differs are:
             // - Ninjask/Ninjada (which could use a special case; none implemented yet), and
             // - Poliwrath/Politoed (only 10 BST diff, can be ignored and no one will notice)
             Species fromDonator = donators.get(evFrom);
-            Species toDonator = fromDonator.getEvolutionsFrom().getFirst().getTo();
+            Species toDonator = fromDonator.getEvolutionsFrom().get(0).getTo();
             donators.put(evTo, toDonator);
             evTo.getBaseStats().setBST(toDonator.getBST(true));
         };
@@ -216,7 +216,7 @@ public class SpeciesBaseStatRandomizer extends Randomizer {
             giveMegaBoostAction.applyTo(baseForme, altForme);
         };
 
-        EvolvedSpeciesAction carryPercChangeForEvolvedFormesAction = (_, to, _) -> {
+        EvolvedSpeciesAction carryPercChangeForEvolvedFormesAction = (unusedFrom, to, unused) -> {
             if (!to.isBaseForme()) {
                 carryPercChangeAction.applyTo(to.getConceptualBaseForme(), to);
             }
@@ -340,9 +340,9 @@ public class SpeciesBaseStatRandomizer extends Randomizer {
         boolean assignEvoStatsRandomly = settings.isAssignEvoStatsRandomly();
 
         BasicSpeciesAction bsAction = this::randomizeStatsWithinBST;
-        EvolvedSpeciesAction randomEsAction = (evFrom, evTo, _) ->
+        EvolvedSpeciesAction randomEsAction = (evFrom, evTo, unused) ->
                 assignNewStatsForEvolution(evFrom, evTo);
-        EvolvedSpeciesAction copyEsAction = (evFrom, evTo, _) ->
+        EvolvedSpeciesAction copyEsAction = (evFrom, evTo, unused) ->
                 copyRandomizedStatsUpEvolution(evFrom, evTo);
 
         CopyUpEvolutionsHelper.Options options = new CopyUpEvolutionsHelper.Options

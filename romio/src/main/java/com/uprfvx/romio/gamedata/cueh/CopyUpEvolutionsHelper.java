@@ -98,9 +98,9 @@ public class CopyUpEvolutionsHelper {
         }
 
         public static class Builder {
-            private final BasicSpeciesAction nullBasicSpeciesAction = _ -> {};
-            private final EvolvedSpeciesAction nullEvolvedSpeciesAction = (_, _, _) -> {};
-            private final AltFormeAction nullAltFormeAction = (_, _) -> {};
+            private final BasicSpeciesAction nullBasicSpeciesAction = unused -> {};
+            private final EvolvedSpeciesAction nullEvolvedSpeciesAction = (unused1, unused2, unused3) -> {};
+            private final AltFormeAction nullAltFormeAction = (unused1, unused2) -> {};
 
             private boolean evolutionSanity = true;
             private boolean copySplitEvos;
@@ -183,7 +183,7 @@ public class CopyUpEvolutionsHelper {
              * (essentially a shorthand for {@code (_, altforme) -> basicAction.applyTo(altForme)})
              */
             public Builder altFormeAction(BasicSpeciesAction basicAction) {
-                this.altFormeAction = (_, altForme) -> basicAction.applyTo(altForme);
+                this.altFormeAction = (unused, altForme) -> basicAction.applyTo(altForme);
                 return this;
             }
 
@@ -234,7 +234,7 @@ public class CopyUpEvolutionsHelper {
         List<Evolution> validEvolutionsTo = to.getEvolutionsTo().stream()
                 .filter(evo -> allSpecs.contains(evo.getFrom())).toList();
         if (!validEvolutionsTo.isEmpty() && !to.isEssentiallyCosmetic()) {
-            return new CopyUpRelation(to.getEvolutionsTo().getFirst().getFrom(), to);
+            return new CopyUpRelation(to.getEvolutionsTo().get(0).getFrom(), to);
 
         } else if (!to.isBaseForme() && allSpecs.contains(to.getConceptualBaseForme())) {
             return new CopyUpRelation(to.getConceptualBaseForme(), to);

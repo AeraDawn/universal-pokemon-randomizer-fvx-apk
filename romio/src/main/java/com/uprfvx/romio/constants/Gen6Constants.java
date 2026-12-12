@@ -670,8 +670,10 @@ public class Gen6Constants {
     }
 
     public static byte typeToByte(Type type) {
+        if (type == null) {
+            return 0x00; // no ???-type, so make normal
+        }
         return switch (type) {
-            case null -> 0x00; // no ???-type, so make normal
             case NORMAL -> 0x00;
             case FIGHTING -> 0x01;
             case FLYING -> 0x02;

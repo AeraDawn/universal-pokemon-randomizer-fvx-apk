@@ -1,5 +1,7 @@
 package com.uprfvx.random.customnames;
 
+import com.uprfvx.random.SysConstants;
+
 /*----------------------------------------------------------------------------*/
 /*--  Part of "Universal Pokemon Randomizer ZX" by the UPR-ZX team          --*/
 /*--  Originally part of "Universal Pokemon Randomizer" by Dabomstew        --*/
@@ -40,7 +42,7 @@ import java.util.List;
 public record CustomNamesSet(List<String> trainerNames, List<String> trainerClasses, List<String> doublesTrainerNames,
                              List<String> doublesTrainerClasses, List<String> pokemonNicknames) {
 
-    public static final String FOLDER_PATH = "data/trainer_and_mon_names";
+    public static final String FOLDER_PATH = SysConstants.dataDirectory + "/trainer_and_mon_names";
     private static final String TRAINER_NAMES_PATH = FOLDER_PATH + "/TrainerNames.txt";
     private static final String TRAINER_CLASSES_PATH = FOLDER_PATH + "/TrainerClasses.txt";
     private static final String DOUBLES_TRAINER_NAMES_PATH = FOLDER_PATH + "/DoublesTrainerNames.txt";

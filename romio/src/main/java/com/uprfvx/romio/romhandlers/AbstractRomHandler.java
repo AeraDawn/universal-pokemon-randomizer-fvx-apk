@@ -324,7 +324,7 @@ public abstract class AbstractRomHandler implements RomHandler {
         for (Evolution evo : targetEvos) {
             if (!evo.getFrom().getEvolutionsTo().isEmpty()) { // getFrom Pkmn has a pre-evolution
                 // Make sure the estimatedlevel is at least 25% higher than the evo level of the previous evolution
-                Evolution previousEvo = evo.getFrom().getEvolutionsTo().getFirst();
+                Evolution previousEvo = evo.getFrom().getEvolutionsTo().get(0);
                 evo.setEstimatedEvoLvl(
                         Math.max(evo.getEstimatedEvoLvl(), (int) Math.ceil(1.25 * previousEvo.getEstimatedEvoLvl())));
             }

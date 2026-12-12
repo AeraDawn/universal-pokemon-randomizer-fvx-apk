@@ -19,8 +19,8 @@ public class SpeciesBaseStatUpdater extends Updater<Species, BSUpdateType, Integ
     // starts with two null-consumers so the indexing can be nicer,
     // and then four more since Gens 2-5 didn't change the base stats of any existing Species
     private final List<Consumer<List<Species>>> updates = Arrays.asList(
-            _ -> {}, _ -> {},
-            _ -> {}, _ -> {}, _ -> {}, _ -> {},
+            unused -> {}, unused -> {},
+            unused -> {}, unused -> {}, unused -> {}, unused -> {},
             this::gen6Updates, this::gen7Updates, this::gen8Updates, this::gen9Updates
     );
 

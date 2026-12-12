@@ -1,0 +1,110 @@
+# Builds the Android APK. It is the only application this workflow builds (no desktop releases).
+# Before that it runs the tests: the desktop project's unit tests, and the Android build's own tests
+# (the compatibility layer against real java.awt/javax.imageio, and the desktop tests run against
+# the Android build of the randomizer core). Lint checks the code for Android API levels.
+name: Android APK
+
+on:
+  push:
+    branches: ["master", "android"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 25: the desktop build's toolchain; 23: runs the desktop tests in the Android build;
+      # 17 (listed last, so it is JAVA_HOME): runs Gradle and the Android Gradle Plugin.
+      - name: Set up JDKs
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            23
+            17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Desktop unit tests
+        run: |
+          set -o pipefail
+          ./gradlew test --continue -Porg.gradle.java.installations.fromEnv=JAVA_HOME_25_X64 2>&1 | tee desktop-tests.log
+
+      - name: Desktop test summary
+        if: always()
+        run: python3 .github/scripts/junit_summary.py "Desktop unit tests" $(find . -path '*/build/test-results/test' -not -path './android/*' -type d) >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Android tests, lint and APK
+        id: android
+        # also runs if the desktop tests failed, so both sets of results are available
+        if: ${{ !cancelled() }}
+        working-directory: android
+        run: |
+          set -o pipefail
+          ./gradlew :compat:test :core:test :app:lintRelease :app:assembleRelease --stacktrace \
+            -Porg.gradle.java.installations.fromEnv=JAVA_HOME_23_X64 2>&1 | tee ../android-build.log
+
+      - name: Android test summary
+        if: always()
+        run: python3 .github/scripts/junit_summary.py "Android build tests" android/compat/build/test-results/test android/core/build/test-results/test >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload APK
+        if: ${{ !cancelled() && steps.android.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: UPR-FVX-android-apk
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+      - name: Publish APK as a release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk=$(ls android/app/build/outputs/apk/release/*.apk)
+          version=$(sed -nE 's/.*LATEST = new Version\([0-9]+, "([^"]+)".*/\1/p' random/src/main/java/com/uprfvx/random/Version.java)
+          tag="android-${GITHUB_REF_NAME}"
+          title="Android APK (${version}, ${GITHUB_REF_NAME} branch)"
+          notes="Universal Pokemon Randomizer FVX ${version} for Android, built from ${GITHUB_SHA::7} on the ${GITHUB_REF_NAME} branch. Generations 1-6. See android/README.md."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release edit "$tag" --title "$title" --notes "$notes" --prerelease --target "$GITHUB_SHA"
+            gh release upload "$tag" "$apk" --clobber
+          else
+            gh release create "$tag" "$apk" --title "$title" --notes "$notes" --prerelease --target "$GITHUB_SHA"
+          fi
+          # keep only the newest APK on the release
+          for old in $(gh release view "$tag" --json assets -q '.assets[].name'); do
+            [ "$old" = "$(basename "$apk")" ] || gh release delete-asset "$tag" "$old" -y
+          done
+
+      # Temporary, while setting up the Android build: copies the build logs to the "ci-logs"
+      # branch, so they can be read without signing in to GitHub.
+      - name: Publish build logs
+        if: always() && github.event_name == 'push'
+        run: |
+          mkdir -p /tmp/ci-logs
+          cp -f *.log /tmp/ci-logs/ 2>/dev/null || true
+          for d in android/compat/build/test-results/test android/core/build/test-results/test; do
+            [ -d "$d" ] && cp -r "$d" "/tmp/ci-logs/$(echo "$d" | tr / _)" || true
+          done
+          cd /tmp/ci-logs
+          git init -q -b ci-logs
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          echo "${GITHUB_SHA} ${GITHUB_REF_NAME} run ${GITHUB_RUN_ID}" > RUN.txt
+          git add -A
+          git commit -qm "CI logs for ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-logs

@@ -186,7 +186,7 @@ public class TrainerPokemonRandomizer extends Randomizer {
                     trainerPokemonList.sort((tp1, tp2) -> Integer.compare(tp2.getLevel(), tp1.getLevel()));
                 }
                 //Put starter back, in front
-                trainerPokemonList.addFirst(starter);
+                trainerPokemonList.add(0, starter);
 
             } else if (eliteFourTrackPokemon || skipStarter) {
                 // Sort Pokemon list back to front, and then put highest level Pokemon first
@@ -391,7 +391,7 @@ public class TrainerPokemonRandomizer extends Randomizer {
                     throw new RandomizationException(
                             "Unexpected amount of Elite/Champions; could not assign types to all!");
                 }
-                Type typeForGroup = remainingTypes.removeFirst();
+                Type typeForGroup = remainingTypes.remove(0);
                 typesForGroups.put(group, typeForGroup);
 
                 if (group.startsWith("GYM")) {
@@ -406,7 +406,7 @@ public class TrainerPokemonRandomizer extends Randomizer {
                 Type typeForGroup;
                 if(!remainingTypes.isEmpty()) {
                     //use the remaining types first
-                    typeForGroup = remainingTypes.removeFirst();
+                    typeForGroup = remainingTypes.remove(0);
                 } else {
                     do {
                         typeForGroup = typeService.randomType(random);
@@ -670,7 +670,7 @@ public class TrainerPokemonRandomizer extends Randomizer {
                 // If it's tagged the same we can assume it's the same team
                 // just the opposite gender or something like that...
                 // So no need to check other trainers with same tag.
-                int highestLevel = t.getPokemon().getFirst().getLevel();
+                int highestLevel = t.getPokemon().get(0).getLevel();
                 int trainerPkmnCount = t.getPokemon().size();
                 for (int i = 1; i < trainerPkmnCount; i++) {
                     int levelBonus = (i == trainerPkmnCount - 1) ? 2 : 0;
@@ -696,7 +696,7 @@ public class TrainerPokemonRandomizer extends Randomizer {
         for (Trainer t : currentTrainers) {
             if (t.getTag() != null && t.getTag().equals(tag)) {
 
-                TrainerPokemon bestPoke = t.getPokemon().getFirst();
+                TrainerPokemon bestPoke = t.getPokemon().get(0);
 
                 if (t.getForceStarterPosition() >= 0) {
                     bestPoke = t.getPokemon().get(t.getForceStarterPosition());
@@ -1053,7 +1053,7 @@ public class TrainerPokemonRandomizer extends Randomizer {
             if (!(tr.getMultiBattleStatus() == Trainer.MultiBattleStatus.ALWAYS || tr.shouldNotGetBuffs())) {
                 tr.setCurrBattleStyle(createTrainerStyle(settings.getBattleStyle()));
                 while (tr.getPokemon().size() < tr.getCurrBattleStyle().getRequiredPokemonCount()) {
-                    tr.getPokemon().add(new TrainerPokemon(tr.getPokemon().getFirst()));
+                    tr.getPokemon().add(new TrainerPokemon(tr.getPokemon().get(0)));
                 }
                 tr.setForcedDoubleBattle(true);
             }

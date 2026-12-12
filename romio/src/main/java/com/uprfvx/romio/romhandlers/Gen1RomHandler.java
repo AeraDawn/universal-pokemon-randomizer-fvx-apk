@@ -1071,7 +1071,7 @@ public class Gen1RomHandler extends AbstractGBCRomHandler {
     private void writeOldRodEncounters(Iterator<EncounterArea> areaIterator) {
         int oldRodOffset = romEntry.getIntValue("OldRodOffset");
         EncounterArea area = areaIterator.next();
-        Encounter oldRodEnc = area.getFirst();
+        Encounter oldRodEnc = area.get(0);
         writeBytes(oldRodOffset + 1, new byte[]{
                 (byte) pokeNumToRBYTable[oldRodEnc.getSpecies().getNumber()],
                 (byte) oldRodEnc.getLevel()
@@ -1339,7 +1339,7 @@ public class Gen1RomHandler extends AbstractGBCRomHandler {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         if (!trainer.pokemonHaveDifferentLevels()) {
             // Regular trainer
-            int fixedLevel = trainer.getPokemon().getFirst().getLevel();
+            int fixedLevel = trainer.getPokemon().get(0).getLevel();
             baos.write(fixedLevel);
             for (TrainerPokemon tp : trainer.getPokemon()) {
                 baos.write((byte) pokeNumToRBYTable[tp.getSpecies().getNumber()]);
@@ -1800,7 +1800,7 @@ public class Gen1RomHandler extends AbstractGBCRomHandler {
         } else if (found.size() > 1) {
             return -2; // not unique
         } else {
-            return found.getFirst();
+            return found.get(0);
         }
     }
 

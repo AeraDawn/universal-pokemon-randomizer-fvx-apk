@@ -988,7 +988,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 			List<Integer> tailOffsets = RomFunctions.search(arm9, Gen4Constants.hgssStarterCodeSuffix);
 			if (tailOffsets.size() == 1) {
 				// Found starters
-				int starterOffset = tailOffsets.getFirst() - 13;
+				int starterOffset = tailOffsets.get(0) - 13;
 				int poke1 = readWord(arm9, starterOffset);
 				int poke2 = readWord(arm9, starterOffset + 4);
 				int poke3 = readWord(arm9, starterOffset + 8);
@@ -1019,7 +1019,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 			List<Integer> tailOffsets = RomFunctions.search(arm9, Gen4Constants.hgssStarterCodeSuffix);
 			if (tailOffsets.size() == 1) {
 				// Found starters
-				int starterOffset = tailOffsets.getFirst() - 13;
+				int starterOffset = tailOffsets.get(0) - 13;
 				writeWord(arm9, starterOffset, newStarters.get(0).getNumber());
 				writeWord(arm9, starterOffset + 4, newStarters.get(1).getNumber());
 				writeWord(arm9, starterOffset + 8, newStarters.get(2).getNumber());
@@ -1041,9 +1041,9 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 					List<Integer> rivalOffsets = RomFunctions.search(file, magic);
 					if (rivalOffsets.size() == 1) {
 						// found, adjust
-						int baseOffset = rivalOffsets.getFirst();
+						int baseOffset = rivalOffsets.get(0);
 						// Replace 152 (chiko) with first starter
-						writeWord(file, baseOffset + 8, newStarters.getFirst().getNumber());
+						writeWord(file, baseOffset + 8, newStarters.get(0).getNumber());
 						int jumpAmount = readLong(file, baseOffset + 13);
 						int secondBase = jumpAmount + baseOffset + 17;
 						// TODO: find out what this constant 0x11 is and remove it.
@@ -1273,7 +1273,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 							// Replace the two starter-words
 							if (readWord(file, baseOffset + 0x21) == SpeciesIDs.turtwig) {
 								// first starter
-								writeWord(file, baseOffset + 0x21, newStarters.getFirst().getNumber());
+								writeWord(file, baseOffset + 0x21, newStarters.get(0).getNumber());
 							} else {
 								// third starter
 								writeWord(file, baseOffset + 0x21, newStarters.get(2).getNumber());
@@ -1339,7 +1339,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
         int starterScriptNumber = romEntry.getIntValue("StarterPokemonScriptOffset");
         int starterHeldItemOffset = romEntry.getIntValue("StarterPokemonHeldItemOffset");
         byte[] file = scriptNarc.files.get(starterScriptNumber);
-        Item item = items.getFirst();
+        Item item = items.get(0);
         IOFunctions.write2ByteInt(file, starterHeldItemOffset, item == null ? 0 : item.getId());
     }
 
@@ -1472,7 +1472,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 	}
 
 	private void readFeebasTileEncounters(List<EncounterArea> encounterAreas, NARCArchive extraEncounterData, byte[] encounterOverlay) {
-		byte[] feebasData = extraEncounterData.files.getFirst();
+		byte[] feebasData = extraEncounterData.files.get(0);
 		EncounterArea area = readExtraEncounterAreaDPPt(feebasData, 0, 1);
 		// TODO: make feebas tile encounters work in Japanese DP
 		int offset = find(encounterOverlay, Gen4Constants.feebasLevelPrefixDPPt);
@@ -2036,13 +2036,13 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 
 	private void writeFeebasEncounters(Iterator<EncounterArea> areaIterator, NARCArchive extraEncounterData, byte[] encounterOverlay) {
 		// Feebas tiles
-		byte[] feebasData = extraEncounterData.files.getFirst();
+		byte[] feebasData = extraEncounterData.files.get(0);
 		EncounterArea feebasArea = areaIterator.next();
 		int offset = find(encounterOverlay, Gen4Constants.feebasLevelPrefixDPPt);
 		if (offset > 0) {
 			offset += Gen4Constants.feebasLevelPrefixDPPt.length() / 2; // because it was a prefix
-			encounterOverlay[offset] = (byte) feebasArea.getFirst().getMaxLevel();
-			encounterOverlay[offset + 4] = (byte) feebasArea.getFirst().getLevel();
+			encounterOverlay[offset] = (byte) feebasArea.get(0).getMaxLevel();
+			encounterOverlay[offset + 4] = (byte) feebasArea.get(0).getLevel();
 		}
 		writeExtraEncountersDPPt(feebasData, 0, feebasArea);
 	}
@@ -2055,8 +2055,8 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 			int offset = find(encounterOverlay, Gen4Constants.honeyTreeLevelPrefixDPPt);
 			if (offset > 0) {
 				offset += Gen4Constants.honeyTreeLevelPrefixDPPt.length() / 2; // because it was a prefix
-				int level = honeyTreeArea.getFirst().getLevel();
-				int maxLevel = honeyTreeArea.getFirst().getMaxLevel();
+				int level = honeyTreeArea.get(0).getLevel();
+				int maxLevel = honeyTreeArea.get(0).getMaxLevel();
 
 				// The original code makes it impossible for certain min levels
 				// from being used in the assembly, but there's also a hardcoded
@@ -2802,7 +2802,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 
 	private List<String> loadTrainerNames() {
 		List<String> tnames = new ArrayList<>(getStrings(romEntry.getIntValue("TrainerNamesTextOffset")));
-		tnames.removeFirst(); // blank one
+		tnames.remove(0); // blank one
 		for (int i = 0; i < tnames.size(); i++) {
 			if (tnames.get(i).contains("\\and")) {
 				tnames.set(i, tnames.get(i).replace("\\and", "&"));
@@ -2951,7 +2951,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 				newTNames.set(i, newTNames.get(i).replace("&", "\\and"));
 			}
 		}
-		newTNames.addFirst(oldTNames.getFirst()); // the 0-entry, preserve it
+		newTNames.add(0, oldTNames.get(0)); // the 0-entry, preserve it
 
 		// rewrite, only compressed if they were compressed before
 		setStrings(romEntry.getIntValue("TrainerNamesTextOffset"), newTNames, lastStringsCompressed);
@@ -3055,7 +3055,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 	private void fixAbilitySlotValuesForHGSS(List<Trainer> trainers) {
 		for (Trainer tr : trainers) {
 			if (!tr.getPokemon().isEmpty()) {
-				TrainerPokemon lastPokemon = tr.getPokemon().getLast();
+				TrainerPokemon lastPokemon = tr.getPokemon().get(tr.getPokemon().size() - 1);
 				int lastAbilitySlot = lastPokemon.getAbilitySlot();
 				for (int i = 0; i < tr.getPokemon().size(); i++) {
 					// HGSS has a nasty bug where if a single Pokemon with an abilitySlot of 2
@@ -3179,7 +3179,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 		try {
 			if (romEntry.getRomType() == Gen4Constants.Type_HGSS) {
 				NARCArchive eggMoveNARC = this.readNARC(romEntry.getFile("EggMoves"));
-				byte[] eggMoveData = eggMoveNARC.files.getFirst();
+				byte[] eggMoveData = eggMoveNARC.files.get(0);
 				eggMoves = readEggMoves(eggMoveData, 0);
 			} else {
 				byte[] fieldOvl = readOverlay(romEntry.getIntValue("FieldOvlNumber"));
@@ -3228,7 +3228,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 		try {
 			if (romEntry.getRomType() == Gen4Constants.Type_HGSS) {
 				NARCArchive eggMoveNARC = this.readNARC(romEntry.getFile("EggMoves"));
-				byte[] eggMoveData = eggMoveNARC.files.getFirst();
+				byte[] eggMoveData = eggMoveNARC.files.get(0);
 				writeEggMoves(eggMoves, eggMoveData, 0);
 				eggMoveNARC.files.set(0, eggMoveData);
 				this.writeNARC(romEntry.getFile("EggMoves"), eggMoveNARC);
@@ -3645,7 +3645,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 				.distinct()
 				.sorted(Comparator.comparingDouble(m -> calculateMoveStrength(m, pk)))
 				.toList();
-		return posMoves.getLast();
+		return posMoves.get(posMoves.size() - 1);
 	}
 
 	private Set<Integer> getCompatibleTutorMoves(Species pk) {
@@ -3700,7 +3700,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 				applyDiamondPearlRoamerPatch();
 			}
 		} else if (romEntry.getRomType() == Gen4Constants.Type_Plat || romEntry.getRomType() == Gen4Constants.Type_HGSS) {
-			int firstSpeciesOffset = romEntry.getRoamingPokemon().getFirst().speciesCodeOffsets[0];
+			int firstSpeciesOffset = romEntry.getRoamingPokemon().get(0).speciesCodeOffsets[0];
 			if (arm9.length < firstSpeciesOffset || readWord(arm9, firstSpeciesOffset) == 0) {
 				// Confirms the patch hasn't been written yet.
 				genericIPSPatch(arm9, "NewRoamerSubroutineTweak");
@@ -4024,7 +4024,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 			// In HGSS, Headbutt is the last tutor move, but the tutor teaches it
 			// to you via a hardcoded script rather than looking at this data
 			if (romEntry.getRomType() == Gen4Constants.Type_HGSS) {
-				setHGSSHeadbuttTutor(moves.getLast());
+				setHGSSHeadbuttTutor(moves.get(moves.size() - 1));
 			}
 		} catch (IOException e) {
 			throw new RomIOException(e);
@@ -4541,7 +4541,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 		int size = arm9[sizeOffset] & 0xFF;
 
 		Map<Integer, Integer> progressiveShopValues = readProgressiveShopValues();
-		List<Item> shopItems = shops.getFirst().getItems();
+		List<Item> shopItems = shops.get(0).getItems();
 		if (shopItems.size() != size) {
 			offset = repointProgressiveShop(offset, size, shopItems.size(), pointerOffset, sizeOffset);
 		}
@@ -5235,7 +5235,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 				Species baby = pokes[i];
 				while (!baby.getEvolutionsTo().isEmpty()) {
 					// Grab the first "to evolution" even if there are multiple
-					baby = baby.getEvolutionsTo().getFirst().getFrom();
+					baby = baby.getEvolutionsTo().get(0).getFrom();
 				}
 				writeWord(babyPokes, i * 2, baby.getNumber());
 			}

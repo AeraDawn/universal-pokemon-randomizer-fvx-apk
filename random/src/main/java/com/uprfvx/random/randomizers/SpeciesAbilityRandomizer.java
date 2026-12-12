@@ -93,7 +93,7 @@ public class SpeciesAbilityRandomizer extends Randomizer {
                 }
             }
         };
-        EvolvedSpeciesAction evolvedAction = (evFrom, evTo, _) -> {
+        EvolvedSpeciesAction evolvedAction = (evFrom, evTo, unused) -> {
             if (evTo.getAbility1() != AbilityIDs.wonderGuard && evTo.getAbility2() != AbilityIDs.wonderGuard
                     && evTo.getAbility3() != AbilityIDs.wonderGuard) {
                 evTo.copyBaseFormeAbilities(evFrom);

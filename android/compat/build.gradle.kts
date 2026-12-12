@@ -1,0 +1,33 @@
+// Stand-ins for the desktop-only Java APIs the randomizer core uses (java.awt images, javax.imageio,
+// and two exception classes). Pure Java, so it can be unit-tested on the desktop JVM against the real APIs.
+plugins {
+    `java-library`
+    // lets Android Lint check this code too (Android API levels, desktop-only APIs)
+    id("com.android.lint")
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(17)
+    options.encoding = "UTF-8"
+}
+
+dependencies {
+    testImplementation(platform("org.junit:junit-bom:5.10.3"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    // the PNG comparison test reads the image resources of the desktop project
+    systemProperty("uprRepoRoot", rootProject.projectDir.parentFile.absolutePath)
+    testLogging {
+        events("failed")
+        showStandardStreams = true
+    }
+}

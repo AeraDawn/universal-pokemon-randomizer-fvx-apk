@@ -623,7 +623,7 @@ public class TrainerMovesetRandomizer extends Randomizer {
                 moveSelectionPoolAtLevel.addAll(allLevelUpMoves.get(preEvo.getNumber())
                         .stream()
                         .filter(ml -> ml.level <= tp.getLevel())
-                        .filter(_ -> this.random.nextDouble() < preEvoMoveProbability)
+                        .filter(unused -> this.random.nextDouble() < preEvoMoveProbability)
                         .map(ml -> moves.get(ml.move))
                         .distinct().toList());
             }

@@ -494,6 +494,9 @@ public class Gen3Constants {
     }
 
     public static byte typeToByte(Type type) {
+        if (type == null) {
+            return 0x09; // ???-type
+        }
         return switch (type) {
             case NORMAL -> 0x00;
             case FIGHTING -> 0x01;
@@ -503,7 +506,6 @@ public class Gen3Constants {
             case ROCK -> 0x05;
             case BUG -> 0x06;
             case GHOST -> 0x07;
-            case null -> 0x09; // ???-type
             case FIRE -> 0x0A;
             case WATER -> 0x0B;
             case GRASS -> 0x0C;

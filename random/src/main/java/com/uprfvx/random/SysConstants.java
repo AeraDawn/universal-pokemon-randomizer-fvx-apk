@@ -36,6 +36,13 @@ public class SysConstants {
     public static final String WIKI_3DS_INFO_URL = WIKI_URL + "/3ds_games.html";
     public static final String ISSUES_URL = "https://github.com/upr-fvx/universal-pokemon-randomizer-fvx/issues";
 
-    public static final String cpgDirectory = "data/custom_player_graphics";
+    /**
+     * The folder holding the "data" files read from disk (custom names, Custom Player Graphics).
+     * Relative to the working directory by default; can be overridden with the
+     * "uprfvx.dataDirectory" system property (used by the Android app).
+     */
+    public static final String dataDirectory = System.getProperty("uprfvx.dataDirectory", "data");
+
+    public static final String cpgDirectory = dataDirectory + "/custom_player_graphics";
 
 }

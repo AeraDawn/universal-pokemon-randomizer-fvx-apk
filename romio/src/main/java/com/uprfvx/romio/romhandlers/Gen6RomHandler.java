@@ -811,7 +811,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
         // Now that we've handled the hardcoded Shedinja evolution, delete it so that
         // we do *not* handle it in WriteEvolutions
         nincada.getEvolutionsFrom().remove(1);
-        extraEvolution.getEvolutionsTo().removeFirst();
+        extraEvolution.getEvolutionsTo().remove(0);
         writeFile(romEntry.getFile("Evolution"), evolutionCRO);
     }
 
@@ -825,7 +825,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
             return;
         }
 
-        Evolution prismScaleEvo = feebas.getEvolutionsFrom().getFirst();
+        Evolution prismScaleEvo = feebas.getEvolutionsFrom().get(0);
         Species feebasEvolution = prismScaleEvo.getTo();
         int beautyNeededToEvolve = 170;
         Evolution beautyEvolution = new Evolution(feebas, feebasEvolution,
@@ -2003,7 +2003,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
 
     private List<String> loadTrainerNames() {
         List<String> tnames = getStrings(false, romEntry.getIntValue("TrainerNamesTextOffset"));
-        tnames.removeFirst(); // blank one
+        tnames.remove(0); // blank one
 
         return tnames;
     }
@@ -2141,7 +2141,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
 
         List<String> tnames = getStrings(false, romEntry.getIntValue("TrainerNamesTextOffset"));
         List<String> newTNames = new ArrayList<>(trainerNames);
-        newTNames.addFirst(tnames.getFirst()); // the 0-entry, preserve it
+        newTNames.add(0, tnames.get(0)); // the 0-entry, preserve it
         setStrings(false, romEntry.getIntValue("TrainerNamesTextOffset"), newTNames);
         try {
             writeStringsForAllLanguages(newTNames, romEntry.getIntValue("TrainerNamesTextOffset"));
@@ -2503,7 +2503,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
         }
         for (ThreeDSLinkedEncounter le : romEntry.getLinkedEncounters()) {
             StaticEncounter baseEncounter = statics.get(le.getBase());
-            statics.set(le.getLinked(), baseEncounter.getLinkedEncounters().getFirst());
+            statics.set(le.getLinked(), baseEncounter.getLinkedEncounters().get(0));
         }
     }
 
@@ -3010,7 +3010,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
         } else if (found.size() > 1) {
             return -2; // not unique
         } else {
-            return found.getFirst();
+            return found.get(0);
         }
     }
 
@@ -3819,7 +3819,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
                 Species baby = pokes[i];
                 while (!baby.getEvolutionsTo().isEmpty()) {
                     // Grab the first "to evolution" even if there are multiple
-                    baby = baby.getEvolutionsTo().getFirst().getFrom();
+                    baby = baby.getEvolutionsTo().get(0).getFrom();
                 }
                 writeWord(babyFile, 0, baby.getNumber());
                 writeWord(masterFile, i * 2, baby.getNumber());

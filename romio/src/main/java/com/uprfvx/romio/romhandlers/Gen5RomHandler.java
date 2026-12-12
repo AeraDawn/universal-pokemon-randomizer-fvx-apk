@@ -1133,7 +1133,7 @@ public class Gen5RomHandler extends AbstractDSRomHandler {
     private void loadWildMapNames() {
         try {
             wildMapNames = new HashMap<>();
-            byte[] mapHeaderData = this.readNARC(romEntry.getFile("MapTableFile")).files.getFirst();
+            byte[] mapHeaderData = this.readNARC(romEntry.getFile("MapTableFile")).files.get(0);
             int numMapHeaders = mapHeaderData.length / 48;
             List<String> allMapNames = getStrings(false, romEntry.getIntValue("MapNamesTextOffset"));
             for (int map = 0; map < numMapHeaders; map++) {
@@ -1324,7 +1324,7 @@ public class Gen5RomHandler extends AbstractDSRomHandler {
 
     private List<String> loadTrainerNames() {
         List<String> tnames = getStrings(false, romEntry.getIntValue("TrainerNamesTextOffset"));
-        tnames.removeFirst(); // blank one
+        tnames.remove(0); // blank one
         if (romEntry.getRomType() == Gen5Constants.Type_BW2) {
             List<String> pwtNames = getStrings(false, romEntry.getIntValue("PWTTrainerNamesTextOffset"));
             tnames.addAll(pwtNames);
@@ -1518,7 +1518,7 @@ public class Gen5RomHandler extends AbstractDSRomHandler {
     private void saveTrainerNames() {
         List<String> tNames = trainers.stream().map(Trainer::getName).collect(Collectors.toList());
         List<String> oldTNames = getStrings(false, romEntry.getIntValue("TrainerNamesTextOffset"));
-        tNames.addFirst(oldTNames.getFirst()); // restore 0-entry
+        tNames.add(0, oldTNames.get(0)); // restore 0-entry
 
         if (romEntry.getRomType() == Gen5Constants.Type_BW2) {
             int normalTrainerCount = getStrings(false, romEntry.getIntValue("TrainerNamesTextOffset")).size();
@@ -1550,7 +1550,7 @@ public class Gen5RomHandler extends AbstractDSRomHandler {
     public void makeDoubleBattleModePossible() {
         try {
             NARCArchive trainerTextBoxes = readNARC(romEntry.getFile("TrainerTextBoxes"));
-            byte[] data = trainerTextBoxes.files.getFirst();
+            byte[] data = trainerTextBoxes.files.get(0);
             for (int i = 0; i < data.length; i += 4) {
                 int trainerIndex = readWord(data, i);
                 if (originalDoubleTrainers.contains(trainerIndex)) {
@@ -2021,7 +2021,7 @@ public class Gen5RomHandler extends AbstractDSRomHandler {
         // Roaming encounters
         if (!romEntry.getRoamingPokemon().isEmpty()) {
             try {
-                int firstSpeciesOffset = romEntry.getRoamingPokemon().getFirst().speciesOverlayOffsets[0];
+                int firstSpeciesOffset = romEntry.getRoamingPokemon().get(0).speciesOverlayOffsets[0];
                 byte[] overlay = readOverlay(romEntry.getIntValue("RoamerOvlNumber"));
                 if (readWord(overlay, firstSpeciesOffset) > pokes.length) {
                     // In the original code, this is "mov r0, #0x2", which read as a word is
@@ -3562,7 +3562,7 @@ public class Gen5RomHandler extends AbstractDSRomHandler {
                 Species baby = pokes[i];
                 while (!baby.getEvolutionsTo().isEmpty()) {
                     // Grab the first "to evolution" even if there are multiple
-                    baby = baby.getEvolutionsTo().getFirst().getFrom();
+                    baby = baby.getEvolutionsTo().get(0).getFrom();
                 }
                 writeWord(babyNARC.files.get(i), 0, baby.getNumber());
             }
