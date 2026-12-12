@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.compat.AwtCompatibilityTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:23:34" hostname="ip-10-0-131-130" time="0.99">
+  <properties/>
+  <testcase name="pngsDecodeLikeImageIO()" classname="com.uprfvx.compat.AwtCompatibilityTest" time="0.894"/>
+  <testcase name="pngWriteRoundTrips()" classname="com.uprfvx.compat.AwtCompatibilityTest" time="0.003"/>
+  <testcase name="byteBinaryDefaultsMatchAwt()" classname="com.uprfvx.compat.AwtCompatibilityTest" time="0.067"/>
+  <testcase name="foundResourcePngs()" classname="com.uprfvx.compat.AwtCompatibilityTest" time="0.005"/>
+  <testcase name="drawImageCopiesArgbLikeAwt()" classname="com.uprfvx.compat.AwtCompatibilityTest" time="0.006"/>
+  <testcase name="indexColorModelMatchesAwt()" classname="com.uprfvx.compat.AwtCompatibilityTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

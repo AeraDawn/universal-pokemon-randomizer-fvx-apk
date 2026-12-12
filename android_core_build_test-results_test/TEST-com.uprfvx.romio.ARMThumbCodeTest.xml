@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.romio.ARMThumbCodeTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:23:45" hostname="ip-10-0-131-130" time="0.044">
+  <properties/>
+  <testcase name="toBytesSameAsOriginalBytes()" classname="com.uprfvx.romio.ARMThumbCodeTest" time="0.009"/>
+  <testcase name="canInsertBytesAtStart()" classname="com.uprfvx.romio.ARMThumbCodeTest" time="0.003"/>
+  <testcase name="blDisplacementDecreasesFromRemovalBeforeBySameAmount()" classname="com.uprfvx.romio.ARMThumbCodeTest" time="0.005"/>
+  <testcase name="canRemoveFromEnd()" classname="com.uprfvx.romio.ARMThumbCodeTest" time="0.001"/>
+  <testcase name="canRemoveFromStart()" classname="com.uprfvx.romio.ARMThumbCodeTest" time="0.004"/>
+  <testcase name="canInsertBytesAtEnd()" classname="com.uprfvx.romio.ARMThumbCodeTest" time="0.002"/>
+  <testcase name="blDoesNotChangeFromInsertionAfter()" classname="com.uprfvx.romio.ARMThumbCodeTest" time="0.002"/>
+  <testcase name="canRemoveFromMiddle()" classname="com.uprfvx.romio.ARMThumbCodeTest" time="0.003"/>
+  <testcase name="blDisplacementIncreasesFromInsertionBeforeBySameAmount()" classname="com.uprfvx.romio.ARMThumbCodeTest" time="0.006"/>
+  <testcase name="canInsertBytesAtMiddle()" classname="com.uprfvx.romio.ARMThumbCodeTest" time="0.001"/>
+  <system-out><![CDATA[before: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+ARMThumbCode: [
+00000000 00000001 | 00 01 | LSL imm
+00000010 00000011 | 02 03 | LSL imm
+00000100 00000101 | 04 05 | LSL imm
+00000110 00000111 | 06 07 | LSL imm
+00001000 00001001 | 08 09 | LSR imm
+]
+after: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+before: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+after: [32, 33, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+before: [0, -16, 50, -8, 0, -16, 60, -8, 0, -16, 70, -8]
+ARMThumbCode: [
+00000000 11110000 | 00 f0 | BL setup
+00110010 11111000 | 32 f8 | BL off
+00000000 11110000 | 00 f0 | BL setup
+00111100 11111000 | 3c f8 | BL off
+00000000 11110000 | 00 f0 | BL setup
+01000110 11111000 | 46 f8 | BL off
+]
+ARMThumbCode: [
+00000000 11110000 | 00 f0 | BL setup
+00111010 11111000 | 3a f8 | BL off
+00000000 11110000 | 00 f0 | BL setup
+01000100 11111000 | 44 f8 | BL off
+]
+after: [0, -16, 58, -8, 0, -16, 68, -8]
+before: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+after: [0, 1, 2, 3, 4, 5]
+before: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+after: [4, 5, 6, 7, 8, 9]
+before: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+after: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 32, 33]
+before: [0, -16, 50, -8, 0, -16, 60, -8, 0, -16, 70, -8]
+ARMThumbCode: [
+00000000 11110000 | 00 f0 | BL setup
+00110010 11111000 | 32 f8 | BL off
+00000000 11110000 | 00 f0 | BL setup
+00111100 11111000 | 3c f8 | BL off
+00000000 11110000 | 00 f0 | BL setup
+01000110 11111000 | 46 f8 | BL off
+]
+ARMThumbCode: [
+00000000 11110000 | 00 f0 | BL setup
+00110010 11111000 | 32 f8 | BL off
+00000000 11110000 | 00 f0 | BL setup
+00111100 11111000 | 3c f8 | BL off
+00000000 11110000 | 00 f0 | BL setup
+01000110 11111000 | 46 f8 | BL off
+00000000 00000000 | 00 00 | LSL imm
+00000000 00000000 | 00 00 | LSL imm
+]
+after: [0, -16, 50, -8, 0, -16, 60, -8, 0, -16, 70, -8, 0, 0, 0, 0]
+before: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+after: [0, 1, 6, 7, 8, 9]
+before: [0, -16, 50, -8, 0, -16, 60, -8, 0, -16, 70, -8]
+ARMThumbCode: [
+00000000 11110000 | 00 f0 | BL setup
+00110010 11111000 | 32 f8 | BL off
+00000000 11110000 | 00 f0 | BL setup
+00111100 11111000 | 3c f8 | BL off
+00000000 11110000 | 00 f0 | BL setup
+01000110 11111000 | 46 f8 | BL off
+]
+ARMThumbCode: [
+00000000 00000000 | 00 00 | LSL imm
+00000000 00000000 | 00 00 | LSL imm
+00000000 11110000 | 00 f0 | BL setup
+00110100 11111000 | 34 f8 | BL off
+00000000 11110000 | 00 f0 | BL setup
+00111110 11111000 | 3e f8 | BL off
+00000000 11110000 | 00 f0 | BL setup
+01001000 11111000 | 48 f8 | BL off
+]
+after: [0, 0, 0, 0, 0, -16, 52, -8, 0, -16, 62, -8, 0, -16, 72, -8]
+before: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+after: [0, 1, 32, 33, 2, 3, 4, 5, 6, 7, 8, 9]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

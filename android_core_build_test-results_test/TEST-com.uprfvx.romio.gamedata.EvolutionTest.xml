@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.romio.gamedata.EvolutionTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:23:45" hostname="ip-10-0-131-130" time="0.02">
+  <properties/>
+  <testcase name="useEstimatedLevelHasEffectOnUpdateEvolutionMethodIfNewEvolutionUsesLevelThreshold()" classname="com.uprfvx.romio.gamedata.EvolutionTest" time="0.006"/>
+  <testcase name="updateEvolutionMethodWorksIfEvoBeforeAndAfterDoNotUseLevelThreshold()" classname="com.uprfvx.romio.gamedata.EvolutionTest" time="0.003"/>
+  <testcase name="updateEvolutionMethodWorksIfEvoBeforeDoesNotUseLevelThresholdAndEvoAfterDoes()" classname="com.uprfvx.romio.gamedata.EvolutionTest" time="0.001"/>
+  <testcase name="useEstimatedLevelHasNoEffectOnUpdateEvolutionMethodIfNewEvolutionDoesNotUseLevelThreshold()" classname="com.uprfvx.romio.gamedata.EvolutionTest" time="0.001"/>
+  <testcase name="updateEvolutionMethodWorksIfEvoBeforeUsesLevelThresholdAndEvoAfterDoesNot()" classname="com.uprfvx.romio.gamedata.EvolutionTest" time="0.003"/>
+  <testcase name="updateEvolutionMethodWorksIfEvoBeforeAndAfterUseLevelThreshold()" classname="com.uprfvx.romio.gamedata.EvolutionTest" time="0.002"/>
+  <system-out><![CDATA[Evo before: (null->null, TRADE, extraInfo:1, estimatedEvoLvl:2)
+Evo after (estimatedEvoLvl must be used for extraInfo): (null->null, LEVEL, extraInfo:2, estimatedEvoLvl:2)
+Evo before: (null->null, TRADE, extraInfo:1, estimatedEvoLvl:2)
+Evo after (estimatedEvoLvl must stay unchanged): (null->null, STONE, extraInfo:3, estimatedEvoLvl:2)
+Evo before: (null->null, TRADE, extraInfo:1, estimatedEvoLvl:2)
+Evo after (estimatedEvoLvl must update and equal extraInfo): (null->null, LEVEL, extraInfo:3, estimatedEvoLvl:3)
+Evo before: (null->null, TRADE, extraInfo:1, estimatedEvoLvl:2)
+Evo after (estimatedEvoLvl must not be used for extraInfo): (null->null, STONE, extraInfo:3, estimatedEvoLvl:2)
+Evo before: (null->null, LEVEL, extraInfo:1, estimatedEvoLvl:1)
+Evo after (estimatedEvoLvl must stay unchanged): (null->null, STONE, extraInfo:3, estimatedEvoLvl:1)
+Evo before: (null->null, LEVEL_DAY, extraInfo:1, estimatedEvoLvl:1)
+Evo after (estimatedEvoLvl must update and equal extraInfo): (null->null, LEVEL_NIGHT, extraInfo:3, estimatedEvoLvl:3)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

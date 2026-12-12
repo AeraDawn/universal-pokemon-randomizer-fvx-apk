@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.romio.graphics.Gen2PlayerCharacterGraphicsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:22:37.677Z" hostname="ip-10-0-131-130" time="0.015">
+  <properties/>
+  <testcase name="spritePaletteIDIsSetCorrectlyFromLowercase()" classname="com.uprfvx.romio.graphics.Gen2PlayerCharacterGraphicsTest" time="0.01"/>
+  <testcase name="spritePaletteIDIsSetCorrectlyWithSpacesAtEnd()" classname="com.uprfvx.romio.graphics.Gen2PlayerCharacterGraphicsTest" time="0.003"/>
+  <testcase name="spritePaletteIDIsSetCorrectly()" classname="com.uprfvx.romio.graphics.Gen2PlayerCharacterGraphicsTest" time="0.002"/>
+  <system-out><![CDATA[Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+Foo: Invalid fish sprite mode
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

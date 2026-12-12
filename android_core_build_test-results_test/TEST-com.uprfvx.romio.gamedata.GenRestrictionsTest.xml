@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.romio.gamedata.GenRestrictionsTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:23:45" hostname="ip-10-0-131-130" time="0.037">
+  <properties/>
+  <testcase name="setAllowEvolutionaryRelatives_True_IsMethodReturnsTrue()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.001"/>
+  <testcase name="initWithIntArg_StateIsZero_DoesNotAllowsEvolutionaryRelatives()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.003"/>
+  <testcase name="initWithIntArg_StateIsZero_AllowsNoGens()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.002"/>
+  <testcase name="toInt_Gen3Allowed_ReturnsEight()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.0"/>
+  <testcase name="nothingSelected_NoGenAllowed_ReturnsTrue()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.002"/>
+  <testcase name="initWithNoArgs_AllowsAllGens()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.0"/>
+  <testcase name="setGenAllowed_Gen1True_IsMethodReturnsTrue()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.002"/>
+  <testcase name="toInt_NoGenAllowed_ReturnsZero()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.001"/>
+  <testcase name="limitToGen_AllAllowedLimitTo3_Gen123Allowed()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.001"/>
+  <testcase name="initWithIntArg_StateIsTwo_AllowsOnlyGen1()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.0"/>
+  <testcase name="initWithNoArgs_AllowsEvolutionaryRelatives()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.001"/>
+  <testcase name="toInt_Gen13Allowed_ReturnsTen()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.002"/>
+  <testcase name="setGenAllowed_Gen1False_IsMethodReturnsFalse()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.0"/>
+  <testcase name="nothingSelected_AllGensAllowed_ReturnsTrue()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.002"/>
+  <testcase name="setAllowEvolutionaryRelatives_False_GetMethodReturnsFalse()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.001"/>
+  <testcase name="toInt_Gen1Allowed_ReturnsTwo()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.002"/>
+  <testcase name="limitToGen_Gen3To5AllowedLimitTo3_Gen3Allowed()" classname="com.uprfvx.romio.gamedata.GenRestrictionsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

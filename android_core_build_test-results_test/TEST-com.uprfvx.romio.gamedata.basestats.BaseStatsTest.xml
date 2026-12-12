@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:23:46" hostname="ip-10-0-131-130" time="0.046">
+  <properties/>
+  <testcase name="init_WithNegativeStat_ThrowsIllegalArgumentException()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.005"/>
+  <testcase name="init_WithValidStats_GettersReturnThoseStats()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.001"/>
+  <testcase name="setBST_NegativeBST_ThrowsIllegalArgumentException()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.001"/>
+  <testcase name="calculateStats_FractionalStatRatios_HighestFractionGetsFirst()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.003"/>
+  <testcase name="calculateStats_MaxBST_AllStatsAreMaxed()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.001"/>
+  <testcase name="calculateStats_HalveBST_HalvedStatsAndBST()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.001"/>
+  <testcase name="init_WithValidStats_BSTReturnsSumOfThoseStats()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.001"/>
+  <testcase name="calculateStats_DoubleBST_DoubledStatsAndBST()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.003"/>
+  <testcase name="setStatRatios_NegativeRatio_ThrowsIllegalArgumentException()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.004"/>
+  <testcase name="calculateStats_AllZeroRatiosNonZeroBST_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.001"/>
+  <testcase name="calculateStats_ZeroRatiosExceptMaxedStat_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.001"/>
+  <testcase name="calculateStats_AboveMaxBST_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.001"/>
+  <testcase name="init_WithStatAboveStatMax_ThrowsIllegalArgumentException()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.001"/>
+  <testcase name="calculateStats_IncreaseBSTWithSomeStatMaxed_OtherStatsIncreaseProportionally()" classname="com.uprfvx.romio.gamedata.basestats.BaseStatsTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.romio.graphics.GBAImageTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:23:46" hostname="ip-10-0-131-130" time="0.041">
+  <properties/>
+  <testcase name="toBytesPlusFromBytesCreatesEqualImage()" classname="com.uprfvx.romio.graphics.GBAImageTest" time="0.012"/>
+  <testcase name="toBytesPlusFromBytesCreatesEqualImageWithNonIndexedBim()" classname="com.uprfvx.romio.graphics.GBAImageTest" time="0.011"/>
+  <testcase name="toBytesMirrorsGFXFunction()" classname="com.uprfvx.romio.graphics.GBAImageTest" time="0.005"/>
+  <testcase name="canInitFromBimWithNonIndexedColors()" classname="com.uprfvx.romio.graphics.GBAImageTest" time="0.001"/>
+  <testcase name="paletteHas16Colors()" classname="com.uprfvx.romio.graphics.GBAImageTest" time="0.001"/>
+  <testcase name="imagesFromSameBimAreEqual()" classname="com.uprfvx.romio.graphics.GBAImageTest" time="0.001"/>
+  <testcase name="canInitFromBimWithIndexedColors()" classname="com.uprfvx.romio.graphics.GBAImageTest" time="0.0"/>
+  <testcase name="toBytesPlusFromBytesCreatesEqualImageWithColumnModeTrue()" classname="com.uprfvx.romio.graphics.GBAImageTest" time="0.001"/>
+  <system-out><![CDATA[GFXFunctions.readTiledImageData() is deprecated. Use GBAImage.toBytes() instead.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

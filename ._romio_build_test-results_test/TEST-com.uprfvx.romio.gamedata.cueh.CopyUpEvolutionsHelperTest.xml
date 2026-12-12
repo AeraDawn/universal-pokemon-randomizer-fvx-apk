@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:22:37.330Z" hostname="ip-10-0-131-130" time="0.054">
+  <properties/>
+  <testcase name="NotInSet_BasicEvo_EvolutionUsesBasicAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.021"/>
+  <testcase name="NonCosmeticForme_EvolutionSanity_UsesAltFormeAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.002"/>
+  <testcase name="NotInSet_MiddleEvo_EvolutionUsesBasicAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="SplitEvo_CopySplitEvos_UsesSplitAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.004"/>
+  <testcase name="NonCosmeticFormeAndEvo_EvolutionSanity_UsesEvolvedAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.0"/>
+  <testcase name="ComplexLine_AppliedInRightOrder()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.002"/>
+  <testcase name="CosmeticFormeAndEvo_NoEvolutionSanity_UsesCosmeticAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="NormalEvo_NoEvolutionSanity_UsesNoEvoAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="NotInSet_FinalEvo_MiddleEvoCountsAsFinal()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="SplitMegaEvoForme_TreatMegasAsEvos_CopySplitEvos_UsesSplitAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.002"/>
+  <testcase name="CosmeticForme_NoEvolutionSanity_UsesCosmeticAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="NonCosmeticFormeAndSplitEvo_EvolutionSanity_UsesSplitAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="SplitMegaEvoForme_NoTreatMegasAsEvos_UsesAltFormeAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.0"/>
+  <testcase name="NormalEvo_EvolutionSanity_UsesEvolvedAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.0"/>
+  <testcase name="NonCosmeticForme_NoEvolutionSanity_UsesAltFormeAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="CosmeticForme_EvolutionSanity_UsesCosmeticAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.003"/>
+  <testcase name="MegaEvoForme_TreatMegasAsEvos_UsesEvolvedAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.0"/>
+  <testcase name="SplitMegaEvoForme_TreatMegasAsEvos_NoCopySplitEvos_UsesBasicAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="NotInSet_SplitEvo_OtherSplitEvoUsesEvolvedAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.0"/>
+  <testcase name="MegaEvoForme_NoTreatMegasAsEvos_UsesAltFormeAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="SplitEvoIntoSameSpecies_CopySplitEvos_UsesEvolvedAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="CosmeticFormeAndEvo_EvolutionSanity_UsesCosmeticAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="NonCosmeticFormeAndEvo_NoEvolutionSanity_UsesAltFormeAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="NotInSet_BaseForme_AltFormeUsesBasicAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="SplitEvoIntoSameSpecies_NoCopySplitEvos_UsesEvolvedAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.001"/>
+  <testcase name="SplitEvo_NoCopySplitEvos_UsesBasicAction()" classname="com.uprfvx.romio.gamedata.cueh.CopyUpEvolutionsHelperTest" time="0.0"/>
+  <system-out><![CDATA[CallCounter[noEvo={}, basic={B=1}, evolved={}, split={}, altForme={}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1}, evolved={}, split={}, altForme={B=1}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1, C=1}, evolved={}, split={}, altForme={}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1}, evolved={}, split={B=1, C=1}, altForme={}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1, B=1}, evolved={C=1}, split={}, altForme={}, cosmetic={}]
+CallCounter[noEvo={A=1, B=1}, basic={}, evolved={}, split={}, altForme={}, cosmetic={C=1}]
+CallCounter[noEvo={A=1, B=1}, basic={}, evolved={}, split={}, altForme={}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1}, evolved={B=1}, split={}, altForme={}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1}, evolved={}, split={B=1, C=1}, altForme={}, cosmetic={}]
+CallCounter[noEvo={A=1}, basic={}, evolved={}, split={}, altForme={}, cosmetic={B=1}]
+CallCounter[noEvo={}, basic={A=1}, evolved={}, split={B=1, C=1}, altForme={}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1}, evolved={}, split={}, altForme={B=1, C=1}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1}, evolved={B=1}, split={}, altForme={}, cosmetic={}]
+CallCounter[noEvo={A=1}, basic={}, evolved={}, split={}, altForme={B=1}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1}, evolved={}, split={}, altForme={}, cosmetic={B=1}]
+CallCounter[noEvo={}, basic={A=1}, evolved={B=1}, split={}, altForme={}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1, B=1, C=1}, evolved={}, split={}, altForme={}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1}, evolved={B=1}, split={}, altForme={}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1}, evolved={}, split={}, altForme={B=1}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1}, evolved={B=1}, split={}, altForme={}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1, B=1}, evolved={}, split={}, altForme={}, cosmetic={C=1}]
+CallCounter[noEvo={A=1, B=1}, basic={}, evolved={}, split={}, altForme={C=1}, cosmetic={}]
+CallCounter[noEvo={}, basic={B=1}, evolved={}, split={}, altForme={}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1}, evolved={B=1}, split={}, altForme={}, cosmetic={}]
+CallCounter[noEvo={}, basic={A=1, B=1, C=1}, evolved={}, split={}, altForme={}, cosmetic={}]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

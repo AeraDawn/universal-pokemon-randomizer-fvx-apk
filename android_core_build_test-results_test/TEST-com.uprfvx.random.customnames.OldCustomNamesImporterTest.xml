@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.random.customnames.OldCustomNamesImporterTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:23:45" hostname="ip-10-0-131-130" time="0.07">
+  <properties/>
+  <testcase name="readPreRNCNTextFilesWorks()" classname="com.uprfvx.random.customnames.OldCustomNamesImporterTest" time="0.058"/>
+  <testcase name="readRNCNFileWorks()" classname="com.uprfvx.random.customnames.OldCustomNamesImporterTest" time="0.008"/>
+  <system-out><![CDATA[CustomNamesSet[trainerNames=[Foo, Bar, Baz], trainerClasses=[Single, Singless], doublesTrainerNames=[Foo&Bar, Foo & Bar], doublesTrainerClasses=[Double couple, Double and double, Double kin, Double team, Double & double, Doubles], pokemonNicknames=[Foomon, Barmon, Bazmon]]
+CustomNamesSet[trainerNames=[Foo, Bar], trainerClasses=[Fooclass, Barclass], doublesTrainerNames=[Foos, Bars], doublesTrainerClasses=[Foosclass, Barsclass], pokemonNicknames=[Foomon, Barmon]]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

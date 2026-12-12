@@ -1,0 +1,5 @@
+total 1536
+drwxr-xr-x 2 runner runner    4096 Dec 12 01:24 .
+drwxr-xr-x 3 runner runner    4096 Dec 12 01:24 ..
+-rw-r--r-- 1 runner runner 1559761 Dec 12 01:24 UPR-FVX-1.6.3-android-release.apk
+-rw-r--r-- 1 runner runner     434 Dec 12 01:24 output-metadata.json

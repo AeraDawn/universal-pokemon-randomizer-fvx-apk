@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.romio.gamedata.SpeciesSetTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:22:37.165Z" hostname="ip-10-0-131-130" time="0.038">
+  <properties/>
+  <testcase name="removingAnElementPreventsItFromGettingChosenByGetRandom()" classname="com.uprfvx.romio.gamedata.SpeciesSetTest" time="0.004"/>
+  <testcase name="unmodifiableSetThrowsWhenAdding()" classname="com.uprfvx.romio.gamedata.SpeciesSetTest" time="0.002"/>
+  <testcase name="unmodifiableSetThrowsWhenClearing()" classname="com.uprfvx.romio.gamedata.SpeciesSetTest" time="0.001"/>
+  <testcase name="sortByTypesWorks()" classname="com.uprfvx.romio.gamedata.SpeciesSetTest" time="0.009"/>
+  <testcase name="unmodifiableSetThrowsWhenRemovingThroughIterator()" classname="com.uprfvx.romio.gamedata.SpeciesSetTest" time="0.001"/>
+  <testcase name="addingElementMultipleTimesDoesNotAffectGetRandom()" classname="com.uprfvx.romio.gamedata.SpeciesSetTest" time="0.005"/>
+  <testcase name="readdingARemovedElementMakesItChoosableByGetRandom()" classname="com.uprfvx.romio.gamedata.SpeciesSetTest" time="0.002"/>
+  <testcase name="sortByTypesWorksWithChangedTypes()" classname="com.uprfvx.romio.gamedata.SpeciesSetTest" time="0.006"/>
+  <testcase name="unmodifiableSetCopiesElementsWhenInitiated()" classname="com.uprfvx.romio.gamedata.SpeciesSetTest" time="0.003"/>
+  <testcase name="unmodifiableSetThrowsWhenRemoving()" classname="com.uprfvx.romio.gamedata.SpeciesSetTest" time="0.001"/>
+  <system-out><![CDATA[[2462, 0, 2538]
+[2525, 2475]
+0.02020202020202011
+[1668, 1654, 1678]
+[Species [name=B, number=1, primaryType=null, secondaryType=null, null], Species [name=A, number=0, primaryType=null, secondaryType=null, null]]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

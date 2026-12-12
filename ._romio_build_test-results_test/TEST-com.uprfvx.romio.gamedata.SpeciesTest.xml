@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.romio.gamedata.SpeciesTest" tests="61" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:22:37.204Z" hostname="ip-10-0-131-130" time="0.085">
+  <properties/>
+  <testcase name="transferAttributesToCopy_WithFormes_FormeSuffixGetsCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="transferAttributesToCopy_WithEvolutions_EvolutionTypeGetsCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="transferAttributesToCopy_WithFormes_MegaEvolutionAttributesGetsCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_WithFormes_EssentiallyCosmeticGetsCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="getForme_FormeNumberIsThatOfCosmeticForme_ReturnsItself()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="transferAttributesToCopy_WithFormes_IgnoreCosmeticFormesGetCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="getFormeNumber_OfBaseForme_ReturnsZero()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="addCosmeticAltForme_ToAltForme_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.005"/>
+  <testcase name="addAltForme_ToAltForme_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_WithGen1BaseStats_TransfersBaseStats()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.009"/>
+  <testcase name="transferAttributesToCopy_WithEVYield_TransfersEVYield()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_WithNonGuaranteedHeldItems_TransfersNonGuaranteedHeldItems()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="setConceptualBaseForme_OnBaseForme_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="transferAttributesToCopy_WithEvolutions_FromReferenceGetCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="setConceptualBaseForme_ConceptualBaseFormeIsAltFormeOfAnotherSpecies_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="transferAttributesToCopy_WithFormes_FormesGetCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="addAltForme_FormeNumberIsZero_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_WithSimplestAttributes_TransfersAllAttributes()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="getFormeNumber_OfAltForme_ReturnsFormeNumberAssignedInSet()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="setEssentiallyCosmetic_OnBaseForme_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="addAltForme_FormeNumberIsUniqueAltFormeIsUnchanged_DoesNotThrow()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="setAlolan_OnBaseForme_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="addCosmeticAltForme_FormeNumberIsAlreadyUsed_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="transferAttributesToCopy_WithShedinjaBaseStats_TransfersBaseStats()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="transferAttributesToCopy_WithFormes_AlolanGetsCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="setIgnoreCosmetic_OnNonEssentiallyCosmeticAltForme_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_WithFormes_FormeNumberGetsCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="getAltFormes_OnlyCosmeticAltFormesAssigned_ReturnsEmptySpeciesSet()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_WithEvolutions_EvolutionExtraInfoGetsCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_WithGuaranteedHeldItem_TransfersGuaranteedHeldItem()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="transferAttributesToCopy_WithBreedingInfo_TransfersBreedingInfo()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_WithEvolutions_EstimatedEvoLvlGetsCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="isBaseForme_OnUnmodifiedSpecies_ReturnsTrue()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="getBaseForme_OfAltForme_ReturnsBaseForme()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="addAltForme_AltFormeIsAltFormeOfAnotherSpecies_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="getForme_FormeNumberIsZero_ReturnsItself()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_WithNormalBaseStats_TransfersBaseStats()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="transferAttributesToCopy_OriginalToCopiesIsNull_ThrowsNullPointerException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_WithFormes_ConceptualBaseFormeGetsCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="transferAttributesToCopy_WithFormes_CosmeticFormesGetCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="getBaseForme_OfBaseForme_ReturnsItself()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_CopyHasDifferentNumber_ThrowsIllegalArgumentException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.002"/>
+  <testcase name="getForme_FormeNumberIsUnassigned_ThrowsNoSuchElementException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.002"/>
+  <testcase name="transferAttributesToCopy_WithEvolutions_ToReferenceGetCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="getAltFormes_NonCosmeticAltFormesAssigned_ReturnsSpeciesSetWithThoseFormes()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="isBaseForme_OnAltForme_ReturnsFalse()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="transferAttributesToCopy_WithEvolutions_MatchingEvolutionsFromAndToAreSame()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_CopyIsNotInOriginalToCopies_ThrowsIllegalArgumentException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="getAltFormes_NoAltFormesAssigned_ReturnsEmptySpeciesSet()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_WithPalettes_TransfersPalettes()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.002"/>
+  <testcase name="setConceptualBaseForme_ConceptualBaseFormeIsBaseForme_ThrowsIllegalArgumentException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="isBaseForme_OnSpeciesWithAltForme_ReturnsTrue()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="transferAttributesToCopy_CopyHasDifferentClass_ThrowsIllegalArgumentException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="getForme_FormeNumberIsThatOfNonCosmeticForme_ReturnsThatForme()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="addAltForme_ToItself_ThrowsIllegalArgumentException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="addAltForme_FormeNumberIsAlreadyUsed_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="setIgnoreCosmetic_OnBaseForme_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="setConceptualBaseForme_AlreadyHasConceptualBaseForme_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <testcase name="getForme_OfAltForme_ThrowsIllegalStateException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.001"/>
+  <testcase name="transferAttributesToCopy_OriginalIsNull_ThrowsNullPointerException()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.002"/>
+  <testcase name="transferAttributesToCopy_WithFormes_BaseFormeGetsCopied()" classname="com.uprfvx.romio.gamedata.SpeciesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

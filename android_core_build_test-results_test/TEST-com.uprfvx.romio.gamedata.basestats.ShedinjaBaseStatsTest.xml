@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.romio.gamedata.basestats.ShedinjaBaseStatsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:23:46" hostname="ip-10-0-131-130" time="0.009">
+  <properties/>
+  <testcase name="setStatRatios_UsingBaseMethod_ThrowsUnsupportedOperationException()" classname="com.uprfvx.romio.gamedata.basestats.ShedinjaBaseStatsTest" time="0.001"/>
+  <testcase name="init_WithValidStats_GettersReturnThoseStats()" classname="com.uprfvx.romio.gamedata.basestats.ShedinjaBaseStatsTest" time="0.003"/>
+  <testcase name="init_WithValidStats_BSTReturnsSumOfThoseStats_TimesSixFifths()" classname="com.uprfvx.romio.gamedata.basestats.ShedinjaBaseStatsTest" time="0.001"/>
+  <testcase name="setBST_WithShedinjasActualStats_ToCurrentBST_DoesNotChangeBST()" classname="com.uprfvx.romio.gamedata.basestats.ShedinjaBaseStatsTest" time="0.0"/>
+  <testcase name="getHp_ReturnsOne()" classname="com.uprfvx.romio.gamedata.basestats.ShedinjaBaseStatsTest" time="0.0"/>
+  <testcase name="setStatRatios_ToShuffledVanillaStats_SetsThemProperly()" classname="com.uprfvx.romio.gamedata.basestats.ShedinjaBaseStatsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

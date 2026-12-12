@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.romio.gbspace.BankDividedFreedSpaceTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:23:46" hostname="ip-10-0-131-130" time="0.017">
+  <properties/>
+  <testcase name="canUnfreeFromReservedBankIfSpecified()" classname="com.uprfvx.romio.gbspace.BankDividedFreedSpaceTest" time="0.01"/>
+  <testcase name="canNotUnfreeFromReservedBankIfNotSpecified()" classname="com.uprfvx.romio.gbspace.BankDividedFreedSpaceTest" time="0.002"/>
+  <testcase name="freedSpaceChunksDoNotMergeOverBankBorders()" classname="com.uprfvx.romio.gbspace.BankDividedFreedSpaceTest" time="0.004"/>
+  <testcase name="canUnfreeFromNonReservedBankWhenNotSpecified()" classname="com.uprfvx.romio.gbspace.BankDividedFreedSpaceTest" time="0.001"/>
+  <system-out><![CDATA[4 bytes, 1 chunks, [0-3](bank size: 4 bytes)
+4 bytes, 1 chunks, [0-3](bank size: 4 bytes)
+16 bytes, 4 chunks, [0-3, 4-7, 8-b, c-f](bank size: 4 bytes)
+5 bytes, 2 chunks, [0-3, 5-5](bank size: 4 bytes)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

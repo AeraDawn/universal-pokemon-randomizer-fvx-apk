@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.uprfvx.romio.gamedata.basestats.Gen1BaseStatsTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-12T01:23:46" hostname="ip-10-0-131-130" time="0.014">
+  <properties/>
+  <testcase name="setStatRatios_UsingBaseMethod_ThrowsUnsupportedOperationException()" classname="com.uprfvx.romio.gamedata.basestats.Gen1BaseStatsTest" time="0.003"/>
+  <testcase name="init_WithValidStats_GettersReturnThoseStats()" classname="com.uprfvx.romio.gamedata.basestats.Gen1BaseStatsTest" time="0.0"/>
+  <testcase name="getSpatk_ThrowsUnsupportedOperationException()" classname="com.uprfvx.romio.gamedata.basestats.Gen1BaseStatsTest" time="0.002"/>
+  <testcase name="init_WithValidStats_BSTReturnsSumOfThoseStats()" classname="com.uprfvx.romio.gamedata.basestats.Gen1BaseStatsTest" time="0.003"/>
+  <testcase name="getSpdef_ThrowsUnsupportedOperationException()" classname="com.uprfvx.romio.gamedata.basestats.Gen1BaseStatsTest" time="0.001"/>
+  <testcase name="init_WithNegativeSpecial_ThrowsIllegalArgumentException()" classname="com.uprfvx.romio.gamedata.basestats.Gen1BaseStatsTest" time="0.001"/>
+  <testcase name="init_WithSpecialAboveMax_ThrowsIllegalArgumentException()" classname="com.uprfvx.romio.gamedata.basestats.Gen1BaseStatsTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

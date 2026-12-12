@@ -1,0 +1,98 @@
+Downloading https://services.gradle.org/distributions/gradle-9.3.1-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 9.3.1!
+
+Here are the highlights of this release:
+ - Test reporting improvements
+ - Error and warning improvements
+ - Build authoring improvements
+
+For more details see https://docs.gradle.org/9.3.1/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :compileJava NO-SOURCE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :utils:compileJava
+> Task :utils:processResources
+> Task :utils:classes
+> Task :utils:jar
+> Task :romio:compileJava
+> Task :romio:processResources
+> Task :romio:classes
+> Task :romio:jar
+> Task :random:compileJava
+
+> Task :random:instrumentForms
+[ant:echo] Patching GUI Designer form binding .class files
+
+> Task :random:processResources
+> Task :random:classes
+> Task :random:jar
+> Task :devtools:compileJava
+
+> Task :devtools:instrumentForms
+[ant:echo] Patching GUI Designer form binding .class files
+
+> Task :devtools:processResources NO-SOURCE
+> Task :devtools:classes
+> Task :devtools:compileTestJava
+> Task :devtools:processTestResources NO-SOURCE
+> Task :devtools:testClasses
+> Task :devtools:test
+> Task :docs:compileJava NO-SOURCE
+> Task :docs:processResources NO-SOURCE
+> Task :docs:classes UP-TO-DATE
+> Task :docs:compileTestJava NO-SOURCE
+> Task :docs:processTestResources NO-SOURCE
+> Task :docs:testClasses UP-TO-DATE
+> Task :docs:test NO-SOURCE
+> Task :romio:compileTestFixturesJava
+> Task :random:compileTestJava
+> Task :random:processTestResources
+> Task :random:testClasses
+> Task :romio:processTestFixturesResources NO-SOURCE
+> Task :romio:testFixturesClasses
+> Task :romio:testFixturesJar
+> Task :random:test
+> Task :romio:compileTestJava
+> Task :romio:processTestResources
+> Task :romio:testClasses
+
+> Task :romio:test
+
+PlayerCharacterGraphicsTest > fromSheetGiveSameImagesAndPalsAsFromSeparate_RSE() FAILED
+    org.opentest4j.AssertionFailedError at PlayerCharacterGraphicsTest.java:51
+
+176 tests completed, 1 failed
+There were failing tests. See the report at: file:///home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/romio/build/reports/tests/test/index.html
+
+> Task :utils:compileTestJava
+> Task :utils:processTestResources
+> Task :utils:testClasses
+
+> Task :utils:test
+
+Gen1CmpTest > dummyTest() FAILED
+    org.opentest4j.AssertionFailedError at Gen1CmpTest.java:28
+
+2 tests completed, 1 failed
+There were failing tests. See the report at: file:///home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/utils/build/reports/tests/test/index.html
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797038507081.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/universal-pokemon-randomizer-fvx-apk/universal-pokemon-randomizer-fvx-apk/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m
+25 actionable tasks: 25 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html
