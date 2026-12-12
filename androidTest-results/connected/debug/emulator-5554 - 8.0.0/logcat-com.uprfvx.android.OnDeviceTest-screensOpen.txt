@@ -1,0 +1,47 @@
+12-12 01:27:46.883  3090  3106 I TestRunner: started: screensOpen(com.uprfvx.android.OnDeviceTest)
+12-12 01:27:46.913  3090  3090 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@9375974 in: PRE_ON_CREATE
+12-12 01:27:46.919  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-12 01:27:46.953  2297  2395 D EGL_emulation: eglMakeCurrent: 0x745ebd8a6c00: ver 3 0 (tinfo 0x745eb0edb6c0)
+12-12 01:27:46.976  3090  3090 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@9375974 in: CREATED
+12-12 01:27:46.977  3090  3090 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@9375974 in: STARTED
+12-12 01:27:46.978  3090  3090 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@9375974 in: RESUMED
+12-12 01:27:46.985  1412  1429 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-12 01:27:46.986  3090  3109 D OpenGLRenderer: HWUI GL Pipeline
+12-12 01:27:46.988  3090  3095 I zygote64: JIT allocated 71KB for compiled code of void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+12-12 01:27:46.988  3090  3095 I zygote64: Compiler allocated 8MB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+12-12 01:27:47.024  3090  3109 D         : HostConnection::get() New Host Connection established 0x745ebd90f5e0, tid 3109
+12-12 01:27:47.025  3090  3109 I OpenGLRenderer: Initialized EGL, version 1.4
+12-12 01:27:47.025  3090  3109 D OpenGLRenderer: Swap behavior 1
+12-12 01:27:47.026  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-12 01:27:47.026  3090  3109 D EGL_emulation: eglCreateContext: 0x745eb0e92fc0: maj 3 min 0 rcv 3
+12-12 01:27:47.027  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-12 01:27:47.028  3090  3109 D EGL_emulation: eglMakeCurrent: 0x745eb0e92fc0: ver 3 0 (tinfo 0x745eb123d9c0)
+12-12 01:27:47.028  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-12 01:27:47.053  3090  3109 D EGL_emulation: eglMakeCurrent: 0x745eb0e92fc0: ver 3 0 (tinfo 0x745eb123d9c0)
+12-12 01:27:47.367  1622  1672 I ActivityManager: Displayed com.uprfvx.android/.MainActivity: +469ms
+12-12 01:27:47.385  3090  3090 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@9375974 in: PAUSED
+12-12 01:27:47.391  3090  3090 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.SettingsActivity@e742977 in: PRE_ON_CREATE
+12-12 01:27:47.454  3090  3095 I zygote64: Do full code cache collection, code=251KB, data=158KB
+12-12 01:27:47.454  3090  3095 I zygote64: After code cache collection, code=191KB, data=86KB
+12-12 01:27:47.471  3090  3095 I zygote64: Do partial code cache collection, code=192KB, data=105KB
+12-12 01:27:47.472  3090  3095 I zygote64: After code cache collection, code=192KB, data=105KB
+12-12 01:27:47.472  3090  3095 I zygote64: Increasing code cache capacity to 1024KB
+12-12 01:27:47.472  3090  3095 I zygote64: JIT allocated 53KB for compiled code of void android.view.View.<init>(android.content.Context, android.util.AttributeSet, int, int)
+12-12 01:27:47.472  3090  3095 I zygote64: Compiler allocated 4MB to compile void android.view.View.<init>(android.content.Context, android.util.AttributeSet, int, int)
+12-12 01:27:47.666  3090  3090 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.SettingsActivity@e742977 in: CREATED
+12-12 01:27:47.666  3090  3090 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.SettingsActivity@e742977 in: STARTED
+12-12 01:27:47.668  3090  3090 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.SettingsActivity@e742977 in: RESUMED
+12-12 01:27:47.791  3090  3095 I zygote64: Do full code cache collection, code=503KB, data=269KB
+12-12 01:27:47.791  3090  3095 I zygote64: After code cache collection, code=456KB, data=223KB
+12-12 01:27:47.794  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-12 01:27:47.795  1393  1393 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-12 01:27:47.796  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-12 01:27:47.873  3090  3095 I zygote64: Do partial code cache collection, code=498KB, data=270KB
+12-12 01:27:47.879  3090  3095 I zygote64: After code cache collection, code=498KB, data=271KB
+12-12 01:27:47.879  3090  3095 I zygote64: Increasing code cache capacity to 2MB
+12-12 01:27:47.888  3090  3109 D EGL_emulation: eglMakeCurrent: 0x745eb0e92fc0: ver 3 0 (tinfo 0x745eb123d9c0)
+12-12 01:27:47.997  1622  1672 I ActivityManager: Displayed com.uprfvx.android/.SettingsActivity: +609ms
+12-12 01:27:48.058  3090  3090 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@9375974 in: STOPPED
+12-12 01:27:48.061  3090  3090 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.SettingsActivity@e742977 in: PAUSED
+12-12 01:27:48.071  3090  3090 D LifecycleMonitor: Lifecycle status change: com.uprfvx.android.MainActivity@9375974 in: DESTROYED
+12-12 01:27:48.085  3090  3106 I TestRunner: finished: screensOpen(com.uprfvx.android.OnDeviceTest)

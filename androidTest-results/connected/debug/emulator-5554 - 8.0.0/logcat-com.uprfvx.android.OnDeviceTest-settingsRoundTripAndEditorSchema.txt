@@ -1,0 +1,5 @@
+12-12 01:27:46.838  3090  3106 I TestRunner: started: settingsRoundTripAndEditorSchema(com.uprfvx.android.OnDeviceTest)
+12-12 01:27:46.843  3090  3095 I zygote64: Do partial code cache collection, code=119KB, data=69KB
+12-12 01:27:46.844  3090  3095 I zygote64: After code cache collection, code=119KB, data=69KB
+12-12 01:27:46.844  3090  3095 I zygote64: Increasing code cache capacity to 512KB
+12-12 01:27:46.881  3090  3106 I TestRunner: finished: settingsRoundTripAndEditorSchema(com.uprfvx.android.OnDeviceTest)

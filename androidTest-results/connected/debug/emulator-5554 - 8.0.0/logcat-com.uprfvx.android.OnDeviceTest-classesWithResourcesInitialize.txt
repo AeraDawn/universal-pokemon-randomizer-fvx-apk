@@ -1,0 +1,2 @@
+12-12 01:27:48.191  3090  3106 I TestRunner: started: classesWithResourcesInitialize(com.uprfvx.android.OnDeviceTest)
+12-12 01:27:48.227  3090  3106 I TestRunner: finished: classesWithResourcesInitialize(com.uprfvx.android.OnDeviceTest)

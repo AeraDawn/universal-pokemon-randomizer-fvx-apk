@@ -1,0 +1,2 @@
+12-12 01:27:48.228  3090  3106 I TestRunner: started: dataFolderIsUnpackedAndUsedByTheCore(com.uprfvx.android.OnDeviceTest)
+12-12 01:27:48.231  3090  3106 I TestRunner: finished: dataFolderIsUnpackedAndUsedByTheCore(com.uprfvx.android.OnDeviceTest)

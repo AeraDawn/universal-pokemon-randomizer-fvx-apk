@@ -1,0 +1,2 @@
+12-12 01:27:49.242  3090  3106 I TestRunner: started: guiStringsAndMiscTweaksLoad(com.uprfvx.android.OnDeviceTest)
+12-12 01:27:49.244  3090  3106 I TestRunner: finished: guiStringsAndMiscTweaksLoad(com.uprfvx.android.OnDeviceTest)

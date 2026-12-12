@@ -1,0 +1,2 @@
+12-12 01:27:49.246  3090  3106 I TestRunner: started: customPlayerGraphicsMatchTheDesktop(com.uprfvx.android.OnDeviceTest)
+12-12 01:27:51.351  3090  3106 I TestRunner: finished: customPlayerGraphicsMatchTheDesktop(com.uprfvx.android.OnDeviceTest)

@@ -1,0 +1,4 @@
+12-12 01:27:46.451  3090  3106 I TestRunner: started: romOpenerRejectsNonRomsWithoutCrashing(com.uprfvx.android.OnDeviceTest)
+12-12 01:27:46.761  3090  3095 I zygote64: Do full code cache collection, code=123KB, data=74KB
+12-12 01:27:46.762  3090  3095 I zygote64: After code cache collection, code=116KB, data=62KB
+12-12 01:27:46.837  3090  3106 I TestRunner: finished: romOpenerRejectsNonRomsWithoutCrashing(com.uprfvx.android.OnDeviceTest)
