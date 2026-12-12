@@ -237,11 +237,13 @@ public class OnDeviceTest {
         Activity mainActivity = inst.startActivitySync(main);
         inst.waitForIdleSync();
         assertFalse(mainActivity.isFinishing());
+        assertBelowTitleBar(mainActivity);
 
         Intent settings = new Intent(app(), SettingsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         Activity settingsActivity = inst.startActivitySync(settings);
         inst.waitForIdleSync();
         assertFalse(settingsActivity.isFinishing());
+        assertBelowTitleBar(settingsActivity);
 
         // every section of the settings
         int sections = GuiHost.sections().size();
@@ -251,6 +253,7 @@ public class OnDeviceTest {
             Activity sectionActivity = inst.startActivitySync(section);
             inst.waitForIdleSync();
             assertFalse("section " + i, sectionActivity.isFinishing());
+            assertBelowTitleBar(sectionActivity);
             sectionActivity.finish();
             inst.waitForIdleSync();
         }
@@ -260,6 +263,27 @@ public class OnDeviceTest {
         onMain(() -> {
             AppState.romHandler = null;
             GuiHost.romUnloaded();
+        });
+    }
+
+    /** The screen's content starts below the title bar and ends above the navigation bar (not behind them). */
+    private static void assertBelowTitleBar(Activity activity) {
+        onMain(() -> {
+            android.view.View content = activity.findViewById(android.R.id.content);
+            android.view.View decor = activity.getWindow().getDecorView();
+            int[] at = new int[2];
+            content.getLocationOnScreen(at);
+            int titleBar = activity.getActionBar() == null ? 0 : activity.getActionBar().getHeight();
+            assertTrue(activity.getClass().getSimpleName() + " content starts at " + at[1]
+                    + ", title bar is " + titleBar + " high", titleBar > 0 && at[1] >= titleBar);
+            android.view.WindowInsets insets = decor.getRootWindowInsets();
+            if (insets != null) {
+                int bottom = at[1] + content.getHeight();
+                int navigationBar = insets.getStableInsetBottom();
+                assertTrue(activity.getClass().getSimpleName() + " content ends at " + bottom + " of "
+                        + decor.getHeight() + ", navigation bar " + navigationBar,
+                        bottom <= decor.getHeight() - navigationBar);
+            }
         });
     }
 }

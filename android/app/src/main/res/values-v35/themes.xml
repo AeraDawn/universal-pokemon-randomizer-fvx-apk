@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 15 draws apps behind the title bar and navigation bar ("edge-to-edge") unless they
+         opt out; the screens are laid out to sit between the bars, as on older Android versions. -->
+    <style name="AppTheme" parent="AppTheme.Base">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>
