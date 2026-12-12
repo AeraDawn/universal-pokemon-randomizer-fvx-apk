@@ -1037,7 +1037,7 @@ public class RandomizationLogger {
         // Sort trainers by level so they appear in the log in the game's original order
         List<Trainer> orderedBosses = bossTrainers.values().stream()
                 .sorted((l1, l2) -> Integer.compare(getMaxGymLeaderLevel(l1), getMaxGymLeaderLevel(l2)))
-                .toList();
+                .collect(Collectors.toList());
 
         // Print trainers
         for (Trainer t : orderedBosses) {

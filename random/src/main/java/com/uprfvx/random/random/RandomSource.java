@@ -65,6 +65,48 @@ public class RandomSource {
         return cosmetic.calls;
     }
 
+    /**
+     * The same as {@code random.nextInt(origin, bound)} (Java 17+), which Android only has
+     * from Android 15. Uses the same algorithm as the JDK, so a seed gives the same results.
+     */
+    public static int nextInt(Random random, int origin, int bound) {
+        if (origin >= bound) {
+            throw new IllegalArgumentException("bound must be greater than origin");
+        }
+        int r = random.nextInt();
+        int n = bound - origin;
+        int m = n - 1;
+        if ((n & m) == 0) {
+            r = (r & m) + origin;
+        } else if (n > 0) {
+            for (int u = r >>> 1; u + m - (r = u % n) < 0; u = random.nextInt() >>> 1) {
+                // reject over-represented candidates
+            }
+            r += origin;
+        } else {
+            while (r < origin || r >= bound) {
+                r = random.nextInt();
+            }
+        }
+        return r;
+    }
+
+    /**
+     * The same as {@code random.nextDouble(origin, bound)} (Java 17+), which Android only has
+     * from Android 15. Uses the same algorithm as the JDK, so a seed gives the same results.
+     */
+    public static double nextDouble(Random random, double origin, double bound) {
+        if (!(origin < bound && bound - origin < Double.POSITIVE_INFINITY)) {
+            throw new IllegalArgumentException("bound must be greater than origin, and the range finite");
+        }
+        double r = random.nextDouble();
+        r = r * (bound - origin) + origin;
+        if (r >= bound) {
+            r = Math.nextDown(bound);
+        }
+        return r;
+    }
+
     private static class RandomWithCounter extends Random {
 
         private int calls = 0;

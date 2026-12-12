@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.Stack;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
 /**
  * Universal implementation for things that have "copy X up evolutions/formes" support.<br>
@@ -232,7 +233,7 @@ public class CopyUpEvolutionsHelper {
         SpeciesSet allSpecs = speciesSetSupplier.get();
 
         List<Evolution> validEvolutionsTo = to.getEvolutionsTo().stream()
-                .filter(evo -> allSpecs.contains(evo.getFrom())).toList();
+                .filter(evo -> allSpecs.contains(evo.getFrom())).collect(Collectors.toList());
         if (!validEvolutionsTo.isEmpty() && !to.isEssentiallyCosmetic()) {
             return new CopyUpRelation(to.getEvolutionsTo().get(0).getFrom(), to);
 

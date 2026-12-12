@@ -30,6 +30,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * A record for all lists of custom names; for trainers, trainer classes, and (gift/trade) Pokémon nicknames.
@@ -62,7 +63,7 @@ public record CustomNamesSet(List<String> trainerNames, List<String> trainerClas
 
     private static List<String> readLines(String path) throws IOException {
         return Files.readAllLines(Path.of(path), StandardCharsets.UTF_8).stream()
-                .map(String::trim).map(String::strip).toList();
+                .map(String::trim).map(String::strip).collect(Collectors.toList());
     }
 
     public static void writeNamesToFile(CustomNamesSet customNamesSet) throws IOException {

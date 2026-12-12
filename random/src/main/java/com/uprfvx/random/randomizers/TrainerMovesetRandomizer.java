@@ -625,7 +625,7 @@ public class TrainerMovesetRandomizer extends Randomizer {
                         .filter(ml -> ml.level <= tp.getLevel())
                         .filter(unused -> this.random.nextDouble() < preEvoMoveProbability)
                         .map(ml -> moves.get(ml.move))
-                        .distinct().toList());
+                        .distinct().collect(Collectors.toList()));
             }
         }
 

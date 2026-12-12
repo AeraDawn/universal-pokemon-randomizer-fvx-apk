@@ -18,6 +18,7 @@ import java.io.InputStreamReader;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * Randomizer for move names. This is a purely cosmetic feature, it does not affect gameplay.
@@ -132,7 +133,7 @@ public class MoveNameRandomizer extends Randomizer {
         usedMoveNames.clear();
         List<Move> moves = romHandler.getMoves();
         int maxNameLength = romHandler.getMaxMoveNameLength();
-        boolean useUpperCase = detectUpperCaseNames(moves.stream().filter(Objects::nonNull).map(mv -> mv.name).toList());
+        boolean useUpperCase = detectUpperCaseNames(moves.stream().filter(Objects::nonNull).map(mv -> mv.name).collect(Collectors.toList()));
         for (Move mv : moves) {
             if (mv != null && mv.internalId != MoveIDs.struggle) {
                 String name = getRandomMoveName(mv, mv.type, maxNameLength);

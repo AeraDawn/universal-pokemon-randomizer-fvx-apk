@@ -1,5 +1,7 @@
 package com.uprfvx.random.randomizers;
 
+import com.uprfvx.random.random.RandomSource;
+
 import com.uprfvx.random.Settings;
 import com.uprfvx.romio.constants.SpeciesIDs;
 import com.uprfvx.romio.gamedata.ExpCurve;
@@ -58,7 +60,7 @@ public class SpeciesBaseStatRandomizer extends Randomizer {
         modifiersBySpecies = new HashMap<>();
 
         BasicSpeciesAction basicSpeciesAction = pk -> {
-            double modifier = random.nextDouble(1.0 - maxModifier, 1.0 + maxModifier);
+            double modifier = RandomSource.nextDouble(random, 1.0 - maxModifier, 1.0 + maxModifier);
             modifiersBySpecies.put(pk, modifier);
             applyBSTModifier(pk, modifier);
         };
@@ -240,7 +242,7 @@ public class SpeciesBaseStatRandomizer extends Randomizer {
             if (pk.isEssentiallyCosmetic()) continue;
 
             // between Sunkern and Arceus; almost all mons are between here to this day
-            int newBST = random.nextInt(SUNKERN_BST, ARCEUS_BST);
+            int newBST = RandomSource.nextInt(random, SUNKERN_BST, ARCEUS_BST);
             pk.getBaseStats().setBST(newBST);
         }
 

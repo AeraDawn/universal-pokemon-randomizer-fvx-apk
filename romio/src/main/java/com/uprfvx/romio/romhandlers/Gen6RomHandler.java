@@ -956,7 +956,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
         try {
             byte[] staticCRO = readFile(romEntry.getFile("StaticPokemon"));
 
-            List<Integer> starterIndices = Arrays.stream(romEntry.getArrayValue("StarterIndices")).boxed().toList();
+            List<Integer> starterIndices = Arrays.stream(romEntry.getArrayValue("StarterIndices")).boxed().collect(Collectors.toList());
 
             // Gift Pokemon
             int count = Gen6Constants.getGiftPokemonCount(romEntry.getRomType());
@@ -995,7 +995,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
             byte[] staticCRO = readFile(romEntry.getFile("StaticPokemon"));
             byte[] displayCRO = readFile(romEntry.getFile("StarterDisplay"));
 
-            List<Integer> starterIndices = Arrays.stream(romEntry.getArrayValue("StarterIndices")).boxed().toList();
+            List<Integer> starterIndices = Arrays.stream(romEntry.getArrayValue("StarterIndices")).boxed().collect(Collectors.toList());
 
             // Gift Pokemon
             int count = Gen6Constants.getGiftPokemonCount(romEntry.getRomType());
@@ -1060,7 +1060,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
         try {
             byte[] staticCRO = readFile(romEntry.getFile("StaticPokemon"));
 
-            List<Integer> starterIndices = Arrays.stream(romEntry.getArrayValue("StarterIndices")).boxed().toList();
+            List<Integer> starterIndices = Arrays.stream(romEntry.getArrayValue("StarterIndices")).boxed().collect(Collectors.toList());
 
             // Gift Pokemon
             int count = Gen6Constants.getGiftPokemonCount(romEntry.getRomType());
@@ -1086,7 +1086,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
         try {
             byte[] staticCRO = readFile(romEntry.getFile("StaticPokemon"));
 
-            List<Integer> starterIndices = Arrays.stream(romEntry.getArrayValue("StarterIndices")).boxed().toList();
+            List<Integer> starterIndices = Arrays.stream(romEntry.getArrayValue("StarterIndices")).boxed().collect(Collectors.toList());
 
             // Gift Pokemon
             int count = Gen6Constants.getGiftPokemonCount(romEntry.getRomType());
@@ -1865,7 +1865,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
 
     @Override
     public void saveTrainerClasses() {
-        List<String> names = trainerClasses.stream().map(TrainerClass::getName).toList();
+        List<String> names = trainerClasses.stream().map(TrainerClass::getName).collect(Collectors.toList());
         setStrings(false, romEntry.getIntValue("TrainerClassesTextOffset"), names);
         try {
             writeStringsForAllLanguages(names, romEntry.getIntValue("TrainerClassesTextOffset"));
@@ -2137,7 +2137,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
     }
 
     private void saveTrainerNames() {
-        List<String> trainerNames = trainers.stream().map(Trainer::getName).toList();
+        List<String> trainerNames = trainers.stream().map(Trainer::getName).collect(Collectors.toList());
 
         List<String> tnames = getStrings(false, romEntry.getIntValue("TrainerNamesTextOffset"));
         List<String> newTNames = new ArrayList<>(trainerNames);
@@ -2277,7 +2277,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
                 statics.add(se);
             }
 
-            List<Integer> skipStarters = Arrays.stream(romEntry.getArrayValue("StarterIndices")).boxed().toList();
+            List<Integer> skipStarters = Arrays.stream(romEntry.getArrayValue("StarterIndices")).boxed().collect(Collectors.toList());
 
             // Gift Pokemon
             count = Gen6Constants.getGiftPokemonCount(romEntry.getRomType());
@@ -2416,7 +2416,7 @@ public class Gen6RomHandler extends Abstract3DSRomHandler {
                 writeStaticEncounter(staticCRO, i, staticIter.next());
             }
 
-            List<Integer> skipStarters = Arrays.stream(romEntry.getArrayValue("StarterIndices")).boxed().toList();
+            List<Integer> skipStarters = Arrays.stream(romEntry.getArrayValue("StarterIndices")).boxed().collect(Collectors.toList());
 
             // Gift Pokemon
             int giftCount = Gen6Constants.getGiftPokemonCount(romEntry.getRomType());

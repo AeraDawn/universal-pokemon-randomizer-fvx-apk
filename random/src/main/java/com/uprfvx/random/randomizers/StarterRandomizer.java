@@ -6,6 +6,7 @@ import com.uprfvx.romio.gamedata.*;
 import com.uprfvx.romio.romhandlers.RomHandler;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class StarterRandomizer extends Randomizer {
 
@@ -338,7 +339,7 @@ public class StarterRandomizer extends Randomizer {
         List<Species> romSpecies = romHandler.getSpeciesInclFormes()
                 .stream()
                 .filter(pk -> pk == null || !pk.isEssentiallyCosmetic())
-                .toList();
+                .collect(Collectors.toList());
 
         for (int customStarter : starterIndices) {
             if (!(customStarter == 0)) {

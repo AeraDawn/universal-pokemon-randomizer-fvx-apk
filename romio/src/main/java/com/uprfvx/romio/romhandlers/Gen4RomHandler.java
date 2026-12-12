@@ -2702,7 +2702,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 
 	@Override
 	public void saveTrainerClasses() {
-		List<String> names = trainerClasses.stream().map(TrainerClass::getName).toList();
+		List<String> names = trainerClasses.stream().map(TrainerClass::getName).collect(Collectors.toList());
 		setStrings(romEntry.getIntValue("TrainerClassesTextOffset"), names);
 	}
 
@@ -2942,7 +2942,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 	}
 
 	private void saveTrainerNames() {
-		List<String> trainerNames = trainers.stream().map(Trainer::getName).toList();
+		List<String> trainerNames = trainers.stream().map(Trainer::getName).collect(Collectors.toList());
 
 		List<String> oldTNames = getStrings(romEntry.getIntValue("TrainerNamesTextOffset"));
 		List<String> newTNames = new ArrayList<>(trainerNames);
@@ -3644,7 +3644,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 		List<Move> posMoves = moveIDs.stream().map(moveID -> moves[moveID])
 				.distinct()
 				.sorted(Comparator.comparingDouble(m -> calculateMoveStrength(m, pk)))
-				.toList();
+				.collect(Collectors.toList());
 		return posMoves.get(posMoves.size() - 1);
 	}
 

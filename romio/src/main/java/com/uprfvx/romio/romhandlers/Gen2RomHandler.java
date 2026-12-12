@@ -579,7 +579,7 @@ public class Gen2RomHandler extends AbstractGBCRomHandler {
         int pointerOffset = namesTableOffset + 4;
         int[] bankOffsets = new int[] { namesTableOffset + 3 };
 
-        List<String> moveNames = Arrays.stream(moves).skip(1).map(m -> m.name).toList();
+        List<String> moveNames = Arrays.stream(moves).skip(1).map(m -> m.name).collect(Collectors.toList());
         DataRewriter<List<String>> dw = new IndirectBankDataRewriter<>(bankOffsets);
         dw.rewriteData(pointerOffset, moveNames, this::variableLengthStringsToBytes,
                 o -> lengthOfStringsAt(o, moveNames.size()));
@@ -2185,7 +2185,7 @@ public class Gen2RomHandler extends AbstractGBCRomHandler {
     public List<Integer> getTCNameLengthsByTrainer() {
         int traineramount = romEntry.getIntValue("TrainerClassAmount");
         int[] trainerclasslimits = romEntry.getArrayValue("TrainerDataClassCounts");
-        List<String> tcNames = trainerClasses.stream().map(TrainerClass::getName).toList();
+        List<String> tcNames = trainerClasses.stream().map(TrainerClass::getName).collect(Collectors.toList());
         List<Integer> tcLengthsByT = new ArrayList<>();
 
         for (int i = 0; i < traineramount; i++) {

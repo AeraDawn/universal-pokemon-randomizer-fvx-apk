@@ -3068,8 +3068,8 @@ public class Gen3RomHandler extends AbstractGBRomHandler {
     @Override
     public List<Shop> getShops() {
         List<String> shopNames = Gen3Constants.getShopNames(romEntry.getRomType());
-        List<Integer> mainGameShops = Arrays.stream(romEntry.getArrayValue("MainGameShops")).boxed().toList();
-        List<Integer> skipShops = Arrays.stream(romEntry.getArrayValue("SkipShops")).boxed().toList();
+        List<Integer> mainGameShops = Arrays.stream(romEntry.getArrayValue("MainGameShops")).boxed().collect(Collectors.toList());
+        List<Integer> skipShops = Arrays.stream(romEntry.getArrayValue("SkipShops")).boxed().collect(Collectors.toList());
 
         List<Shop> shops = new ArrayList<>();
         int[] shopPointerOffsets = romEntry.getArrayValue("ShopPointerOffsets");
