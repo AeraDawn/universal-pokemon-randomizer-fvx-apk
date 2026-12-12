@@ -3,8 +3,10 @@
 //
 // Nothing is copied into this folder by hand. At build time the sources are taken from the desktop
 // modules, with only these mechanical changes:
-//  - imports of java.awt / javax.imageio / javax.naming / javax.print point to the :compat stand-ins,
-//  - the Swing GUI and the CLI are left out (MiscTweakStrings, which only reads strings, is kept),
+//  - imports of java.awt / javax.swing / javax.imageio / javax.naming / javax.print and FlatLaf point
+//    to the :compat stand-ins (the desktop GUI's logic runs on them; the app draws its controls),
+//  - classes designed in IntelliJ's GUI designer get a call to FormLoader, which builds their
+//    controls from their .form files (IntelliJ's build step generates that code on the desktop),
 //  - Generation 7 (Sun/Moon/Ultra Sun/Ultra Moon) is left out of the Android build,
 //  - the JNA wrapper for the Windows-only Lunar Compress .dll is replaced (see src/main/java).
 plugins {
@@ -21,9 +23,6 @@ java {
 val desktopRoot: File = rootProject.projectDir.parentFile
 
 val excludedSources = listOf(
-    // GUI (Swing) and command line front ends
-    "com/uprfvx/random/cli/**",
-    "com/uprfvx/romio/romio/ROMFilter.java", // a Swing file filter
     // Windows-only native library wrapper (replaced in src/main/java)
     "compressors/LunarCompressLibrary.java",
     // Generation 7 is not part of the Android build
@@ -32,26 +31,40 @@ val excludedSources = listOf(
     "com/uprfvx/romio/constants/enctaggers/Gen7EncounterAreaTagger.java",
 )
 
+/** The classes that have a .form file (designed in IntelliJ's GUI designer). */
+val formClasses: Set<String> = File(desktopRoot, "random/src/main/java/com/uprfvx/random/gui")
+    .listFiles { f -> f.name.endsWith(".form") }!!.map { it.name.removeSuffix(".form") }.toSet()
+
+val formClassDeclaration = Regex("""^public class (\w+)\b.*\{\s*$""")
+
+/** The line-by-line source changes described above. */
+fun androidSourceLine(line: String): String {
+    var l = line.replace("java.awt", "com.uprfvx.compat.awt")
+        .replace("javax.swing", "com.uprfvx.compat.swing")
+        .replace("javax.imageio", "com.uprfvx.compat.imageio")
+        .replace("javax.naming", "com.uprfvx.compat.naming")
+        .replace("javax.print.attribute", "com.uprfvx.compat.print")
+        .replace("com.formdev.flatlaf", "com.uprfvx.compat.flatlaf")
+        // the lists of RomHandler factories: drop Gen 7 (Java allows the trailing comma left behind)
+        .replace("new Gen7RomHandler.Factory()", "")
+    val m = formClassDeclaration.find(l)
+    if (m != null && m.groupValues[1] in formClasses) {
+        // runs before the constructor body, like IntelliJ's generated $$$setupUI$$$() call
+        l += " private final Object \$\$\$uprFormSetup\$\$\$ = com.uprfvx.compat.swing.FormLoader.setupUI(this);"
+    }
+    return l
+}
+
 val prepareCoreSources by tasks.registering(Sync::class) {
     description = "Copies the desktop randomizer sources, pointing desktop-only APIs at the :compat stand-ins."
     for (module in listOf("utils", "romio", "random")) {
         from(File(desktopRoot, "$module/src/main/java"))
     }
     include("**/*.java")
-    exclude { element ->
-        val path = element.relativePath.pathString
-        path.contains("/gui/") && !path.endsWith("gui/MiscTweakStrings.java")
-    }
     exclude(excludedSources)
     filteringCharset = "UTF-8"
-    filter { line ->
-        line.replace("java.awt", "com.uprfvx.compat.awt")
-            .replace("javax.imageio", "com.uprfvx.compat.imageio")
-            .replace("javax.naming", "com.uprfvx.compat.naming")
-            .replace("javax.print.attribute", "com.uprfvx.compat.print")
-            // RomOpener's list of RomHandler factories: drop Gen 7 (Java allows the trailing comma left behind)
-            .replace("new Gen7RomHandler.Factory()", "")
-    }
+    filter { line -> androidSourceLine(line) }
+    inputs.property("formClasses", formClasses.sorted().joinToString(","))
     into(layout.buildDirectory.dir("generated/upr-core/java"))
 }
 
@@ -63,12 +76,15 @@ val prepareCoreResources by tasks.registering(Sync::class) {
     from(File(desktopRoot, "romio/src/main/resources")) {
         exclude("com/uprfvx/romio/romentries/gen7_offsets.ini")
     }
+    // the GUI's .form files, read by FormLoader
+    from(File(desktopRoot, "random/src/main/java")) {
+        include("**/*.form")
+    }
     from(File(desktopRoot, "random/src/main/resources")) {
         // these are read from disk instead, so the app ships them as assets (see :app)
         exclude("data/custom_player_graphics/**")
         exclude("data/custom_player_graphics_unused/**")
         exclude("data/trainer_and_mon_names/**")
-        exclude("com/uprfvx/random/gui/*.gif")
     }
     into(layout.buildDirectory.dir("generated/upr-core/resources"))
 }

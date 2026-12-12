@@ -92,36 +92,85 @@ public class OnDeviceTest {
                 + "\nfound but not expected: " + unexpected, missing.isEmpty() && unexpected.isEmpty());
     }
 
-    @Test
-    public void settingsRoundTripAndEditorSchema() throws Exception {
-        Settings s = AppState.defaultSettings();
-        String str = s.toString();
-        assertEquals(str, Settings.fromString(str).toString());
+    /** Runs on the main thread, as the app runs the desktop window's logic there. */
+    private static void onMain(Runnable r) {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(r);
+    }
 
-        SettingsSchema schema = SettingsSchema.get(app());
-        assertTrue("editable settings: " + schema.items.size(), schema.items.size() > 150);
-        Settings working = Settings.fromString(str);
-        // change every setting through the editor's reflection, then check the settings string still works
-        for (SettingsSchema.Item item : schema.items) {
-            Object v = item.get(working);
-            switch (item.kind) {
-                case BOOLEAN:
-                    item.set(working, !Boolean.TRUE.equals(v));
-                    break;
-                case ENUM:
-                    Object[] c = item.type.getEnumConstants();
-                    item.set(working, c[c.length - 1]);
-                    break;
-                case INT:
-                    item.set(working, item.min != null ? item.max : 1);
-                    break;
-                default:
-                    break;
+    private static void collect(com.uprfvx.compat.awt.Component c, List<com.uprfvx.compat.awt.Component> out) {
+        if (!c.isVisible()) return;
+        out.add(c);
+        if (c instanceof com.uprfvx.compat.swing.JTabbedPane) {
+            com.uprfvx.compat.swing.JTabbedPane t = (com.uprfvx.compat.swing.JTabbedPane) c;
+            for (int i = 0; i < t.getTabCount(); i++) collect(t.getComponentAt(i), out);
+        } else if (c instanceof com.uprfvx.compat.awt.Container) {
+            for (com.uprfvx.compat.awt.Component k : ((com.uprfvx.compat.awt.Container) c).getComponents()) {
+                collect(k, out);
             }
         }
-        String changed = working.toString();
-        assertFalse(changed.equals(str));
-        assertEquals(changed, Settings.fromString(changed).toString());
+    }
+
+    /**
+     * The desktop window's logic, for each generation: loading a game sets up the sections without
+     * errors, every visible option can be clicked (running the window's own listeners), and the
+     * settings come out as a settings string that can be loaded back.
+     */
+    @Test
+    public void desktopSettingsWindowWorksForEachGeneration() {
+        List<String> messages = new ArrayList<>();
+        com.uprfvx.compat.swing.JOptionPane.setHandler(new com.uprfvx.compat.swing.JOptionPane.Handler() {
+            @Override
+            public void showMessage(String title, Object message, int type) {
+                messages.add(String.valueOf(message));
+            }
+
+            @Override
+            public int ask(String title, Object message, int optionType, Object[] options, Object initial) {
+                messages.add(String.valueOf(message));
+                return com.uprfvx.compat.swing.JOptionPane.CLOSED_OPTION;
+            }
+        });
+        for (int gen = 1; gen <= 6; gen++) {
+            int generation = gen;
+            onMain(() -> {
+                com.uprfvx.romio.romhandlers.RomHandler rom = FakeRom.of(generation);
+                AppState.romHandler = rom;
+                GuiHost.romLoaded(rom);
+                assertTrue("errors loading gen " + generation + ": " + messages, messages.isEmpty());
+
+                List<GuiHost.Section> sections = GuiHost.sections();
+                assertTrue(sections.size() >= 10);
+                int shown = 0;
+                for (GuiHost.Section s : sections) if (SwingViews.hasVisibleControls(s.content)) shown++;
+                assertTrue("sections shown for gen " + generation + ": " + shown, shown >= 8);
+
+                String before = GuiHost.currentSettings().toString();
+                assertEquals(before, Settings.fromString(before).toString());
+
+                // click every visible check box and radio button, as a user could
+                List<com.uprfvx.compat.awt.Component> all = new ArrayList<>();
+                for (GuiHost.Section s : sections) collect(s.content, all);
+                int clicked = 0;
+                for (com.uprfvx.compat.awt.Component c : all) {
+                    if (c instanceof com.uprfvx.compat.swing.JToggleButton && c.isEnabled() && c.isVisible()) {
+                        ((com.uprfvx.compat.swing.AbstractButton) c).doClick();
+                        clicked++;
+                    }
+                }
+                assertTrue("clicked " + clicked, clicked > 50);
+                String changedString = GuiHost.currentSettings().toString();
+
+                // loading settings shows them again. (Loading adjusts them for the game first, as on the
+                // desktop, e.g. "all generations" becomes "generations up to this game's"; after that
+                // they stay the same.)
+                GuiHost.applySettings(Settings.fromString(changedString));
+                String loaded = GuiHost.currentSettings().toString();
+                GuiHost.applySettings(Settings.fromString(loaded));
+                assertEquals(loaded, GuiHost.currentSettings().toString());
+                GuiHost.resetSettings();
+                assertTrue("errors in gen " + generation + ": " + messages, messages.isEmpty());
+            });
+        }
     }
 
     @Test
@@ -177,6 +226,11 @@ public class OnDeviceTest {
     @Test
     public void screensOpen() {
         Instrumentation inst = InstrumentationRegistry.getInstrumentation();
+        onMain(() -> {
+            com.uprfvx.romio.romhandlers.RomHandler rom = FakeRom.of(4);
+            AppState.romHandler = rom;
+            GuiHost.romLoaded(rom);
+        });
         Intent main = new Intent(app(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         Activity mainActivity = inst.startActivitySync(main);
         inst.waitForIdleSync();
@@ -186,8 +240,24 @@ public class OnDeviceTest {
         Activity settingsActivity = inst.startActivitySync(settings);
         inst.waitForIdleSync();
         assertFalse(settingsActivity.isFinishing());
+
+        // every section of the settings
+        int sections = GuiHost.sections().size();
+        for (int i = 0; i < sections; i++) {
+            Intent section = new Intent(app(), SectionActivity.class).putExtra(SectionActivity.EXTRA_SECTION, i)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Activity sectionActivity = inst.startActivitySync(section);
+            inst.waitForIdleSync();
+            assertFalse("section " + i, sectionActivity.isFinishing());
+            sectionActivity.finish();
+            inst.waitForIdleSync();
+        }
         settingsActivity.finish();
         mainActivity.finish();
         inst.waitForIdleSync();
+        onMain(() -> {
+            AppState.romHandler = null;
+            GuiHost.romUnloaded();
+        });
     }
 }

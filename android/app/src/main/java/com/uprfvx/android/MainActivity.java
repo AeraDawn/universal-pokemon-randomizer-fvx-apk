@@ -16,26 +16,20 @@ import android.text.InputType;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.uprfvx.random.CPGPacks;
 import com.uprfvx.random.GameRandomizer;
 import com.uprfvx.random.Settings;
 import com.uprfvx.random.Version;
 import com.uprfvx.random.exceptions.RandomizationException;
 import com.uprfvx.random.random.SeedPicker;
-import com.uprfvx.romio.gamedata.PlayerCharacterType;
 import com.uprfvx.romio.graphics.packs.CustomPlayerGraphics;
-import com.uprfvx.romio.graphics.packs.GraphicsPack;
 import com.uprfvx.romio.romhandlers.RomHandler;
 import com.uprfvx.romio.romio.RomOpener;
 
@@ -48,7 +42,6 @@ import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -68,18 +61,17 @@ public class MainActivity extends Activity {
 
     private final Handler main = new Handler(Looper.getMainLooper());
 
+    /** The settings string when the settings screen was opened, to tell whether they were changed. */
+    private String settingsBeforeEditing;
+
     private TextView romInfo;
     private TextView settingsInfo;
     private EditText seedField;
-    private Spinner cpgSpinner;
-    private Spinner cpgTypeSpinner;
-    private View cpgTypeRow;
     private ProgressBar progress;
     private TextView status;
     private final List<View> romButtons = new ArrayList<>();
     private final List<View> allButtons = new ArrayList<>();
 
-    private List<GraphicsPack> cpgPacks = Collections.emptyList();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -116,18 +108,25 @@ public class MainActivity extends Activity {
         col.addView(header("Settings"));
         settingsInfo = new TextView(this);
         col.addView(settingsInfo);
-        col.addView(button("Edit settings", v -> startActivityForResult(
-                new Intent(this, SettingsActivity.class), REQ_EDIT_SETTINGS), false));
-        col.addView(button("Load settings file (.rnqs)", v -> pickSettingsFile(), false));
-        col.addView(button("Load settings string", v -> askSettingsString(), false));
-        col.addView(button("Save settings file", v -> saveSettingsFile(), false));
-        col.addView(button("Copy settings string", v -> copyToClipboard("UPR settings",
-                AppState.settings.toString()), false));
+        Button settingsButton = button("Settings", v -> {
+            try {
+                settingsBeforeEditing = GuiHost.currentSettings().toString();
+            } catch (RuntimeException e) {
+                settingsBeforeEditing = null;
+            }
+            startActivityForResult(new Intent(this, SettingsActivity.class), REQ_EDIT_SETTINGS);
+        }, true);
+        settingsButton.setTypeface(Typeface.DEFAULT_BOLD);
+        col.addView(settingsButton);
+        col.addView(button("Load settings file (.rnqs)", v -> pickSettingsFile(), true));
+        col.addView(button("Load settings string", v -> askSettingsString(), true));
+        col.addView(button("Save settings file", v -> saveSettingsFile(), true));
+        col.addView(button("Copy settings string", v -> copySettingsString(), true));
         col.addView(button("Reset to default settings", v -> {
-            AppState.settings = AppState.defaultSettings();
+            GuiHost.resetSettings();
             AppState.settingsSource = "default settings";
             refresh();
-        }, false));
+        }, true));
 
         col.addView(header("Randomization"));
         col.addView(label("Seed (leave empty for a random one)"));
@@ -135,27 +134,6 @@ public class MainActivity extends Activity {
         seedField.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED);
         seedField.setSingleLine(true);
         col.addView(seedField);
-
-        col.addView(label("Custom Player Graphics"));
-        cpgSpinner = new Spinner(this);
-        col.addView(cpgSpinner);
-        cpgTypeRow = label("Player character to replace");
-        col.addView(cpgTypeRow);
-        cpgTypeSpinner = new Spinner(this);
-        cpgTypeSpinner.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
-                new String[]{"Player 1 (PC1)", "Player 2 (PC2)"}));
-        col.addView(cpgTypeSpinner);
-        cpgSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                updateCpgTypeVisibility();
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-                updateCpgTypeVisibility();
-            }
-        });
 
         Button randomize = button("Randomize and save", v -> pickOutputFile(), true);
         randomize.setTypeface(Typeface.DEFAULT_BOLD);
@@ -219,30 +197,14 @@ public class MainActivity extends Activity {
                     + "\nGeneration " + rh.generationOfPokemon()
                     + "\n" + AppState.text("GUI.romSupportPrefix") + " " + rh.getSupportLevel());
         }
-        settingsInfo.setText("Using " + AppState.settingsSource + ".");
-
-        List<String> names = new ArrayList<>();
-        names.add("None (keep the game's own)");
-        for (GraphicsPack p : cpgPacks) {
-            names.add(p.getName() + "  (" + p.getFrom() + ")");
-        }
-        int selected = cpgSpinner.getSelectedItemPosition();
-        cpgSpinner.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, names));
-        if (selected > 0 && selected < names.size()) cpgSpinner.setSelection(selected);
-        cpgSpinner.setEnabled(!cpgPacks.isEmpty());
-        updateCpgTypeVisibility();
+        settingsInfo.setText(rh == null
+                ? "Open a ROM to choose settings for it (the options depend on the game)."
+                : "Using " + AppState.settingsSource + ". Custom Player Graphics are in the Graphics section.");
 
         boolean busy = AppState.busy;
         for (View b : allButtons) b.setEnabled(!busy);
         for (View b : romButtons) b.setEnabled(!busy && rh != null);
         progress.setVisibility(busy ? View.VISIBLE : View.GONE);
-    }
-
-    private void updateCpgTypeVisibility() {
-        RomHandler rh = AppState.romHandler;
-        boolean show = rh != null && rh.hasMultiplePlayerCharacters() && cpgSpinner.getSelectedItemPosition() > 0;
-        cpgTypeRow.setVisibility(show ? View.VISIBLE : View.GONE);
-        cpgTypeSpinner.setVisibility(show ? View.VISIBLE : View.GONE);
     }
 
     private void setBusy(boolean busy, String message) {
@@ -321,22 +283,21 @@ public class MainActivity extends Activity {
             RomOpener.Results results = AppState.ROM_OPENER.openRomFile(romFile);
             if (results.wasOpeningSuccessful()) {
                 RomHandler rh = results.getRomHandler();
-                List<GraphicsPack> packs = CPGPacks.getAllCPGPacks(rh);
                 main.post(() -> {
                     AppState.romHandler = rh;
                     AppState.romFile = romFile;
                     AppState.romDisplayName = displayName;
-                    cpgPacks = packs;
-                    cpgSpinner.setSelection(0);
+                    // the desktop window's controls are set up for the game, as when it opens a ROM
+                    GuiHost.romLoaded(rh);
+                    AppState.settingsSource = "default settings";
                     refresh();
-                    warnAboutSettings(AppState.settings, false);
                 });
             } else {
                 Files.deleteRecursively(dir);
                 String message = openFailureMessage(results.getFailType(), displayName);
                 main.post(() -> {
                     AppState.romFile = null;
-                    cpgPacks = Collections.emptyList();
+                    GuiHost.romUnloaded();
                     refresh();
                     showMessage("Could not load the ROM", message);
                 });
@@ -371,10 +332,10 @@ public class MainActivity extends Activity {
         RomOpener.Results results = AppState.ROM_OPENER.openRomFile(romFile);
         if (results.wasOpeningSuccessful()) {
             RomHandler rh = results.getRomHandler();
-            List<GraphicsPack> packs = CPGPacks.getAllCPGPacks(rh);
             main.post(() -> {
                 AppState.romHandler = rh;
-                cpgPacks = packs;
+                // keeps the chosen settings, as the desktop does after randomizing
+                GuiHost.romReplaced(rh);
                 refresh();
             });
         }
@@ -382,20 +343,27 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- settings
 
-    private void warnAboutSettings(Settings settings, boolean justLoaded) {
+    /** Shows loaded settings in the settings sections, with the desktop's warnings (as loadQS() does). */
+    private void loadSettings(Settings settings, String source) {
+        Settings.TweakForROMFeedback feedback = GuiHost.applySettings(settings);
+        AppState.settingsSource = source;
+        refresh();
         StringBuilder sb = new StringBuilder();
-        if (justLoaded && settings.isUpdatedFromOldVersion()) {
+        if (feedback.isChangedStarter() && settings.getStartersMod() == Settings.StartersMod.CUSTOM) {
+            sb.append(AppState.text("GUI.starterUnavailable")).append("\n\n");
+        }
+        if (settings.isUpdatedFromOldVersion()) {
             sb.append(AppState.text("GUI.settingsFileOlder")).append("\n\n");
         }
-        RomHandler rh = AppState.romHandler;
-        if (rh != null) {
-            Settings copy = Settings.fromString(settings.toString());
-            Settings.TweakForROMFeedback feedback = copy.tweakForRom(rh);
-            if (feedback.isChangedStarter() && copy.getStartersMod() == Settings.StartersMod.CUSTOM) {
-                sb.append(AppState.text("GUI.starterUnavailable")).append("\n\n");
-            }
-        }
         if (sb.length() > 0) showMessage("Settings", sb.toString().trim());
+    }
+
+    private void copySettingsString() {
+        try {
+            copyToClipboard("UPR settings", GuiHost.currentSettings().toString());
+        } catch (RuntimeException e) {
+            showError("Settings", "The settings could not be read.", e);
+        }
     }
 
     private void pickSettingsFile() {
@@ -410,11 +378,8 @@ public class MainActivity extends Activity {
         try (ParcelFileDescriptor pfd = getContentResolver().openFileDescriptor(uri, "r");
              FileInputStream fis = new FileInputStream(pfd.getFileDescriptor())) {
             Settings s = Settings.readFromFileFormat(fis);
-            AppState.settings = s;
-            AppState.settingsSource = "settings from " + name;
-            refresh();
+            loadSettings(s, "settings from " + name);
             Toast.makeText(this, AppState.text("GUI.settingsLoaded", name), Toast.LENGTH_SHORT).show();
-            warnAboutSettings(s, true);
         } catch (UnsupportedOperationException e) {
             showMessage("Settings", String.valueOf(e.getMessage()));
         } catch (IllegalArgumentException e) {
@@ -435,13 +400,16 @@ public class MainActivity extends Activity {
                 .setPositiveButton("Load", (d, w) -> {
                     String text = input.getText().toString().trim();
                     try {
-                        Settings s = Settings.fromString(text);
-                        AppState.settings = s;
-                        AppState.settingsSource = "settings from a settings string";
-                        refresh();
-                        warnAboutSettings(s, true);
+                        Settings s;
+                        try {
+                            s = Settings.fromString(text);
+                        } catch (RuntimeException e) {
+                            showMessage("Settings", AppState.text("GUI.invalidSettingsString"));
+                            return;
+                        }
+                        loadSettings(s, "settings from a settings string");
                     } catch (RuntimeException e) {
-                        showMessage("Settings", AppState.text("GUI.invalidSettingsString"));
+                        showError("Settings", "The settings could not be shown.", e);
                     }
                 })
                 .setNegativeButton(android.R.string.cancel, null)
@@ -459,7 +427,7 @@ public class MainActivity extends Activity {
     private void writeSettingsFile(Uri uri) {
         try (ParcelFileDescriptor pfd = getContentResolver().openFileDescriptor(uri, "wt");
              FileOutputStream fos = new FileOutputStream(pfd.getFileDescriptor())) {
-            AppState.settings.writeToFileFormat(fos);
+            GuiHost.currentSettings().writeToFileFormat(fos);
             Toast.makeText(this, "Settings saved", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             showError("Settings", AppState.text("GUI.settingsSaveFailed"), e);
@@ -473,6 +441,12 @@ public class MainActivity extends Activity {
         if (rh == null) return;
         Long seed = readSeed();
         if (seed == null) return;
+        // the checks the desktop makes before saving
+        String problem = GuiHost.checkBeforeRandomizing();
+        if (problem != null) {
+            showMessage("Settings", problem);
+            return;
+        }
         String name = Files.baseName(AppState.romDisplayName) + "-randomized." + rh.getDefaultExtension();
         Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
@@ -493,15 +467,6 @@ public class MainActivity extends Activity {
         }
     }
 
-    private CustomPlayerGraphics selectedCpg() {
-        int i = cpgSpinner.getSelectedItemPosition();
-        if (i <= 0 || i > cpgPacks.size()) return null;
-        RomHandler rh = AppState.romHandler;
-        PlayerCharacterType type = rh != null && rh.hasMultiplePlayerCharacters()
-                && cpgTypeSpinner.getSelectedItemPosition() == 1 ? PlayerCharacterType.PC2 : PlayerCharacterType.PC1;
-        return new CustomPlayerGraphics(cpgPacks.get(i - 1), type);
-    }
-
     private void randomize(Uri output) {
         RomHandler rh = AppState.romHandler;
         if (rh == null) return;
@@ -510,10 +475,12 @@ public class MainActivity extends Activity {
         long seed = seedOrNull;
         String outputName = Files.displayName(getContentResolver(), output,
                 Files.baseName(AppState.romDisplayName) + "." + rh.getDefaultExtension());
-        CustomPlayerGraphics cpg = selectedCpg();
+        CustomPlayerGraphics cpg;
         Settings settings;
         try {
-            settings = AppState.copyOfSettings();
+            // from the settings sections, as the desktop's getCurrentSettings() and getCPGFromGUI()
+            settings = GuiHost.currentSettings();
+            cpg = GuiHost.customPlayerGraphics();
         } catch (RuntimeException e) {
             showError("Settings", "The current settings could not be used.", e);
             return;
@@ -521,10 +488,6 @@ public class MainActivity extends Activity {
 
         runInBackground(AppState.text("GUI.savingText"), () -> {
             try {
-                // as RandomizerGUI.createSettingsFromState() and CliRandomizer do
-                settings.setRomName(rh.getROMName());
-                settings.tweakForRom(rh);
-
                 File outDir = new File(getCacheDir(), "out");
                 Files.deleteRecursively(outDir);
                 if (!outDir.mkdirs()) throw new RuntimeException("Could not create " + outDir);
@@ -687,6 +650,16 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQ_EDIT_SETTINGS) {
+            if (settingsBeforeEditing != null && GuiHost.hasRom()) {
+                try {
+                    if (!settingsBeforeEditing.equals(GuiHost.currentSettings().toString())
+                            && !AppState.settingsSource.endsWith("(changed)")) {
+                        AppState.settingsSource += " (changed)";
+                    }
+                } catch (RuntimeException ignored) {
+                    // only for the label
+                }
+            }
             refresh();
             return;
         }

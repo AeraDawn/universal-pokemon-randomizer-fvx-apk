@@ -1,7 +1,5 @@
 package com.uprfvx.android;
 
-import com.uprfvx.random.Settings;
-import com.uprfvx.romio.gamedata.ExpCurve;
 import com.uprfvx.romio.romhandlers.RomHandler;
 import com.uprfvx.romio.romio.RomOpener;
 
@@ -88,7 +86,7 @@ final class AppState {
     /** The name of the ROM file as the user picked it. */
     static String romDisplayName;
 
-    static Settings settings = defaultSettings();
+    /** Where the current settings came from, for the main screen. */
     static String settingsSource = "default settings";
 
     static byte[] lastLog;
@@ -105,22 +103,5 @@ final class AppState {
                 // nothing left to do with it
             }
         }
-    }
-
-    /**
-     * The Settings class's own defaults. Two fields have no default there because the desktop GUI
-     * always fills them in from its controls (the ROM name, and the EXP curve from a dropdown that
-     * starts at Medium Fast); without them the settings can't be turned into a settings string.
-     */
-    static Settings defaultSettings() {
-        Settings s = new Settings();
-        s.setRomName("");
-        s.setSelectedEXPCurve(ExpCurve.MEDIUM_FAST);
-        return s;
-    }
-
-    /** A copy of the current settings, made through the settings string like the desktop's presets. */
-    static Settings copyOfSettings() {
-        return Settings.fromString(settings.toString());
     }
 }

@@ -33,7 +33,7 @@ public class CPGSelection {
             GraphicsPack cpg = (GraphicsPack) e.getItem();
             infoForm.setGraphicsPack(cpg);
         });
-        randomButton.addActionListener(_ -> {
+        randomButton.addActionListener(unused -> {
             int randomIndex;
             do {
                 randomIndex = RND.nextInt(comboBox.getItemCount());

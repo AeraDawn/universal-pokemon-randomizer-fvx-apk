@@ -50,11 +50,11 @@ import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * The main GUI for the Universal Pokemon Randomizer FVX, containing the various options available and such.
@@ -580,19 +580,19 @@ public class RandomizerGUI {
 
                 cpgUnchangedRadioButton, cpgCustomRadioButton,
         });
-        subControlButtons.forEach(comp -> comp.addActionListener(_ -> enableOrDisableSubControls()));
+        subControlButtons.forEach(comp -> comp.addActionListener(unused -> enableOrDisableSubControls()));
 
-        openROMButton.addActionListener(_ -> selectAndOpenRom());
-        peMakeEvolutionsEasierLvlSlider.addChangeListener(_ -> updateFullyEvolvedAtLvlLabel());
+        openROMButton.addActionListener(unused -> selectAndOpenRom());
+        peMakeEvolutionsEasierLvlSlider.addChangeListener(unused -> updateFullyEvolvedAtLvlLabel());
 
-        spComboBox1.addActionListener(_ -> enableOrDisableSubControls());
-        spComboBox2.addActionListener(_ -> enableOrDisableSubControls());
-        spComboBox3.addActionListener(_ -> enableOrDisableSubControls());
+        spComboBox1.addActionListener(unused -> enableOrDisableSubControls());
+        spComboBox2.addActionListener(unused -> enableOrDisableSubControls());
+        spComboBox3.addActionListener(unused -> enableOrDisableSubControls());
 
-        spBSTMinimumSpinner.addChangeListener(_ -> checkSpMaximumNeedsRaise());
-        spBSTMaximumSpinner.addChangeListener(_ -> checkSpMinimumNeedsLower());
+        spBSTMinimumSpinner.addChangeListener(unused -> checkSpMaximumNeedsRaise());
+        spBSTMaximumSpinner.addChangeListener(unused -> checkSpMinimumNeedsLower());
 
-        tpPercentageEvolutionLevelModifierSpinSlider.addChangeListener(_ -> updateFullyEvolvedAtLvlLabel());
+        tpPercentageEvolutionLevelModifierSpinSlider.addChangeListener(unused -> updateFullyEvolvedAtLvlLabel());
 
         websiteLinkLabel.addMouseListener(new MouseAdapter() {
             @Override
@@ -616,18 +616,18 @@ public class RandomizerGUI {
                 }
             }
         });
-        randomizeSaveButton.addActionListener(_ -> saveROM());
-        premadeSeedButton.addActionListener(_ -> presetLoader());
-        loadSettingsButton.addActionListener(_ -> loadQS());
-        saveSettingsButton.addActionListener(_ -> saveQS());
-        settingsButton.addActionListener(_ -> settingsMenu.show(settingsButton,0,settingsButton.getHeight()));
-        themeSelectionMenuItem.addActionListener(_ -> new ThemeSelectionDialog(this, frame));
-        customNamesEditorMenuItem.addActionListener(_ -> customNamesEditorMenuItemActionPerformed());
-        applyGameUpdateMenuItem.addActionListener(_ -> applyGameUpdateMenuItemActionPerformed());
-        removeGameUpdateMenuItem.addActionListener(_ -> removeGameUpdateMenuItemActionPerformed());
-        loadGetSettingsMenuItem.addActionListener(_ -> loadGetSettingsMenuItemActionPerformed());
-        keepOrUnloadGameAfterRandomizingMenuItem.addActionListener(_ -> keepOrUnloadGameAfterRandomizingMenuItemActionPerformed());
-        limitPokemonButton.addActionListener(_ -> {
+        randomizeSaveButton.addActionListener(unused -> saveROM());
+        premadeSeedButton.addActionListener(unused -> presetLoader());
+        loadSettingsButton.addActionListener(unused -> loadQS());
+        saveSettingsButton.addActionListener(unused -> saveQS());
+        settingsButton.addActionListener(unused -> settingsMenu.show(settingsButton,0,settingsButton.getHeight()));
+        themeSelectionMenuItem.addActionListener(unused -> new ThemeSelectionDialog(this, frame));
+        customNamesEditorMenuItem.addActionListener(unused -> customNamesEditorMenuItemActionPerformed());
+        applyGameUpdateMenuItem.addActionListener(unused -> applyGameUpdateMenuItemActionPerformed());
+        removeGameUpdateMenuItem.addActionListener(unused -> removeGameUpdateMenuItemActionPerformed());
+        loadGetSettingsMenuItem.addActionListener(unused -> loadGetSettingsMenuItemActionPerformed());
+        keepOrUnloadGameAfterRandomizingMenuItem.addActionListener(unused -> keepOrUnloadGameAfterRandomizingMenuItemActionPerformed());
+        limitPokemonButton.addActionListener(unused -> {
             GenerationLimitDialog gld = new GenerationLimitDialog(frame, currentRestrictions,
                     romHandler.generationOfPokemon(), romHandler.forceSwapStaticMegaEvos());
             if (gld.pressedOK()) {
@@ -666,7 +666,7 @@ public class RandomizerGUI {
                 enableOrDisableSubControls();
             }
         });
-        batchRandomizationMenuItem.addActionListener(_ -> batchRandomizationSettingsDialog());
+        batchRandomizationMenuItem.addActionListener(unused -> batchRandomizationSettingsDialog());
     }
 
     private void checkSpMinimumNeedsLower() {
@@ -1152,7 +1152,7 @@ public class RandomizerGUI {
                     }
                     File rom = new File(fileName);
                     if (outputType == SaveType.DIRECTORY) {
-                        boolean _ = rom.mkdirs();
+                        boolean unused = rom.mkdirs();
                     }
                     return rom;
                 }
@@ -1301,9 +1301,12 @@ public class RandomizerGUI {
     }
 
     private PrintStream getPrintStream(ByteArrayOutputStream baos) {
-        PrintStream log;
-        log = new PrintStream(baos, false, StandardCharsets.UTF_8);
-        return log;
+        // (the Charset overloads are Java 10+, which older Android versions lack)
+        try {
+            return new PrintStream(baos, false, "UTF-8");
+        } catch (UnsupportedEncodingException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     private void performRandomizationInner(String filename,
@@ -3898,7 +3901,7 @@ public class RandomizerGUI {
                         romHandler.getSpeciesInclFormes()
                                 .stream()
                                 .filter(pk -> pk == null || !pk.isEssentiallyCosmetic())
-                                .toList() :
+                                .collect(Collectors.toList()) :
                         romHandler.getSpecies();
         String[] pokeNames = new String[allPokes.size()];
         pokeNames[0] = "Random";
@@ -4017,7 +4020,7 @@ public class RandomizerGUI {
         }
 
         try {
-            Scanner sc = new Scanner(fh, StandardCharsets.UTF_8);
+            Scanner sc = new Scanner(fh, "UTF-8");
             boolean isReadingUpdates = false;
             while (sc.hasNextLine()) {
                 String q = sc.nextLine().trim();
@@ -4115,7 +4118,7 @@ public class RandomizerGUI {
         }
 
         try {
-            PrintStream ps = new PrintStream(Files.newOutputStream(fh.toPath()), true, StandardCharsets.UTF_8);
+            PrintStream ps = new PrintStream(Files.newOutputStream(fh.toPath()), true, "UTF-8");
             ps.println("theme=" + theme);
             ps.println("checkedcustomnamesfvx=" + haveCheckedCustomNames);
             ps.println("hasvisitedcustomnameseditor=" + hasVisitedCustomNamesEditor);
@@ -4211,7 +4214,12 @@ public class RandomizerGUI {
         URL location = RandomizerGUI.class.getProtectionDomain().getCodeSource().getLocation();
         String file = location.getFile();
         String plusEncoded = file.replaceAll("\\+", "%2b");
-        File f = new File(java.net.URLDecoder.decode(plusEncoded, StandardCharsets.UTF_8));
+        File f;
+        try {
+            f = new File(java.net.URLDecoder.decode(plusEncoded, "UTF-8"));
+        } catch (UnsupportedEncodingException e) {
+            throw new IllegalStateException(e);
+        }
         RootPath.path = f.getParentFile() + File.separator;
     }
 }

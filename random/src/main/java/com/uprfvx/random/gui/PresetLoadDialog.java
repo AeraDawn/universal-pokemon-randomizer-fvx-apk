@@ -82,18 +82,18 @@ public class PresetLoadDialog extends JDialog {
     }
 
     private void initListeners() {
-        presetFileButton.addActionListener(_ -> onPresetFileButton());
-        romButton.addActionListener(_ -> onRomButton());
+        presetFileButton.addActionListener(unused -> onPresetFileButton());
+        romButton.addActionListener(unused -> onRomButton());
 
         DocumentListener checkListener = new CheckDocumentListener();
         seedField.getDocument().addDocumentListener(checkListener);
         settingsStringField.getDocument().addDocumentListener(checkListener);
 
-        cpgUseCheckButton.addActionListener(_ -> onCPGUseCheckButton());
-        cpgSelectLastButton.addActionListener(_ -> onCPGSelectLastButton());
+        cpgUseCheckButton.addActionListener(unused -> onCPGUseCheckButton());
+        cpgSelectLastButton.addActionListener(unused -> onCPGSelectLastButton());
 
-        applyButton.addActionListener(_ -> onApply());
-        cancelButton.addActionListener(_ -> dispose());
+        applyButton.addActionListener(unused -> onApply());
+        cancelButton.addActionListener(unused -> dispose());
 
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
     }
@@ -343,7 +343,7 @@ public class PresetLoadDialog extends JDialog {
         PlayerCharacterType typeToReplace = null;
         File config = new File(RootPath.path + "config.ini");
         try {
-            Scanner scanner = new Scanner(config, StandardCharsets.UTF_8);
+            Scanner scanner = new Scanner(config, "UTF-8");
             while (scanner.hasNext()) {
                 String q = scanner.nextLine().trim();
                 if (q.contains("//")) {
