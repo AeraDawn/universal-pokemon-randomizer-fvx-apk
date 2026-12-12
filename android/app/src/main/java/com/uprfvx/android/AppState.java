@@ -23,8 +23,16 @@ final class AppState {
         // the randomizer can recurse deeply; give it a desktop-sized stack
         Thread t = new Thread(null, r, "randomizer", 64L * 1024 * 1024);
         t.setDaemon(true);
+        workerThread = t;
         return t;
     });
+
+    /** The thread of {@link #WORKER}, to show where a long randomization is. */
+    static volatile Thread workerThread;
+
+    /** While randomizing: when it started (elapsedRealtime), and what with, for "Copy details". */
+    static volatile long randomizingSince;
+    static volatile String randomizingWhat;
 
     static final RomOpener ROM_OPENER = new RomOpener();
 

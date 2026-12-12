@@ -68,6 +68,26 @@ public class MainActivity extends Activity {
     private TextView settingsInfo;
     private EditText seedField;
     private ProgressBar progress;
+    private Button longRunDetails;
+
+    /** Shows how long randomizing has taken; after a while, offers to copy where it is. */
+    private final Runnable randomizingTicker = new Runnable() {
+        @Override
+        public void run() {
+            long since = AppState.randomizingSince;
+            if (since == 0 || !AppState.busy) {
+                longRunDetails.setVisibility(View.GONE);
+                return;
+            }
+            long seconds = (android.os.SystemClock.elapsedRealtime() - since) / 1000;
+            status.setText(AppState.text("GUI.savingText") + " (" + seconds + " s)");
+            if (seconds >= LONG_RUN_SECONDS) longRunDetails.setVisibility(View.VISIBLE);
+            main.postDelayed(this, 1000);
+        }
+    };
+
+    /** Randomizing usually takes seconds (3DS games: up to a few minutes). */
+    private static final int LONG_RUN_SECONDS = 30;
     private TextView status;
     private final List<View> romButtons = new ArrayList<>();
     private final List<View> allButtons = new ArrayList<>();
@@ -140,6 +160,9 @@ public class MainActivity extends Activity {
         col.addView(randomize);
         col.addView(button("Save log of last randomization", v -> pickLogFile(), false));
 
+        longRunDetails = button("Taking long? Copy details for a bug report", v -> copyLongRunDetails(), false);
+        longRunDetails.setVisibility(View.GONE);
+        allButtons.remove(longRunDetails); // usable while busy
         progress = new ProgressBar(this);
         progress.setIndeterminate(true);
         progress.setVisibility(View.GONE);
@@ -147,6 +170,8 @@ public class MainActivity extends Activity {
         status = new TextView(this);
         status.setPadding(0, dp(4), 0, 0);
         col.addView(status);
+        col.addView(longRunDetails);
+        main.post(randomizingTicker); // e.g. after the screen was rotated while randomizing
         return scroll;
     }
 
@@ -228,6 +253,22 @@ public class MainActivity extends Activity {
                 .setPositiveButton(android.R.string.ok, null)
                 .setNeutralButton("Copy details", (d, w) -> copyToClipboard("UPR error", details))
                 .show();
+    }
+
+    /** Copies where the randomizer is right now, with the game, settings and seed, for a bug report. */
+    private void copyLongRunDetails() {
+        long since = AppState.randomizingSince;
+        StringBuilder sb = new StringBuilder("UPR FVX Android: randomizing is taking long");
+        if (since != 0) {
+            sb.append(" (").append((android.os.SystemClock.elapsedRealtime() - since) / 1000).append(" s)");
+        }
+        sb.append("\n").append(AppState.randomizingWhat).append("\n\nWhere the randomizer is:\n");
+        Thread t = AppState.workerThread;
+        if (t != null) {
+            for (StackTraceElement e : t.getStackTrace()) sb.append("    at ").append(e).append('\n');
+        }
+        copyToClipboard("UPR details", sb.toString());
+        Toast.makeText(this, "Details copied", Toast.LENGTH_SHORT).show();
     }
 
     private void copyToClipboard(String label, String text) {
@@ -501,7 +542,16 @@ public class MainActivity extends Activity {
                     log = new PrintStream(baos);
                 }
                 GameRandomizer randomizer = new GameRandomizer(settings, cpg, rh, AppState.bundle(), false);
-                GameRandomizer.Results results = randomizer.randomize(outFile.getAbsolutePath(), log, seed);
+                AppState.randomizingWhat = "Game: " + rh.getROMName() + " (" + rh.getROMCode() + ")"
+                        + "\nSettings: " + settings.toString() + "\nSeed: " + seed;
+                AppState.randomizingSince = android.os.SystemClock.elapsedRealtime();
+                main.post(randomizingTicker);
+                GameRandomizer.Results results;
+                try {
+                    results = randomizer.randomize(outFile.getAbsolutePath(), log, seed);
+                } finally {
+                    AppState.randomizingSince = 0;
+                }
                 log.close();
 
                 if (results.wasSaveSuccessful()) {
@@ -645,6 +695,12 @@ public class MainActivity extends Activity {
     }
 
     // ---------------------------------------------------------------- results from pickers
+
+    @Override
+    protected void onDestroy() {
+        main.removeCallbacks(randomizingTicker);
+        super.onDestroy();
+    }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
