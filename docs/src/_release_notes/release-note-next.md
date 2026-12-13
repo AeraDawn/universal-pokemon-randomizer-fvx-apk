@@ -42,6 +42,10 @@ Download the Randomizer below by clicking on `UPR_FVX-[VERSION]-[OS].zip`. If yo
 ### Field Items
 - (Gen 5) Removed Pass Orbs from the list of randomizable field items. This means they won't be shuffled in with the rest of the items, and players who do use Entralink will always find Pass Orbs in their Vanilla spots. 
 
+### Pokemon Palettes
+- (Gen 2-5) Added a Color Style for random palettes: Normal, Pastel, Neon or Monotones. Each Pokemon still gets random colors; Pastel softens them, Neon makes them vivid, and Monotones uses shades of one random hue per Pokemon (in different tones for each part of the sprite).
+- (Gen 2-5) Added "Avoid Clashing Colors" for random palettes (with every style but Monotones), which keeps each Pokemon's colors close to its main color's hue or opposite it.
+
 ### Misc. Tweaks
 - (Gen 4+5) [The description of a misc. tweak addition or change here.]
 

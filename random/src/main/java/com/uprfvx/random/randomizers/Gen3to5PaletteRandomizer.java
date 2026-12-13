@@ -58,6 +58,8 @@ public class Gen3to5PaletteRandomizer extends PaletteRandomizer {
 
 	private boolean typeSanity;
 	private boolean shinyFromNormal;
+	private PaletteColorStyle colorStyle = PaletteColorStyle.NORMAL;
+	private boolean avoidClashing;
 	private Map<Species, TypeBaseColorList> typeBaseColorLists;
 
 	public Gen3to5PaletteRandomizer(RomHandler romHandler, Settings settings, Random random) {
@@ -73,6 +75,8 @@ public class Gen3to5PaletteRandomizer extends PaletteRandomizer {
 
 		this.typeSanity = settings.isPokemonPalettesFollowTypes();
 		this.shinyFromNormal = settings.isPokemonPalettesShinyFromNormal();
+		this.colorStyle = settings.getPokemonPalettesColorStyle();
+		this.avoidClashing = settings.isPokemonPalettesAvoidClashingColors() && colorStyle.allowsAvoidClashing();
 		boolean evolutionSanity = settings.isPokemonPalettesFollowEvolutions();
 
 		this.typeBaseColorLists = new HashMap<>();
@@ -112,7 +116,56 @@ public class Gen3to5PaletteRandomizer extends PaletteRandomizer {
 			PalettePartDescription[] palettePartDescriptions = getPalettePartDescriptions(pk, paletteDescriptions);
 
 			populatePalette(palette, pp, typeBaseColorList, palettePartDescriptions);
+			applyColorStyle(palette, pp, typeBaseColorList, palettePartDescriptions);
 
+		}
+	}
+
+	/**
+	 * Applies the chosen {@link PaletteColorStyle} (and "avoid clashing colors") to the parts of the palette
+	 * the palette randomizer filled, shade by shade, so each part keeps its shading. Hues are fitted to the
+	 * first part's base color. Colors the randomizer doesn't fill (e.g. eye whites, outlines) are not
+	 * touched, and neutral colors keep their hue-less look.
+	 */
+	private void applyColorStyle(Palette palette, PalettePopulator pp, TypeBaseColorList typeBaseColorList,
+								 PalettePartDescription[] palettePartDescriptions) {
+		if (!colorStyle.changesColors(avoidClashing)) {
+			return;
+		}
+		Color main = null;
+		Set<Integer> done = new HashSet<>();
+		int partNumber = 0;
+		for (int i = 0; i < palettePartDescriptions.length; i++) {
+			PalettePartDescription part = palettePartDescriptions[i];
+			if (part.isBlank() || part.isAverageDescription()) {
+				continue;
+			}
+			if (main == null) {
+				main = colorStyle.restyle(typeBaseColorList.getBaseColor(i));
+			}
+			List<Integer> slots = new ArrayList<>();
+			for (int slot : part.getSlots()) {
+				slots.add(slot);
+			}
+			if (part.hasSibling()) {
+				for (int slot : part.getSiblingSlots()) {
+					slots.add(slot);
+				}
+			}
+			for (int slot : slots) {
+				if (slot < 0 || slot >= palette.size() || !done.add(slot)) {
+					continue;
+				}
+				Color styled = colorStyle.apply(main, palette.get(slot), avoidClashing);
+				palette.set(slot, colorStyle.toneForPart(styled, partNumber));
+			}
+			partNumber++;
+		}
+		// colors averaged from others: average the styled colors again
+		for (PalettePartDescription part : palettePartDescriptions) {
+			if (part.isAverageDescription()) {
+				pp.populateAverageColor(palette, part);
+			}
 		}
 	}
 

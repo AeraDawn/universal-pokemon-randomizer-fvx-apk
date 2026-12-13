@@ -36,6 +36,7 @@ import com.uprfvx.romio.exceptions.CannotWriteToLocationException;
 import com.uprfvx.romio.exceptions.EncryptedROMException;
 import com.uprfvx.romio.gamedata.*;
 import com.uprfvx.romio.graphics.packs.CustomPlayerGraphics;
+import com.uprfvx.romio.graphics.palettes.PaletteColorStyle;
 import com.uprfvx.romio.romhandlers.*;
 import com.uprfvx.romio.romio.ROMFilter;
 import com.uprfvx.romio.romio.RomOpener;
@@ -323,6 +324,9 @@ public class RandomizerGUI {
     private JCheckBox ppalFollowTypesCheckBox;
     private JCheckBox ppalFollowEvolutionsCheckBox;
     private JCheckBox ppalShinyFromNormalCheckBox;
+    private JLabel ppalColorStyleLabel;
+    private JComboBox<String> ppalColorStyleComboBox;
+    private JCheckBox ppalAvoidClashingColorsCheckBox;
     private JPanel graphicsPanel;
     private JLabel ppalNotExistLabel;
     private JLabel ppalPartiallyImplementedLabel;
@@ -584,6 +588,11 @@ public class RandomizerGUI {
 
         openROMButton.addActionListener(unused -> selectAndOpenRom());
         peMakeEvolutionsEasierLvlSlider.addChangeListener(unused -> updateFullyEvolvedAtLvlLabel());
+
+        ppalColorStyleComboBox.setModel(new DefaultComboBoxModel<>(new String[] {
+                bundle.getString("GUI.ppalColorStyle.normal"), bundle.getString("GUI.ppalColorStyle.pastel"),
+                bundle.getString("GUI.ppalColorStyle.neon"), bundle.getString("GUI.ppalColorStyle.monotone")}));
+        ppalColorStyleComboBox.addActionListener(unused -> enableOrDisableSubControls());
 
         spComboBox1.addActionListener(unused -> enableOrDisableSubControls());
         spComboBox2.addActionListener(unused -> enableOrDisableSubControls());
@@ -2030,6 +2039,8 @@ public class RandomizerGUI {
         ppalFollowTypesCheckBox.setSelected(settings.isPokemonPalettesFollowTypes());
         ppalFollowEvolutionsCheckBox.setSelected(settings.isPokemonPalettesFollowEvolutions());
         ppalShinyFromNormalCheckBox.setSelected(settings.isPokemonPalettesShinyFromNormal());
+        ppalColorStyleComboBox.setSelectedIndex(settings.getPokemonPalettesColorStyle().ordinal());
+        ppalAvoidClashingColorsCheckBox.setSelected(settings.isPokemonPalettesAvoidClashingColors());
 
         int mtsSelected = settings.getCurrentMiscTweaks();
         int mtCount = MiscTweak.allTweaks.size();
@@ -2278,6 +2289,9 @@ public class RandomizerGUI {
         settings.setPokemonPalettesFollowTypes(ppalFollowTypesCheckBox.isSelected());
         settings.setPokemonPalettesFollowEvolutions(ppalFollowEvolutionsCheckBox.isSelected());
         settings.setPokemonPalettesShinyFromNormal(ppalShinyFromNormalCheckBox.isSelected());
+        settings.setPokemonPalettesColorStyle(PaletteColorStyle.fromOrdinal(ppalColorStyleComboBox.getSelectedIndex()));
+        settings.setPokemonPalettesAvoidClashingColors(ppalAvoidClashingColorsCheckBox.isSelected()
+                && ppalAvoidClashingColorsCheckBox.isVisible());
 
         int currentMiscTweaks = 0;
         int mtCount = MiscTweak.allTweaks.size();
@@ -2579,7 +2593,7 @@ public class RandomizerGUI {
                 teUpdateCheckbox);
 
         setInitialButtonState(ppalUnchangedRadioButton, ppalRandomRadioButton, ppalFollowTypesCheckBox,
-                ppalFollowEvolutionsCheckBox, ppalShinyFromNormalCheckBox,
+                ppalFollowEvolutionsCheckBox, ppalShinyFromNormalCheckBox, ppalAvoidClashingColorsCheckBox,
                         cpgUnchangedRadioButton, cpgCustomRadioButton);
         cpgSelection.setInitialState();
 
@@ -2595,6 +2609,13 @@ public class RandomizerGUI {
         mtNoneAvailableLabel.setVisible(false);
         ppalNotExistLabel.setVisible(false);
         ppalPartiallyImplementedLabel.setVisible(false);
+        ppalColorStyleLabel.setVisible(true);
+        ppalColorStyleLabel.setEnabled(false);
+        ppalColorStyleComboBox.setVisible(true);
+        ppalColorStyleComboBox.setEnabled(false);
+        if (ppalColorStyleComboBox.getSelectedIndex() != 0) {
+            ppalColorStyleComboBox.setSelectedIndex(0);
+        }
 
         liveTweaksPanel.setVisible(false);
         miscTweaksPanel.setVisible(true);
@@ -3108,6 +3129,14 @@ public class RandomizerGUI {
             ppalFollowEvolutionsCheckBox.setEnabled(false);
             ppalShinyFromNormalCheckBox.setVisible(!(romHandler instanceof Gen1RomHandler) && ppalSupport);
             ppalShinyFromNormalCheckBox.setEnabled(false);
+            // Gen 1 picks from a fixed set of palettes, so there are no colors to style
+            boolean ppalColorStyleSupport = romHandler.generationOfPokemon() >= 2 && ppalSupport;
+            ppalColorStyleLabel.setVisible(ppalColorStyleSupport);
+            ppalColorStyleLabel.setEnabled(false);
+            ppalColorStyleComboBox.setVisible(ppalColorStyleSupport);
+            ppalColorStyleComboBox.setEnabled(false);
+            ppalAvoidClashingColorsCheckBox.setVisible(ppalColorStyleSupport);
+            ppalAvoidClashingColorsCheckBox.setEnabled(false);
 
             boolean cpgSupport = romHandler.hasCustomPlayerGraphicsSupport();
             cpgNotExistLabel.setVisible(!cpgSupport);
@@ -3832,9 +3861,26 @@ public class RandomizerGUI {
                 && ppalRandomRadioButton.isEnabled()) {
             enableButtons(ppalFollowTypesCheckBox, ppalFollowEvolutionsCheckBox,
                     ppalShinyFromNormalCheckBox);
+            ppalColorStyleLabel.setEnabled(ppalColorStyleComboBox.isVisible());
+            ppalColorStyleComboBox.setEnabled(ppalColorStyleComboBox.isVisible());
         } else {
             disableAndDeselectButtons(ppalFollowTypesCheckBox, ppalFollowEvolutionsCheckBox,
                     ppalShinyFromNormalCheckBox);
+            ppalColorStyleLabel.setEnabled(false);
+            ppalColorStyleComboBox.setEnabled(false);
+            // (only when needed: Swing fires an action event even when selecting the selected item)
+            if (ppalColorStyleComboBox.getSelectedIndex() != 0) {
+                ppalColorStyleComboBox.setSelectedIndex(0);
+            }
+        }
+        // "avoid clashing colors" goes with every style but monotones, where all colors share one hue
+        boolean ppalAvoidClashingAllowed = ppalColorStyleComboBox.isVisible()
+                && PaletteColorStyle.fromOrdinal(ppalColorStyleComboBox.getSelectedIndex()).allowsAvoidClashing();
+        ppalAvoidClashingColorsCheckBox.setVisible(ppalAvoidClashingAllowed);
+        if (ppalAvoidClashingAllowed && ppalColorStyleComboBox.isEnabled()) {
+            enableButtons(ppalAvoidClashingColorsCheckBox);
+        } else {
+            disableAndDeselectButtons(ppalAvoidClashingColorsCheckBox);
         }
 
         cpgSelection.setEnabled(cpgCustomRadioButton.isSelected() && cpgCustomRadioButton.isVisible()

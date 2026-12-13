@@ -106,6 +106,18 @@ Support varies by generation:
 - Gen 5 has partial support, not all base form Pokémon have randomizable palettes.
 - Gens 6 & 7 do not support this feature. 
 
+In Gens 2-5, a **Color Style** can be chosen for the random palettes. Each Pokemon still gets its own random colors;
+the style changes their look:
+- **Normal**: the colors as they are picked.
+- **Pastel**: soft, light colors.
+- **Neon**: fully saturated, bright colors.
+- **Monotones**: shades of one random hue per Pokemon. The parts of the sprite get different tones of that hue
+  (darker, lighter, softer), so they stay apart.
+
+With every style except Monotones, **Avoid Clashing Colors** keeps each Pokemon's colors together: its other colors
+are kept close to the hue of its main color, or opposite it, never at an in-between hue that clashes.
+Whites, grays and outlines (e.g. eye whites) are never recolored by these options.
+
 ## Custom Player Graphics
 
 In Gen 1-3 games, allows replacing the player's sprites with new sprite sets.

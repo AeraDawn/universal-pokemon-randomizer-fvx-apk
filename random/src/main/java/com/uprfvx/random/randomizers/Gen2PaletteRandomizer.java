@@ -30,6 +30,7 @@ import com.uprfvx.romio.gamedata.cueh.EvolvedSpeciesAction;
 import com.uprfvx.romio.graphics.palettes.Color;
 import com.uprfvx.romio.graphics.palettes.Gen2TypeColors;
 import com.uprfvx.romio.graphics.palettes.Palette;
+import com.uprfvx.romio.graphics.palettes.PaletteColorStyle;
 import com.uprfvx.romio.romhandlers.RomHandler;
 
 import java.util.Random;
@@ -43,6 +44,8 @@ public class Gen2PaletteRandomizer extends PaletteRandomizer {
 
 	private boolean typeSanity;
 	private boolean shinyFromNormal;
+	private PaletteColorStyle colorStyle = PaletteColorStyle.NORMAL;
+	private boolean avoidClashing;
 
 	public Gen2PaletteRandomizer(RomHandler romHandler, Settings settings, Random random) {
 		super(romHandler, settings, random);
@@ -52,6 +55,8 @@ public class Gen2PaletteRandomizer extends PaletteRandomizer {
 	public void randomizePokemonPalettes() {
 		this.typeSanity = settings.isPokemonPalettesFollowTypes();
 		this.shinyFromNormal = settings.isPokemonPalettesShinyFromNormal();
+		this.colorStyle = settings.getPokemonPalettesColorStyle();
+		this.avoidClashing = settings.isPokemonPalettesAvoidClashingColors() && colorStyle.allowsAvoidClashing();
 		boolean evolutionSanity = settings.isPokemonPalettesFollowEvolutions();
 
 		CopyUpEvolutionsHelper.Options cuehOptions = new CopyUpEvolutionsHelper.Options
@@ -66,6 +71,20 @@ public class Gen2PaletteRandomizer extends PaletteRandomizer {
 		Palette palette = new Palette(2);
 		palette.set(0, Gen2TypeColors.getRandomBrightColor(random));
 		palette.set(1, Gen2TypeColors.getRandomDarkColor(random));
+		return styled(palette);
+	}
+
+	/**
+	 * Applies the chosen {@link PaletteColorStyle} (and "avoid clashing colors") to a newly chosen 2-color
+	 * palette: both colors are restyled, and the dark color's hue is fitted to the bright (main) color.
+	 * (With only one bright and one dark color, monotone gives two shades of one hue.)
+	 */
+	private Palette styled(Palette palette) {
+		if (colorStyle.changesColors(avoidClashing)) {
+			Color bright = colorStyle.restyle(palette.get(0));
+			palette.set(0, bright);
+			palette.set(1, colorStyle.apply(bright, palette.get(1), avoidClashing));
+		}
 		return palette;
 	}
 
@@ -76,7 +95,7 @@ public class Gen2PaletteRandomizer extends PaletteRandomizer {
 				random);
 		palette.set(0, brightColor);
 		palette.set(1, darkColor);
-		return palette;
+		return styled(palette);
 	}
 
 	private class BasicSpeciesPaletteAction implements BasicSpeciesAction {
@@ -112,12 +131,16 @@ public class Gen2PaletteRandomizer extends PaletteRandomizer {
 			if (typeSanity) {
 				if (evTo.getPrimaryType(false) != evFrom.getPrimaryType(false)) {
 					Color newBrightColor = Gen2TypeColors.getRandomBrightColor(evTo.getPrimaryType(false), random);
-					palette.set(0, newBrightColor);
+					palette.set(0, colorStyle.changesColors(avoidClashing) ? colorStyle.restyle(newBrightColor) : newBrightColor);
 
 				} else if (evTo.getSecondaryType(false) != evFrom.getSecondaryType(false)) {
 					Color newDarkColor = Gen2TypeColors.getRandomDarkColor(
 							evTo.getSecondaryType(false) == null ? evTo.getPrimaryType(false) : evTo.getSecondaryType(false), random);
-					palette.set(1, newDarkColor);
+					palette.set(1, colorStyle.changesColors(avoidClashing) ? colorStyle.restyle(newDarkColor) : newDarkColor);
+				}
+				if (colorStyle.changesColors(avoidClashing)) {
+					// the prevo's colors are already styled; only fit the hues together again
+					palette.set(1, colorStyle.relateTo(palette.get(0), palette.get(1), avoidClashing));
 				}
 			}
 

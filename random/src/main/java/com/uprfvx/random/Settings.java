@@ -27,6 +27,7 @@ package com.uprfvx.random;
 /*----------------------------------------------------------------------------*/
 
 import com.uprfvx.romio.gamedata.*;
+import com.uprfvx.romio.graphics.palettes.PaletteColorStyle;
 import com.uprfvx.romio.romhandlers.*;
 import filefunctions.FileFunctions;
 import filefunctions.IOFunctions;
@@ -386,6 +387,8 @@ public class Settings {
     private boolean pokemonPalettesFollowTypes;
     private boolean pokemonPalettesFollowEvolutions;
     private boolean pokemonPalettesShinyFromNormal;
+    private PaletteColorStyle pokemonPalettesColorStyle = PaletteColorStyle.NORMAL;
+    private boolean pokemonPalettesAvoidClashingColors;
 
     public void writeToFileFormat(FileOutputStream out) throws IOException {
         byte[] settings = toStringWithoutVersion().getBytes(StandardCharsets.UTF_8);
@@ -694,12 +697,14 @@ public class Settings {
             out.write(0);
         }
         
-        // 55 Pokémon palette randomization
+        // 55 Pokémon palette randomization (bits 0-4) + color style (bits 5-6) + avoid clashing colors (bit 7)
         out.write(makeByteSelected(pokemonPalettesMod == PokemonPalettesMod.UNCHANGED,
                 pokemonPalettesMod == PokemonPalettesMod.RANDOM,
                 pokemonPalettesFollowTypes,
                 pokemonPalettesFollowEvolutions,
-                pokemonPalettesShinyFromNormal));
+                pokemonPalettesShinyFromNormal)
+                | ((pokemonPalettesColorStyle.ordinal() & 0x3) << 5)
+                | (pokemonPalettesAvoidClashingColors ? 0x80 : 0));
 
         // 56 Type effectiveness
         out.write(makeByteSelected(typeEffectivenessMod == TypeEffectivenessMod.UNCHANGED,
@@ -1072,6 +1077,8 @@ public class Settings {
         settings.setPokemonPalettesFollowTypes(restoreState(data[55], 2));
         settings.setPokemonPalettesFollowEvolutions(restoreState(data[55], 3));
         settings.setPokemonPalettesShinyFromNormal(restoreState(data[55], 4));
+        settings.setPokemonPalettesColorStyle(PaletteColorStyle.fromOrdinal((data[55] >> 5) & 0x3));
+        settings.setPokemonPalettesAvoidClashingColors(restoreState(data[55], 7));
 
         settings.setTypeEffectivenessMod(restoreEnum(TypeEffectivenessMod.class, data[56], 0, // UNCHANGED
                 1, // RANDOM
@@ -2919,6 +2926,23 @@ public class Settings {
 
 	public void setPokemonPalettesFollowEvolutions(boolean pokemonPalettesFollowEvolutions) {
 		this.pokemonPalettesFollowEvolutions = pokemonPalettesFollowEvolutions;
+	}
+
+	public PaletteColorStyle getPokemonPalettesColorStyle() {
+		return pokemonPalettesColorStyle;
+	}
+
+	public void setPokemonPalettesColorStyle(PaletteColorStyle pokemonPalettesColorStyle) {
+		this.pokemonPalettesColorStyle = pokemonPalettesColorStyle == null ? PaletteColorStyle.NORMAL
+				: pokemonPalettesColorStyle;
+	}
+
+	public boolean isPokemonPalettesAvoidClashingColors() {
+		return pokemonPalettesAvoidClashingColors;
+	}
+
+	public void setPokemonPalettesAvoidClashingColors(boolean pokemonPalettesAvoidClashingColors) {
+		this.pokemonPalettesAvoidClashingColors = pokemonPalettesAvoidClashingColors;
 	}
 
 	public boolean isPokemonPalettesShinyFromNormal() {
