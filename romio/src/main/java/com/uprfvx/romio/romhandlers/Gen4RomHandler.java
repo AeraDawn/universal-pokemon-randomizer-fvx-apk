@@ -33,6 +33,9 @@ import com.uprfvx.romio.gamedata.*;
 import com.uprfvx.romio.gamedata.basestats.BaseStats;
 import com.uprfvx.romio.gamedata.basestats.ShedinjaBaseStats;
 import com.uprfvx.romio.graphics.palettes.Palette;
+import com.uprfvx.romio.graphics.palettes.PalettePartDescription;
+import com.uprfvx.romio.graphics.palettes.PaletteDescription;
+import com.uprfvx.romio.graphics.palettes.SpritePaletteFollower;
 import com.uprfvx.romio.graphics.palettes.PaletteTransfer;
 import com.uprfvx.romio.graphics.NitroGraphicsFiles;
 import com.uprfvx.romio.graphics.palettes.Color;
@@ -48,6 +51,10 @@ import javax.naming.OperationNotSupportedException;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.io.InputStreamReader;
+import java.io.InputStream;
+import java.io.BufferedReader;
 import java.io.PrintStream;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -5962,6 +5969,63 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 		this.overworldSpritesFollowPalettes = overworldSprites;
 	}
 
+	private List<PaletteDescription> paletteDescriptions;
+
+	/**
+	 * How the other sprites of a Pokémon follow its battle sprite palette change (normal or shiny),
+	 * using the palette randomizer's parts of the battle palette and the battle sprite's pixels.
+	 */
+	private SpritePaletteFollower follower(Species pk, Species base, boolean shiny, NARCArchive pokeGraphicsNARC) {
+		Palette oldPalette = (shiny ? originalShinyPalettes : originalNormalPalettes).get(pk);
+		Palette newPalette = shiny ? pk.getShinyPalette() : pk.getNormalPalette();
+		if (oldPalette == null || newPalette == null) {
+			return null;
+		}
+		if (paletteDescriptions == null) {
+			paletteDescriptions = readPaletteDescriptions();
+		}
+		List<int[]> parts = new ArrayList<>();
+		int line = base.getNumber() - 1;
+		if (line >= 0 && line < paletteDescriptions.size()) {
+			for (PalettePartDescription part : PalettePartDescription.allFrom(paletteDescriptions.get(line))) {
+				if (!part.isBlank() && !part.isAverageDescription()) {
+					parts.add(part.getSlots());
+				}
+			}
+		}
+		int[] counts = new int[16];
+		try {
+			int[] imageData = readPokemonImageData(pokeGraphicsNARC, base.getNumber() * 6 + 3);
+			for (int y = 0; y < 80; y++) {
+				for (int x = 0; x < 80; x++) {
+					counts[(imageData[y * 40 + x / 4] >> (x % 4) * 4) & 0x0F]++;
+				}
+			}
+		} catch (RuntimeException e) {
+			counts = null;
+		}
+		return new SpritePaletteFollower(oldPalette, newPalette, parts, counts);
+	}
+
+	/** The palette randomizer's descriptions of the Pokémon palettes' parts, one per species from #1. */
+	private List<PaletteDescription> readPaletteDescriptions() {
+		List<PaletteDescription> descriptions = new ArrayList<>();
+		String resource = "/com/uprfvx/romio/graphics/pokePalettes" + getPaletteFilesID() + ".txt";
+		InputStream is = Gen4RomHandler.class.getResourceAsStream(resource);
+		if (is == null) {
+			return descriptions;
+		}
+		try (BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
+			String line;
+			while ((line = br.readLine()) != null) {
+				descriptions.add(new PaletteDescription(line));
+			}
+		} catch (IOException e) {
+			throw new RomIOException(e);
+		}
+		return descriptions;
+	}
+
 	/** The Species with a forme number of the given base species, or the base species itself. */
 	private Species formeOrBase(Species base, int formeNumber) {
 		if (formeNumber > 0) {
@@ -5981,6 +6045,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 	 */
 	private void recolorOverworldSprites() throws IOException {
 		NARCArchive narc = readNARC(Gen4Constants.hgssOverworldSpritesNARC);
+		NARCArchive pokeGraphicsNARC = readNARC(getRomEntry().getFile("PokemonGraphics"));
 		for (Species base : getSpeciesSet()) {
 			int first = Gen4Constants.getOverworldSpriteIDOfSpecies(base.getNumber());
 			int count = Gen4Constants.getOverworldSpriteAmount(base.getNumber());
@@ -5991,38 +6056,67 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 				}
 				// gender variants are not formes; formeOrBase gives the species for them
 				Species pk = formeOrBase(base, k);
-				Palette oldNormal = originalNormalPalettes.get(pk);
-				Palette oldShiny = originalShinyPalettes.get(pk);
-				if (oldNormal == null || oldShiny == null) {
-					continue;
-				}
 				byte[] btx = narc.files.get(file);
 				int paletteData = NitroGraphicsFiles.btx0PaletteDataOffset(btx, 2);
-				if (paletteData < 0) {
+				int[] pixelCounts = NitroGraphicsFiles.btx0PixelCounts(btx);
+				if (paletteData < 0 || pixelCounts == null) {
 					continue;
 				}
-				recolorPaletteInPlace(btx, paletteData, oldNormal, pk.getNormalPalette());
-				recolorPaletteInPlace(btx, paletteData + 32, oldShiny, pk.getShinyPalette());
+				SpritePaletteFollower normal = follower(pk, base, false, pokeGraphicsNARC);
+				SpritePaletteFollower shiny = follower(pk, base, true, pokeGraphicsNARC);
+				if (normal != null) {
+					recolorPaletteInPlace(btx, paletteData, normal, pixelCounts);
+				}
+				if (shiny != null) {
+					recolorPaletteInPlace(btx, paletteData + 32, shiny, pixelCounts);
+				}
 			}
 		}
 		writeNARC(Gen4Constants.hgssOverworldSpritesNARC, narc);
 	}
 
-	/** Recolors the 16-color DS palette at the offset like the reference palette changed. Only changed colors are written. */
-	private static void recolorPaletteInPlace(byte[] data, int offset, Palette oldReference, Palette newReference) {
-		if (oldReference.equals(newReference)) {
-			return;
-		}
+	/** Recolors the 16-color DS palette at the offset as the follower says. Only changed colors are written. */
+	private static void recolorPaletteInPlace(byte[] data, int offset, SpritePaletteFollower follower, int[] pixelCounts) {
 		Palette palette = new Palette(Arrays.copyOfRange(data, offset, offset + 32));
+		Palette recolored = follower.follow(palette, pixelCounts);
 		for (int i = 1; i < 16; i++) {
-			Color old = palette.get(i);
-			Color recolored = PaletteTransfer.transfer(old, oldReference, newReference);
-			if (!recolored.equals(old)) {
-				byte[] bytes = recolored.toBytes();
+			if (!recolored.get(i).equals(palette.get(i))) {
+				byte[] bytes = recolored.get(i).toBytes();
 				data[offset + i * 2] = bytes[0];
 				data[offset + i * 2 + 1] = bytes[1];
 			}
 		}
+	}
+
+	/** Reads and decrypts a Pokémon battle sprite's 4bpp image data (160x80, as 16-bit words). */
+	private int[] readPokemonImageData(NARCArchive graphicsNARC, int imageIndex) {
+		// read sprite
+		byte[] rawImage = graphicsNARC.files.get(imageIndex);
+		if (rawImage.length == 0) {
+			// Must use other gender form
+			rawImage = graphicsNARC.files.get(imageIndex ^ 1);
+		}
+		int[] imageData = new int[3200];
+		for (int i = 0; i < 3200; i++) {
+			imageData[i] = readWord(rawImage, i * 2 + 48);
+		}
+
+		// Decrypt image (why does EVERYTHING use the RNG formula geez)
+		if (romEntry.getRomType() != Gen4Constants.Type_DP) {
+			int key = imageData[0];
+			for (int i = 0; i < 3200; i++) {
+				imageData[i] ^= (key & 0xFFFF);
+				key = key * 0x41C64E6D + 0x6073;
+			}
+		} else {
+			// D/P images are encrypted *backwards*. Wut.
+			int key = imageData[3199];
+			for (int i = 3199; i >= 0; i--) {
+				imageData[i] ^= (key & 0xFFFF);
+				key = key * 0x41C64E6D + 0x6073;
+			}
+		}
+		return imageData;
 	}
 
 	/** The offset of the table in arm9 of which icon palette (0-2) each Pokémon icon uses, or a negative number. */
@@ -6043,6 +6137,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 			return;
 		}
 		NARCArchive narc = readNARC(Gen4Constants.hgssPokemonIconsNARC);
+		NARCArchive pokeGraphicsNARC = readNARC(getRomEntry().getFile("PokemonGraphics"));
 		Palette[] iconPalettes = NitroGraphicsFiles.readNCLRPalettes(narc.files.get(0), Gen4Constants.pokemonIconPaletteCount);
 		if (iconPalettes == null) {
 			return;
@@ -6065,13 +6160,18 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 				continue;
 			}
 			// the colors the icon should have now
-			Palette ideal = PaletteTransfer.transfer(iconPalettes[current], oldReference, pk.getNormalPalette());
+			SpritePaletteFollower follower = follower(pk, pk, false, pokeGraphicsNARC);
+			if (follower == null) {
+				continue;
+			}
+			Palette ideal = follower.follow(iconPalettes[current], pixelCounts);
+			int[] families = follower.getFamilies();
 
 			int best = current;
 			int[] bestMap = null;
 			double bestCost = Double.MAX_VALUE;
 			for (int candidate = 0; candidate < iconPalettes.length; candidate++) {
-				int[] map = closestIndexes(iconPalettes[candidate], ideal, pixelCounts);
+				int[] map = closestIndexes(iconPalettes[candidate], ideal, pixelCounts, families);
 				double cost = 0;
 				for (int i = 1; i < 16; i++) {
 					cost += pixelCounts[i] * iconColorDistance(iconPalettes[candidate].get(map[i]), ideal.get(i));
@@ -6103,27 +6203,86 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 	}
 
 	/**
-	 * For each icon palette index in use, the index of the palette color closest to the ideal color for it.
-	 * An index keeps itself if its own color is as close as any. Index 0 (transparency) always keeps itself.
+	 * For each icon palette index in use, the index of the palette color to draw it with now. Indexes the
+	 * follower kept keep themselves. The shades of one family (one part of the Pokémon) are all drawn with
+	 * colors of one hue group of the palette (the one closest to the family's new colors, or its grays),
+	 * each with the one closest in lightness, so a part stays one clean shade ramp instead of mixing e.g.
+	 * pinks and grays. Index 0 (transparency) always keeps itself.
 	 */
-	private static int[] closestIndexes(Palette palette, Palette ideal, int[] pixelCounts) {
+	private static int[] closestIndexes(Palette palette, Palette ideal, int[] pixelCounts, int[] families) {
 		int[] map = new int[16];
 		for (int i = 0; i < 16; i++) {
 			map[i] = i;
-			if (i == 0 || pixelCounts[i] == 0) {
+		}
+		int familyCount = 0;
+		for (int f : families) {
+			familyCount = Math.max(familyCount, f + 1);
+		}
+		for (int f = 0; f < familyCount; f++) {
+			List<Integer> members = new ArrayList<>();
+			double a = 0, b = 0, weight = 0;
+			for (int i = 1; i < 16; i++) {
+				if (families[i] == f && pixelCounts[i] > 0) {
+					members.add(i);
+					double[] lab = PaletteTransfer.toLab(ideal.get(i));
+					a += pixelCounts[i] * lab[1];
+					b += pixelCounts[i] * lab[2];
+					weight += pixelCounts[i];
+				}
+			}
+			if (members.isEmpty()) {
 				continue;
 			}
-			double own = iconColorDistance(palette.get(i), ideal.get(i));
-			for (int j = 1; j < 16; j++) {
-				double d = iconColorDistance(palette.get(j), ideal.get(i));
-				if (d < own - 1e-6) {
-					own = d;
-					map[i] = j;
+			List<Integer> group = paletteHueGroup(palette, a / weight, b / weight);
+			for (int i : members) {
+				double best = Double.MAX_VALUE;
+				for (int j : group) {
+					double d = iconColorDistance(palette.get(j), ideal.get(i));
+					if (d < best) {
+						best = d;
+						map[i] = j;
+					}
 				}
 			}
 		}
 		return map;
 	}
+
+	/**
+	 * The indexes (1-15) of the palette's colors of the hue group closest to a color (CIELAB a, b): its
+	 * grays if the color is grayish, else the colorful ones within 35 degrees of hue of the closest one.
+	 */
+	private static List<Integer> paletteHueGroup(Palette palette, double a, double b) {
+		List<Integer> group = new ArrayList<>();
+		boolean gray = Math.hypot(a, b) < 12;
+		double hue = Math.toDegrees(Math.atan2(b, a));
+		double bestDifference = Double.MAX_VALUE;
+		for (int j = 1; j < 16; j++) {
+			double[] lab = PaletteTransfer.toLab(palette.get(j));
+			if (!gray && Math.hypot(lab[1], lab[2]) >= 12) {
+				bestDifference = Math.min(bestDifference, hueDifference(hue, Math.toDegrees(Math.atan2(lab[2], lab[1]))));
+			}
+		}
+		for (int j = 1; j < 16; j++) {
+			double[] lab = PaletteTransfer.toLab(palette.get(j));
+			boolean jGray = Math.hypot(lab[1], lab[2]) < 12;
+			if (gray ? jGray : !jGray && hueDifference(hue, Math.toDegrees(Math.atan2(lab[2], lab[1]))) <= bestDifference + 35) {
+				group.add(j);
+			}
+		}
+		if (group.isEmpty()) {
+			for (int j = 1; j < 16; j++) {
+				group.add(j);
+			}
+		}
+		return group;
+	}
+
+	private static double hueDifference(double a, double b) {
+		double d = Math.abs(a - b) % 360;
+		return d > 180 ? 360 - d : d;
+	}
+
 
 
     protected Collection<Integer> getGraphicalFormePokes() {
@@ -6257,33 +6416,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 		}
 
 		private int[] readImageData(NARCArchive graphicsNARC, int imageIndex) {
-			// read sprite
-			byte[] rawImage = graphicsNARC.files.get(imageIndex);
-			if (rawImage.length == 0) {
-				// Must use other gender form
-				rawImage = graphicsNARC.files.get(imageIndex ^ 1);
-			}
-			int[] imageData = new int[3200];
-			for (int i = 0; i < 3200; i++) {
-				imageData[i] = readWord(rawImage, i * 2 + 48);
-			}
-
-			// Decrypt image (why does EVERYTHING use the RNG formula geez)
-			if (romEntry.getRomType() != Gen4Constants.Type_DP) {
-				int key = imageData[0];
-				for (int i = 0; i < 3200; i++) {
-					imageData[i] ^= (key & 0xFFFF);
-					key = key * 0x41C64E6D + 0x6073;
-				}
-			} else {
-				// D/P images are encrypted *backwards*. Wut.
-				int key = imageData[3199];
-				for (int i = 3199; i >= 0; i--) {
-					imageData[i] ^= (key & 0xFFFF);
-					key = key * 0x41C64E6D + 0x6073;
-				}
-			}
-			return imageData;
+			return readPokemonImageData(graphicsNARC, imageIndex);
 		}
 
 		@Override

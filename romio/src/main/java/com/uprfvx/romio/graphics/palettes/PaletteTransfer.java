@@ -147,7 +147,7 @@ public class PaletteTransfer {
     }
 
     /** CIELAB (D65) of an sRGB color. */
-    static double[] toLab(Color c) {
+    public static double[] toLab(Color c) {
         double r = linear(c.getComp(0)), g = linear(c.getComp(1)), b = linear(c.getComp(2));
         double x = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047;
         double y = 0.2126 * r + 0.7152 * g + 0.0722 * b;

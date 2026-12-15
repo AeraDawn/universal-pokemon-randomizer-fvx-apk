@@ -63,6 +63,46 @@ public class NitroGraphicsFiles {
         return paletteData;
     }
 
+    /**
+     * Counts how many pixels of a BTX0 file's textures use each of the 16 palette indexes, for files
+     * whose textures are all 4bpp (16 colors), or returns null.
+     */
+    public static int[] btx0PixelCounts(byte[] btx) {
+        if (btx == null || btx.length < 0x14 || !hasMagic(btx, 0, "BTX0")) {
+            return null;
+        }
+        int tex0 = readInt(btx, 0x10);
+        if (tex0 < 0 || tex0 + 0x3C > btx.length || !hasMagic(btx, tex0, "TEX0")) {
+            return null;
+        }
+        int textureDataSize = ((btx[tex0 + 0x0C] & 0xFF) | (btx[tex0 + 0x0D] & 0xFF) << 8) << 3;
+        int textureInfo = tex0 + ((btx[tex0 + 0x0E] & 0xFF) | (btx[tex0 + 0x0F] & 0xFF) << 8);
+        int textureData = tex0 + readInt(btx, tex0 + 0x14);
+        if (textureData < 0 || textureData + textureDataSize > btx.length || textureInfo + 2 > btx.length) {
+            return null;
+        }
+        // every texture must be 4bpp: read the texture dictionary's parameters
+        int count = btx[textureInfo + 1] & 0xFF;
+        int dataStart = textureInfo + 12 + count * 4;
+        if (dataStart + 4 + count * 8 > btx.length) {
+            return null;
+        }
+        int unitSize = (btx[dataStart] & 0xFF) | (btx[dataStart + 1] & 0xFF) << 8;
+        for (int t = 0; t < count; t++) {
+            int entry = dataStart + 4 + t * unitSize;
+            int params = (btx[entry + 2] & 0xFF) | (btx[entry + 3] & 0xFF) << 8;
+            if (((params >> 10) & 7) != 3) {
+                return null;
+            }
+        }
+        int[] counts = new int[16];
+        for (int i = textureData; i < textureData + textureDataSize; i++) {
+            counts[btx[i] & 0xF]++;
+            counts[(btx[i] >> 4) & 0xF]++;
+        }
+        return counts;
+    }
+
     /** Reads the first {@code count} 16-color palettes of an NCLR file, or returns null if it isn't one. */
     public static Palette[] readNCLRPalettes(byte[] nclr, int count) {
         if (nclr == null || nclr.length < 0x28 || !hasMagic(nclr, 0, "RLCN") || !hasMagic(nclr, 0x10, "TTLP")) {
