@@ -6142,6 +6142,14 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 		if (iconPalettes == null) {
 			return;
 		}
+		// colors that are the same in every shared palette are the icons' outlines and highlights: kept
+		boolean[] sharedIconColors = new boolean[16];
+		for (int i = 1; i < 16; i++) {
+			sharedIconColors[i] = true;
+			for (Palette p : iconPalettes) {
+				sharedIconColors[i] &= p.get(i).equals(iconPalettes[0].get(i));
+			}
+		}
 		boolean iconsChanged = false;
 		for (Species pk : getSpeciesSet()) {
 			int iconIndex = pk.getNumber();
@@ -6164,7 +6172,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 			if (follower == null) {
 				continue;
 			}
-			Palette ideal = follower.follow(iconPalettes[current], pixelCounts);
+			Palette ideal = follower.follow(iconPalettes[current], pixelCounts, sharedIconColors);
 			int[] families = follower.getFamilies();
 
 			int best = current;

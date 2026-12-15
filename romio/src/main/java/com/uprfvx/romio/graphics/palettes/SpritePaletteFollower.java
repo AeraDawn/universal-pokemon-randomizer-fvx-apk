@@ -102,6 +102,14 @@ public class SpritePaletteFollower {
      * @param pixelCounts how many pixels of the sprite use each palette index (16 values)
      */
     public Palette follow(Palette palette, int[] pixelCounts) {
+        return follow(palette, pixelCounts, new boolean[16]);
+    }
+
+    /**
+     * Like {@link #follow(Palette, int[])}, but the indexes marked in {@code keep} are always kept (e.g.
+     * colors shared by every icon palette, which are the icons' outline and highlight colors).
+     */
+    public Palette follow(Palette palette, int[] pixelCounts, boolean[] keep) {
         Arrays.fill(this.families, -1);
         Palette out = new Palette(palette);
         if (oldReference.equals(newReference) || parts.isEmpty()) {
@@ -119,7 +127,7 @@ public class SpritePaletteFollower {
         List<Integer> colored = new ArrayList<>();
         for (int i = 1; i < palette.size() && i < pixelCounts.length; i++) {
             // small details matching unchanged battle colors (cheeks, eyes) are kept; large areas are body
-            if (pixelCounts[i] == 0 || (pixelCounts[i] < MIN_BODY_SHARE * coloredPixels
+            if (pixelCounts[i] == 0 || (i < keep.length && keep[i]) || (pixelCounts[i] < MIN_BODY_SHARE * coloredPixels
                     && matchesUnchangedColor(palette.get(i)))) {
                 continue;
             }
