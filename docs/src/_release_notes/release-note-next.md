@@ -45,6 +45,7 @@ Download the Randomizer below by clicking on `UPR_FVX-[VERSION]-[OS].zip`. If yo
 ### Pokemon Palettes
 - (Gen 2-5) Added a Color Style for random palettes: Normal, Pastel, Neon or Monotones. Each Pokemon still gets random colors; Pastel softens them, Neon makes them vivid, and Monotones uses shades of one random hue per Pokemon (in different tones for each part of the sprite).
 - (Gen 2-5) Added "Avoid Clashing Colors" for random palettes (with every style but Monotones), which keeps each Pokemon's other colors to hues close to its main color's, so they don't clash.
+- (HGSS) Added "Box Icons Follow Colors" and "Overworld Sprites Follow Colors" for random palettes: box icons and following Pokemon are recolored to match the new battle sprite colors. Which color area of each icon and following sprite belongs to which part of the battle sprite was mapped by hand for every Pokemon, so details that keep their colors in battle (cheeks, mouths, eyes) keep them there too. Following Pokemon take the new battle colors exactly, and their outlines always stay darker than what they surround. Box icons can only use the game's three shared icon palettes, so their colors are the closest those allow.
 
 ### Misc. Tweaks
 - (Gen 4+5) [The description of a misc. tweak addition or change here.]

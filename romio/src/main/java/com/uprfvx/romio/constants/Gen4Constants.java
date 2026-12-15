@@ -468,6 +468,8 @@ public class Gen4Constants {
 
     /** How many palettes the Pokémon icons share. */
     public static final int pokemonIconPaletteCount = 3;
+    /** HGSS Pokémon icons are 32 pixels (4 tiles of 8x8) wide. */
+    public static final int pokemonIconTilesPerRow = 4;
 
     /**
      * HGSS: the start of the arm9 table of which shared palette each icon uses (one byte per icon,

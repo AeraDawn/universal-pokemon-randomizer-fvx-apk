@@ -47,6 +47,46 @@ public class NitroGraphicsFilesTest {
         assertEquals(-1, NitroGraphicsFiles.btx0PaletteDataOffset(new byte[8], 2));
     }
 
+    /** A BTX0 with one 8x8 4bpp texture whose first rows are the given pixels (the rest transparent). */
+    private static byte[] btx0Texture(int[][] rows) {
+        byte[] b = new byte[0x200];
+        putMagic(b, 0, "BTX0");
+        int tex0 = 0x14;
+        putInt(b, 0x10, tex0);
+        putMagic(b, tex0, "TEX0");
+        b[tex0 + 0x0C] = (byte) (32 >> 3);   // texture data size
+        b[tex0 + 0x0E] = 0x40;               // texture dictionary
+        putInt(b, tex0 + 0x14, 0x80);        // texture data
+        int dict = tex0 + 0x40;
+        b[dict + 1] = 1;                     // one texture
+        int dataStart = dict + 12 + 4;
+        b[dataStart] = 8;                    // entry size
+        int entry = dataStart + 4;
+        b[entry + 3] = (byte) ((3 << 10) >> 8); // 4bpp, 8x8, data at offset 0
+        for (int y = 0; y < rows.length; y++) {
+            for (int x = 0; x < rows[y].length; x++) {
+                int at = tex0 + 0x80 + (y * 8 + x) / 2;
+                b[at] |= (byte) ((x & 1) == 0 ? rows[y][x] : rows[y][x] << 4);
+            }
+        }
+        return b;
+    }
+
+    @Test
+    public void btx0Neighbors_CountsTouchingIndexes() {
+        int[][] neighbors = NitroGraphicsFiles.btx0Neighbors(btx0Texture(new int[][]{
+                {1, 1, 2, 0},
+                {3, 0, 2, 0}}));
+        assertNotNull(neighbors);
+        assertEquals(1, neighbors[1][2]); // (1,0)-(2,0)
+        assertEquals(1, neighbors[2][1]);
+        assertEquals(1, neighbors[1][3]); // (0,0) above (0,1)
+        assertEquals(0, neighbors[2][2]); // same index isn't counted
+        assertEquals(0, neighbors[3][0]); // transparency isn't counted
+        assertEquals(0, neighbors[0][3]);
+        assertNull(NitroGraphicsFiles.btx0Neighbors(new byte[8]));
+    }
+
     @Test
     public void readNCLRPalettes_ReadsColors() {
         byte[] b = new byte[0x28 + 3 * 32];

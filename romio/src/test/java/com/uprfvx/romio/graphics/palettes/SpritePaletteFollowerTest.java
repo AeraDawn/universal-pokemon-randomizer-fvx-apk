@@ -50,6 +50,58 @@ public class SpritePaletteFollowerTest {
     }
 
     @Test
+    public void assignedShadesTakeThePartsNewColorsAsTheyAre() {
+        SpritePaletteFollower follower = new SpritePaletteFollower(new Palette(GENGAR_FRONT), pinkGengar(),
+                gengarParts(), GENGAR_FRONT_PIXELS);
+        int[] parts = new int[16];
+        Arrays.fill(parts, -1);
+        parts[14] = 0; // dark gray (L 41)
+        parts[1] = 0;  // gray (L 51)
+        parts[2] = 0;  // light gray (L 76)
+        parts[10] = 1; // red: its part didn't change
+        Palette out = follower.followAssigned(new Palette(ICON), parts);
+        // old colors replaced by the body's new colors, in the same dark-to-light order, unadjusted
+        assertEquals(new Color(0xa4189c), out.get(14));
+        assertEquals(new Color(0xe631e6), out.get(1));
+        assertEquals(new Color(0xff94ff), out.get(2));
+        // kept: the unchanged part, and indexes of no part
+        assertEquals(new Palette(ICON).get(10), out.get(10));
+        assertEquals(new Palette(ICON).get(15), out.get(15));
+        assertEquals(new Palette(ICON).get(3), out.get(3));
+    }
+
+    @Test
+    public void outlinesStayDarkerThanWhatTheySurround() {
+        // the randomizer made the whole body light (as its light mode can): even its darkest shade is light
+        Palette lightBody = new Palette(GENGAR_FRONT);
+        lightBody.set(11, new Color(0xffe6ff));
+        lightBody.set(12, new Color(0xffd6ff));
+        lightBody.set(13, new Color(0xf6c5f6));
+        lightBody.set(14, new Color(0xe6b4e6));
+        SpritePaletteFollower follower = new SpritePaletteFollower(new Palette(GENGAR_FRONT), lightBody,
+                gengarParts(), GENGAR_FRONT_PIXELS);
+        int[] parts = new int[16];
+        Arrays.fill(parts, -1);
+        parts[1] = 0;  // body fill
+        parts[14] = 0; // body outline
+        boolean[] outline = new boolean[16];
+        outline[14] = true;
+        int[][] neighbors = new int[16][16];
+        neighbors[14][1] = neighbors[1][14] = 50;
+        Palette out = follower.followAssigned(new Palette(ICON), parts, outline, neighbors, null);
+        // the fill takes the body's new color; the outline doesn't take a light body shade, but the battle
+        // sprite's own outline color (its darkest)
+        assertEquals(new Color(0xffd6ff), out.get(1));
+        assertEquals(new Color(0x101010), out.get(14));
+
+        // with dark enough new body shades, the outline takes its matching one (not lighter than the fill)
+        follower = new SpritePaletteFollower(new Palette(GENGAR_FRONT), pinkGengar(), gengarParts(), GENGAR_FRONT_PIXELS);
+        out = follower.followAssigned(new Palette(ICON), parts, outline, neighbors, null);
+        assertEquals(new Color(0xa4189c), out.get(14));
+        assertEquals(new Color(0xe631e6), out.get(1));
+    }
+
+    @Test
     public void unchangedBattlePalette_ChangesNothing() {
         SpritePaletteFollower follower = new SpritePaletteFollower(new Palette(GENGAR_FRONT),
                 new Palette(GENGAR_FRONT), gengarParts(), GENGAR_FRONT_PIXELS);

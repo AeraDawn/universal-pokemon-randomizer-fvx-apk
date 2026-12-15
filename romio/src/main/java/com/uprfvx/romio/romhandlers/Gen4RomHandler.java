@@ -5924,9 +5924,18 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
             String formeGraphicsNARCPath = getRomEntry().getFile("OtherPokemonGraphics");
             NARCArchive formeGraphicsNARC = readNARC(formeGraphicsNARCPath);
 
-			for (Species pk : getSpeciesSetInclFormes()) {
+			// formes that share a palette file with their base forme (e.g. all of Deoxys's) don't overwrite it:
+			// the base forme's palette is what the battle sprites (and the icons/overworld sprites) show
+			List<Species> baseFormesFirst = new ArrayList<>(getSpeciesSetInclFormes());
+			baseFormesFirst.sort(Comparator.comparingInt(Species::getFormeNumber));
+			Set<Integer> writtenFormeFiles = new HashSet<>();
+			for (Species pk : baseFormesFirst) {
 				if (getGraphicalFormePokes().contains(pk.getBaseForme().getNumber())) {
-					saveGraphicalFormePokemonPalettes(formeGraphicsNARC, pk);
+					int[][] files = Gen4Constants.getOtherPokemonGraphicsPalettes(romEntry.getRomType())
+							.get(pk.getBaseForme().getNumber());
+					if (pk.getFormeNumber() < files[0].length && writtenFormeFiles.add(files[0][pk.getFormeNumber()])) {
+						saveGraphicalFormePokemonPalettes(formeGraphicsNARC, pk);
+					}
 				} else {
 					writePalette(pokeGraphicsNARC, pk.getNumber() * 6 + 4, pk.getNormalPalette());
 					writePalette(pokeGraphicsNARC, pk.getNumber() * 6 + 5, pk.getShinyPalette());
@@ -6026,6 +6035,84 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 		return descriptions;
 	}
 
+	/**
+	 * The reviewed map of which battle palette part each palette index of the HGSS box icons and following
+	 * sprites follows (graphics/hgssSpritePartMap.txt): for areas that can't be told apart by color, and
+	 * details (cheeks, mouths...) that keep their color in the battle sprite too.
+	 */
+	static final class SpritePartMap {
+		final Map<Integer, int[]> iconParts = new HashMap<>();
+		final Map<Integer, int[]> overworldParts = new HashMap<>();
+		/** Per following sprite file: which indexes are outline colors (drawn mostly on the sprite's edge). */
+		final Map<Integer, boolean[]> overworldOutlines = new HashMap<>();
+	}
+
+	private SpritePartMap spritePartMap;
+
+	private SpritePartMap spritePartMap() {
+		if (spritePartMap == null) {
+			spritePartMap = readSpritePartMap(Gen4RomHandler.class.getResourceAsStream(
+					"/com/uprfvx/romio/graphics/hgssSpritePartMap.txt"));
+		}
+		return spritePartMap;
+	}
+
+	/**
+	 * Reads a sprite part map: per line a species number, then "I=" (box icon) and/or "O&lt;file&gt;="
+	 * (following sprite file) entries of 16 characters, one per palette index: the part number from 1, a
+	 * letter for an outline color of a part ("a" for part 1...), "-" for an outline color that is kept unless
+	 * what it surrounds gets darker, or "." to keep the color. Lines starting with "#" are comments. A missing or broken resource gives an
+	 * empty map, so the sprites are matched automatically.
+	 */
+	static SpritePartMap readSpritePartMap(InputStream is) {
+		SpritePartMap map = new SpritePartMap();
+		if (is == null) {
+			return map;
+		}
+		try (BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
+			String line;
+			while ((line = br.readLine()) != null) {
+				if (line.isBlank() || line.startsWith("#")) {
+					continue;
+				}
+				String[] columns = line.split("\t");
+				int species = Integer.parseInt(columns[0].trim());
+				for (int c = 1; c < columns.length; c++) {
+					String[] entry = columns[c].split("=", 2);
+					if (entry.length != 2 || entry[1].length() != 16) {
+						continue;
+					}
+					int[] parts = new int[16];
+					boolean[] outline = new boolean[16];
+					for (int i = 0; i < 16; i++) {
+						char ch = entry[1].charAt(i);
+						if (ch >= '1' && ch <= '9') {
+							parts[i] = ch - '1';
+						} else if (ch >= 'a' && ch <= 'i') {
+							parts[i] = ch - 'a';
+							outline[i] = true;
+						} else if (ch == '-') {
+							parts[i] = -1;
+							outline[i] = true;
+						} else {
+							parts[i] = -1;
+						}
+					}
+					if (entry[0].equals("I")) {
+						map.iconParts.put(species, parts);
+					} else if (entry[0].startsWith("O")) {
+						int file = Integer.parseInt(entry[0].substring(1));
+						map.overworldParts.put(file, parts);
+						map.overworldOutlines.put(file, outline);
+					}
+				}
+			}
+		} catch (IOException | RuntimeException e) {
+			return new SpritePartMap();
+		}
+		return map;
+	}
+
 	/** The Species with a forme number of the given base species, or the base species itself. */
 	private Species formeOrBase(Species base, int formeNumber) {
 		if (formeNumber > 0) {
@@ -6064,21 +6151,32 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 				}
 				SpritePaletteFollower normal = follower(pk, base, false, pokeGraphicsNARC);
 				SpritePaletteFollower shiny = follower(pk, base, true, pokeGraphicsNARC);
+				int[] assigned = spritePartMap().overworldParts.get(file);
+				boolean[] outlines = spritePartMap().overworldOutlines.get(file);
+				int[][] neighbors = NitroGraphicsFiles.btx0Neighbors(btx);
 				if (normal != null) {
-					recolorPaletteInPlace(btx, paletteData, normal, pixelCounts);
+					normal.setShadesMatchAcrossParts(true);
+					recolorPaletteInPlace(btx, paletteData, normal, pixelCounts, assigned, outlines, neighbors);
 				}
 				if (shiny != null) {
-					recolorPaletteInPlace(btx, paletteData + 32, shiny, pixelCounts);
+					shiny.setShadesMatchAcrossParts(true);
+					recolorPaletteInPlace(btx, paletteData + 32, shiny, pixelCounts, assigned, outlines, neighbors);
 				}
 			}
 		}
 		writeNARC(Gen4Constants.hgssOverworldSpritesNARC, narc);
 	}
 
-	/** Recolors the 16-color DS palette at the offset as the follower says. Only changed colors are written. */
-	private static void recolorPaletteInPlace(byte[] data, int offset, SpritePaletteFollower follower, int[] pixelCounts) {
+	/**
+	 * Recolors the 16-color DS palette at the offset as the follower says: with the reviewed part of each
+	 * index if there is one ({@code assigned}), else as the follower works it out. Only changed colors are
+	 * written.
+	 */
+	private static void recolorPaletteInPlace(byte[] data, int offset, SpritePaletteFollower follower, int[] pixelCounts,
+											  int[] assigned, boolean[] outlines, int[][] neighbors) {
 		Palette palette = new Palette(Arrays.copyOfRange(data, offset, offset + 32));
-		Palette recolored = follower.follow(palette, pixelCounts);
+		Palette recolored = assigned != null ? follower.followAssigned(palette, assigned, outlines, neighbors, null)
+				: follower.follow(palette, pixelCounts);
 		for (int i = 1; i < 16; i++) {
 			if (!recolored.get(i).equals(palette.get(i))) {
 				byte[] bytes = recolored.get(i).toBytes();
@@ -6150,6 +6248,14 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 				sharedIconColors[i] &= p.get(i).equals(iconPalettes[0].get(i));
 			}
 		}
+		// the lightest of the dark shared colors (outlines): recolored lighter pixels stay clearly lighter
+		double outlineLightness = 0;
+		for (int i = 1; i < 16; i++) {
+			double l = PaletteTransfer.toLab(iconPalettes[0].get(i))[0];
+			if (sharedIconColors[i] && l < 50) {
+				outlineLightness = Math.max(outlineLightness, l);
+			}
+		}
 		boolean iconsChanged = false;
 		for (Species pk : getSpeciesSet()) {
 			int iconIndex = pk.getNumber();
@@ -6172,17 +6278,24 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 			if (follower == null) {
 				continue;
 			}
-			Palette ideal = follower.follow(iconPalettes[current], pixelCounts, sharedIconColors);
+			int[] assigned = spritePartMap().iconParts.get(pk.getNumber());
+			// icons are drawn lighter or darker overall than the battle sprites: their shades are matched around
+			// each part's main shade (overworld sprites use about the battle sprites' shades, and aren't)
+			Palette ideal = assigned != null ? follower.followAssigned(iconPalettes[current], assigned, null, null, pixelCounts)
+					: follower.follow(iconPalettes[current], pixelCounts, sharedIconColors);
 			int[] families = follower.getFamilies();
 
 			int best = current;
 			int[] bestMap = null;
 			double bestCost = Double.MAX_VALUE;
 			for (int candidate = 0; candidate < iconPalettes.length; candidate++) {
-				int[] map = closestIndexes(iconPalettes[candidate], ideal, pixelCounts, families);
+				int[] map = closestIndexes(iconPalettes[candidate], iconPalettes[current], ideal, pixelCounts,
+						families, outlineLightness);
 				double cost = 0;
 				for (int i = 1; i < 16; i++) {
-					cost += pixelCounts[i] * iconColorDistance(iconPalettes[candidate].get(map[i]), ideal.get(i));
+					Color chosen = iconPalettes[candidate].get(map[i]);
+					cost += pixelCounts[i] * iconColorDistance(chosen, ideal.get(i));
+					cost += pixelCounts[i] * wrongHueCost(chosen, ideal.get(i));
 				}
 				// on a tie, the current palette is kept
 				if (cost < bestCost - 1e-6 || (cost <= bestCost + 1e-6 && candidate == current)) {
@@ -6190,6 +6303,38 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 					best = candidate;
 					bestMap = map;
 				}
+			}
+			int[][] neighbors = NitroGraphicsFiles.ncgr4bppNeighbors(icon, Gen4Constants.pokemonIconTilesPerRow);
+			if (neighbors != null) {
+				// the icons' lines are drawn with the dark colors shared by all icon palettes (unless the part map
+				// makes one a body color, e.g. of a black Pokémon); the other colors are fills and shading
+				// ... and with a part's dark colors drawn as lines: clearly darker than what is next to them, but
+				// not the part's main (most used) shade
+				boolean[] lineColors = new boolean[16];
+				for (int i = 1; i < 16; i++) {
+					double own = PaletteTransfer.toLab(iconPalettes[current].get(i))[0];
+					if (pixelCounts[i] == 0) {
+						continue;
+					}
+					if (sharedIconColors[i] && own < 50 && (assigned == null || assigned[i] < 0)) {
+						lineColors[i] = true;
+						continue;
+					}
+					if (families[i] < 0 || own >= ICON_LINE_MAX_LIGHTNESS) {
+						continue;
+					}
+					boolean mainShade = true;
+					for (int j = 1; j < 16; j++) {
+						mainShade &= j == i || families[j] != families[i] || pixelCounts[j] <= pixelCounts[i];
+					}
+					double l = 0, w = 0;
+					for (int j = 1; j < 16; j++) {
+						l += neighbors[i][j] * PaletteTransfer.toLab(iconPalettes[current].get(j))[0];
+						w += neighbors[i][j];
+					}
+					lineColors[i] = !mainShade && w > 0 && l / w - own >= ICON_LINE_CONTRAST;
+				}
+				keepIconLines(bestMap, iconPalettes[best], ideal, lineColors, neighbors);
 			}
 			arm9[table + iconIndex] = (byte) best;
 			boolean remapped = false;
@@ -6205,22 +6350,96 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 		}
 	}
 
+	/** A part's icon color is drawn as a line if it was at least this much darker (CIELAB L*) than what is
+	 * next to it, */
+	private static final double ICON_LINE_CONTRAST = 12;
+	/** ... and not lighter than this. */
+	private static final double ICON_LINE_MAX_LIGHTNESS = 60;
+	/** How much darker (L*) than what it is drawn next to a line stays. */
+	private static final double ICON_LINE_DARKER = 6;
+	/** A color next to a line counts for its lightness if it is at least this share of what is next to it. */
+	private static final double ICON_MAJOR_NEIGHBOR = 0.15;
+
+	/**
+	 * Keeps an icon's lines (its outline and the lines inside it, e.g. between body parts) darker than what
+	 * they are drawn next to after the recoloring: a line color that would end up about as light as, or
+	 * lighter than, the main colors next to it is drawn with the palette color closest to its ideal that is
+	 * clearly darker than them; failing that, with the palette's darkest color.
+	 *
+	 * @param map       per original index, the index of {@code palette} it is drawn with now; changed in place
+	 * @param palette   the icon's new shared palette
+	 * @param ideal     the colors the icon's indexes should have now
+	 * @param line      which indexes are line colors
+	 * @param neighbors how often each index is drawn next to each other one
+	 */
+	private static void keepIconLines(int[] map, Palette palette, Palette ideal, boolean[] line, int[][] neighbors) {
+		for (int i = 1; i < 16; i++) {
+			if (!line[i]) {
+				continue;
+			}
+			double total = 0;
+			for (int j = 1; j < 16; j++) {
+				total += line[j] ? 0 : neighbors[i][j];
+			}
+			double darkest = Double.MAX_VALUE;
+			for (int j = 1; j < 16; j++) {
+				if (!line[j] && total > 0 && neighbors[i][j] >= ICON_MAJOR_NEIGHBOR * total) {
+					darkest = Math.min(darkest, PaletteTransfer.toLab(palette.get(map[j]))[0]);
+				}
+			}
+			if (darkest == Double.MAX_VALUE
+					|| PaletteTransfer.toLab(palette.get(map[i]))[0] <= darkest - ICON_LINE_DARKER) {
+				continue;
+			}
+			int bestIndex = -1;
+			double bestCost = Double.MAX_VALUE;
+			int darkestIndex = 1;
+			for (int j = 1; j < 16; j++) {
+				double l = PaletteTransfer.toLab(palette.get(j))[0];
+				if (l < PaletteTransfer.toLab(palette.get(darkestIndex))[0]) {
+					darkestIndex = j;
+				}
+				if (l > darkest - ICON_LINE_DARKER) {
+					continue;
+				}
+				double cost = iconColorDistance(palette.get(j), ideal.get(i)) + wrongHueCost(palette.get(j), ideal.get(i));
+				if (cost < bestCost) {
+					bestCost = cost;
+					bestIndex = j;
+				}
+			}
+			map[i] = bestIndex >= 0 ? bestIndex : darkestIndex;
+		}
+	}
+
 	/** How far an icon color is from the ideal one; lightness counts double, to keep icons' shading. */
 	private static double iconColorDistance(Color color, Color ideal) {
 		return PaletteTransfer.labDistance(color, ideal, 2);
 	}
 
 	/**
-	 * For each icon palette index in use, the index of the palette color to draw it with now. Indexes the
-	 * follower kept keep themselves. The shades of one family (one part of the Pokémon) are all drawn with
+	 * For each icon palette index in use, the index of the palette color to draw it with now. Colors the
+	 * follower kept keep their color: their own index, or in another palette the index of the closest color. The shades of one family (one part of the Pokémon) are all drawn with
 	 * colors of one hue group of the palette (the one closest to the family's new colors, or its grays),
 	 * each with the one closest in lightness, so a part stays one clean shade ramp instead of mixing e.g.
 	 * pinks and grays. Index 0 (transparency) always keeps itself.
 	 */
-	private static int[] closestIndexes(Palette palette, Palette ideal, int[] pixelCounts, int[] families) {
+	private static int[] closestIndexes(Palette palette, Palette original, Palette ideal, int[] pixelCounts,
+										int[] families, double outlineLightness) {
 		int[] map = new int[16];
 		for (int i = 0; i < 16; i++) {
 			map[i] = i;
+			// kept colors (outlines, mouths, cheeks...) keep their color, wherever it is in this palette
+			if (i > 0 && families[i] < 0 && pixelCounts[i] > 0 && !palette.get(i).equals(original.get(i))) {
+				double best = Double.MAX_VALUE;
+				for (int j = 1; j < 16; j++) {
+					double d = PaletteTransfer.labDistance(palette.get(j), original.get(i), 1);
+					if (d < best) {
+						best = d;
+						map[i] = j;
+					}
+				}
+			}
 		}
 		int familyCount = 0;
 		for (int f : families) {
@@ -6242,19 +6461,70 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 				continue;
 			}
 			List<Integer> group = paletteHueGroup(palette, a / weight, b / weight);
+			// the most used shades choose first; a shade clearly lighter or darker than one already placed
+			// takes another color if one is about as close, so the part keeps its shading
+			members.sort((x, y) -> pixelCounts[y] - pixelCounts[x]);
+			List<Integer> placed = new ArrayList<>();
 			for (int i : members) {
-				double best = Double.MAX_VALUE;
+				// pixels that were clearly lighter than the outlines stay so, or lines and edges vanish
+				double floor = PaletteTransfer.toLab(original.get(i))[0] >= outlineLightness + LIGHTNESS_GAP
+						? outlineLightness + LIGHTNESS_GAP : 0;
+				List<Integer> allowed = new ArrayList<>();
 				for (int j : group) {
-					double d = iconColorDistance(palette.get(j), ideal.get(i));
+					if (PaletteTransfer.toLab(palette.get(j))[0] >= floor) {
+						allowed.add(j);
+					}
+				}
+				if (allowed.isEmpty()) {
+					for (int j = 1; j < 16; j++) {
+						if (PaletteTransfer.toLab(palette.get(j))[0] >= floor) {
+							allowed.add(j);
+						}
+					}
+				}
+				double best = Double.MAX_VALUE;
+				for (int j : allowed) {
+					double d = iconColorDistance(palette.get(j), ideal.get(i)) + wrongHueCost(palette.get(j), ideal.get(i));
+					for (int other : placed) {
+						if (map[other] == j && Math.abs(PaletteTransfer.toLab(ideal.get(other))[0]
+								- PaletteTransfer.toLab(ideal.get(i))[0]) > 8) {
+							d += SHADE_MERGE_COST;
+						}
+					}
 					if (d < best) {
 						best = d;
 						map[i] = j;
 					}
 				}
+				placed.add(i);
 			}
 		}
 		return map;
 	}
+
+	/** The extra cost per pixel of drawing an icon color in a clearly different hue (or gray). */
+	private static final double WRONG_HUE_COST = 80;
+
+	/**
+	 * The extra cost per pixel of drawing an ideal color with another color, for being off in hue: more
+	 * the further off (full from 45 degrees, or a gray for a color), and the more colored the ideal is
+	 * (full from a CIELAB chroma of 20). A wrong hue matters more than a wrong lightness.
+	 */
+	private static double wrongHueCost(Color chosen, Color ideal) {
+		double[] idealLab = PaletteTransfer.toLab(ideal);
+		double[] chosenLab = PaletteTransfer.toLab(chosen);
+		double idealChroma = Math.hypot(idealLab[1], idealLab[2]);
+		double hueOff = Math.hypot(chosenLab[1], chosenLab[2]) < 6 ? 45
+				: hueDifference(Math.toDegrees(Math.atan2(idealLab[2], idealLab[1])),
+				Math.toDegrees(Math.atan2(chosenLab[2], chosenLab[1])));
+		return WRONG_HUE_COST * Math.min(1, idealChroma / 20) * Math.min(1, hueOff / 45);
+	}
+
+	/** How much farther a color may be for a shade to not merge with a clearly lighter/darker one. */
+	private static final double SHADE_MERGE_COST = 15;
+
+	/** How much lighter (CIELAB) than the outline colors recolored icon fill colors stay. */
+	private static final double LIGHTNESS_GAP = 10;
 
 	/**
 	 * The indexes (1-15) of the palette's colors of the hue group closest to a color (CIELAB a, b): its
@@ -6262,7 +6532,8 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 	 */
 	private static List<Integer> paletteHueGroup(Palette palette, double a, double b) {
 		List<Integer> group = new ArrayList<>();
-		boolean gray = Math.hypot(a, b) < 12;
+		// faint tints (e.g. a pale pink) still pick colors of their hue, if the palette has any
+		boolean gray = Math.hypot(a, b) < 6;
 		double hue = Math.toDegrees(Math.atan2(b, a));
 		double bestDifference = Double.MAX_VALUE;
 		for (int j = 1; j < 16; j++) {

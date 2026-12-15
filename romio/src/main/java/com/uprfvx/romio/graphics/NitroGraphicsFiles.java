@@ -103,6 +103,63 @@ public class NitroGraphicsFiles {
         return counts;
     }
 
+    /**
+     * For a BTX0 file with only 4bpp textures: how often each palette index (1-15) is drawn next to each
+     * other one (left, right, above or below), over all its textures; {@code [a][b]} counts pixels of index a
+     * next to a pixel of index b. Transparency (index 0) and pixels of the same index aren't counted. Returns
+     * null if the file isn't such a BTX0.
+     */
+    public static int[][] btx0Neighbors(byte[] btx) {
+        if (btx0PixelCounts(btx) == null) {
+            return null;
+        }
+        int tex0 = readInt(btx, 0x10);
+        int textureInfo = tex0 + ((btx[tex0 + 0x0E] & 0xFF) | (btx[tex0 + 0x0F] & 0xFF) << 8);
+        int textureData = tex0 + readInt(btx, tex0 + 0x14);
+        int count = btx[textureInfo + 1] & 0xFF;
+        int dataStart = textureInfo + 12 + count * 4;
+        int unitSize = (btx[dataStart] & 0xFF) | (btx[dataStart + 1] & 0xFF) << 8;
+        int[][] neighbors = new int[16][16];
+        for (int t = 0; t < count; t++) {
+            int entry = dataStart + 4 + t * unitSize;
+            int offset = ((btx[entry] & 0xFF) | (btx[entry + 1] & 0xFF) << 8) << 3;
+            int params = (btx[entry + 2] & 0xFF) | (btx[entry + 3] & 0xFF) << 8;
+            int width = 8 << ((params >> 4) & 7);
+            int height = 8 << ((params >> 7) & 7);
+            int start = textureData + offset;
+            if (start + width * height / 2 > btx.length) {
+                return null;
+            }
+            for (int y = 0; y < height; y++) {
+                for (int x = 0; x < width; x++) {
+                    int a = pixel4bpp(btx, start, width, x, y);
+                    if (a == 0) {
+                        continue;
+                    }
+                    if (x + 1 < width) {
+                        countNeighbors(neighbors, a, pixel4bpp(btx, start, width, x + 1, y));
+                    }
+                    if (y + 1 < height) {
+                        countNeighbors(neighbors, a, pixel4bpp(btx, start, width, x, y + 1));
+                    }
+                }
+            }
+        }
+        return neighbors;
+    }
+
+    private static int pixel4bpp(byte[] data, int start, int width, int x, int y) {
+        int b = data[start + (y * width + x) / 2] & 0xFF;
+        return (x & 1) == 0 ? b & 0xF : b >> 4;
+    }
+
+    private static void countNeighbors(int[][] neighbors, int a, int b) {
+        if (b != 0 && b != a) {
+            neighbors[a][b]++;
+            neighbors[b][a]++;
+        }
+    }
+
     /** Reads the first {@code count} 16-color palettes of an NCLR file, or returns null if it isn't one. */
     public static Palette[] readNCLRPalettes(byte[] nclr, int count) {
         if (nclr == null || nclr.length < 0x28 || !hasMagic(nclr, 0, "RLCN") || !hasMagic(nclr, 0x10, "TTLP")) {
@@ -140,6 +197,47 @@ public class NitroGraphicsFiles {
             counts[(ncgr[i] >> 4) & 0xF]++;
         }
         return counts;
+    }
+
+    /**
+     * For a 4bpp NCGR image of 8x8 tiles laid out {@code tilesPerRow} per row (e.g. 4 for the 32-pixel wide
+     * Pokémon icons): how often each palette index (1-15) is drawn next to each other one (left, right, above
+     * or below); {@code [a][b]} counts pixels of index a next to a pixel of index b. Transparency (index 0) and
+     * pixels of the same index aren't counted. Returns null if the file isn't a 4bpp NCGR.
+     */
+    public static int[][] ncgr4bppNeighbors(byte[] ncgr, int tilesPerRow) {
+        if (ncgr4bppPixelCounts(ncgr) == null || tilesPerRow <= 0) {
+            return null;
+        }
+        int dataSize = readInt(ncgr, 0x28);
+        int dataOffset = 0x18 + readInt(ncgr, 0x2C);
+        int tiles = dataSize / 32;
+        int width = tilesPerRow * 8;
+        int height = (tiles + tilesPerRow - 1) / tilesPerRow * 8;
+        int[][] image = new int[height][width];
+        for (int t = 0; t < tiles; t++) {
+            int tx = (t % tilesPerRow) * 8, ty = (t / tilesPerRow) * 8;
+            for (int i = 0; i < 32; i++) {
+                int b = ncgr[dataOffset + t * 32 + i] & 0xFF;
+                image[ty + i / 4][tx + (i % 4) * 2] = b & 0xF;
+                image[ty + i / 4][tx + (i % 4) * 2 + 1] = b >> 4;
+            }
+        }
+        int[][] neighbors = new int[16][16];
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                if (image[y][x] == 0) {
+                    continue;
+                }
+                if (x + 1 < width) {
+                    countNeighbors(neighbors, image[y][x], image[y][x + 1]);
+                }
+                if (y + 1 < height) {
+                    countNeighbors(neighbors, image[y][x], image[y + 1][x]);
+                }
+            }
+        }
+        return neighbors;
     }
 
     /**
