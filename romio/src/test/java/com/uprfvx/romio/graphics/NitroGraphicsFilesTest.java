@@ -80,4 +80,27 @@ public class NitroGraphicsFilesTest {
         b[0x1C] = 4; // 8bpp: not handled
         assertNull(NitroGraphicsFiles.ncgr4bppPixelCounts(b));
     }
+
+    @Test
+    public void remapNcgr4bpp_ChangesIndexesOfBothNibbles() {
+        byte[] b = new byte[0x30 + 2];
+        putMagic(b, 0, "RGCN");
+        putMagic(b, 0x10, "RAHC");
+        putInt(b, 0x1C, 3);
+        putInt(b, 0x28, 2);
+        putInt(b, 0x2C, 0x18);
+        b[0x30] = 0x21;  // pixels 1, 2
+        b[0x31] = 0x0F;  // pixels 15, 0
+        int[] map = new int[16];
+        for (int i = 0; i < 16; i++) {
+            map[i] = i;
+        }
+        map[1] = 7;
+        map[2] = 9;
+        assertTrue(NitroGraphicsFiles.remapNcgr4bpp(b, map));
+        assertEquals((byte) 0x97, b[0x30]);
+        assertEquals((byte) 0x0F, b[0x31]);
+        assertFalse(NitroGraphicsFiles.remapNcgr4bpp(new byte[0x30], map));
+    }
+
 }

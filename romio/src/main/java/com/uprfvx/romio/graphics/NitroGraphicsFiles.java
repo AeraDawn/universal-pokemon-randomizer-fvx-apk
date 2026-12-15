@@ -102,6 +102,24 @@ public class NitroGraphicsFiles {
         return counts;
     }
 
+    /**
+     * Changes the palette indexes of the pixels of a 4bpp NCGR image in place: a pixel of index i gets
+     * index {@code map[i]}. Returns whether the file is a 4bpp NCGR (otherwise nothing is changed).
+     */
+    public static boolean remapNcgr4bpp(byte[] ncgr, int[] map) {
+        if (ncgr4bppPixelCounts(ncgr) == null || map.length != 16) {
+            return false;
+        }
+        int dataSize = readInt(ncgr, 0x28);
+        int dataOffset = 0x18 + readInt(ncgr, 0x2C);
+        for (int i = dataOffset; i < dataOffset + dataSize; i++) {
+            int low = map[ncgr[i] & 0xF] & 0xF;
+            int high = map[(ncgr[i] >> 4) & 0xF] & 0xF;
+            ncgr[i] = (byte) (low | high << 4);
+        }
+        return true;
+    }
+
     /** Whether the bytes at the offset are the magic, read backwards or forwards. */
     private static boolean hasMagic(byte[] data, int offset, String magic) {
         if (offset + 4 > data.length) {

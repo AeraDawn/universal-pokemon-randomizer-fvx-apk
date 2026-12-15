@@ -108,9 +108,12 @@ public class PaletteTransfer {
             double ratio = hsv[2] / oldHsv[2];
             v = ratio <= 1 ? v * ratio : v + (1 - v) * (1 - 1 / ratio);
         }
+        // Saturation follows the sprite's own difference only between clearly colorful colors: grays
+        // differ in tint (e.g. a slightly blue gray in battle, a pure gray overworld), and scaling by
+        // that would turn a new color back into gray.
         double s = newHsv[1];
-        if (oldHsv[1] > 0.05) {
-            s = s * Math.min(2, hsv[1] / oldHsv[1]);
+        if (oldHsv[1] > 0.25 && hsv[1] > 0.25) {
+            s = s * Math.max(0.6, Math.min(1.6, hsv[1] / oldHsv[1]));
         }
         double h = newHsv[0] % 360;
         if (h < 0) {
@@ -128,6 +131,38 @@ public class PaletteTransfer {
         double dg = a.getComp(1) - b.getComp(1);
         double db = a.getComp(2) - b.getComp(2);
         return Math.sqrt((2 + rMean / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rMean) / 256) * db * db);
+    }
+
+    /**
+     * A perceptual distance (CIELAB) with lightness counting {@code lightnessWeight} times as much as the
+     * color itself; for choosing replacement colors from a small set while keeping an image's shading.
+     */
+    public static double labDistance(Color a, Color b, double lightnessWeight) {
+        double[] la = toLab(a);
+        double[] lb = toLab(b);
+        double dl = (la[0] - lb[0]) * lightnessWeight;
+        double da = la[1] - lb[1];
+        double db = la[2] - lb[2];
+        return Math.sqrt(dl * dl + da * da + db * db);
+    }
+
+    /** CIELAB (D65) of an sRGB color. */
+    static double[] toLab(Color c) {
+        double r = linear(c.getComp(0)), g = linear(c.getComp(1)), b = linear(c.getComp(2));
+        double x = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047;
+        double y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        double z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883;
+        double fx = labF(x), fy = labF(y), fz = labF(z);
+        return new double[]{116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)};
+    }
+
+    private static double linear(int component) {
+        double v = component / 255.0;
+        return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    }
+
+    private static double labF(double t) {
+        return t > 216.0 / 24389 ? Math.cbrt(t) : (24389.0 / 27 * t + 16) / 116;
     }
 
     private static boolean isColorful(double[] hsv) {

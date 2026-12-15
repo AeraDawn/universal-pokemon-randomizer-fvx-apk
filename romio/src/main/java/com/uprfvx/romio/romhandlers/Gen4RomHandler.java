@@ -6031,8 +6031,11 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 	}
 
 	/**
-	 * HGSS: gives each Pokémon's box icon the shared icon palette closest to the colors it would have if
-	 * it followed its battle sprite's new palette.
+	 * HGSS: makes each Pokémon's box icon follow its battle sprite's new palette, as far as the icons'
+	 * shared palettes allow. The icon gets the shared palette with colors closest to the ones it should
+	 * now have, and its pixels are redrawn with the closest color of that palette. (Some icons are drawn
+	 * only with the gray/white/outline slots, which are the same in every shared palette, so choosing a
+	 * palette alone can't recolor them.) Pixels that already have the closest color are kept as they are.
 	 */
 	private void matchIconPalettes() throws IOException {
 		int table = findIconPaletteTable();
@@ -6044,6 +6047,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 		if (iconPalettes == null) {
 			return;
 		}
+		boolean iconsChanged = false;
 		for (Species pk : getSpeciesSet()) {
 			int iconIndex = pk.getNumber();
 			int file = Gen4Constants.pokemonIconsFirstFile + iconIndex;
@@ -6055,28 +6059,72 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 				continue;
 			}
 			int current = arm9[table + iconIndex] & 0xFF;
-			int[] pixelCounts = NitroGraphicsFiles.ncgr4bppPixelCounts(narc.files.get(file));
-			if (current > 2 || pixelCounts == null) {
+			byte[] icon = narc.files.get(file);
+			int[] pixelCounts = NitroGraphicsFiles.ncgr4bppPixelCounts(icon);
+			if (current >= iconPalettes.length || pixelCounts == null) {
 				continue;
 			}
-			// the colors the icon would ideally have now
+			// the colors the icon should have now
 			Palette ideal = PaletteTransfer.transfer(iconPalettes[current], oldReference, pk.getNormalPalette());
+
 			int best = current;
+			int[] bestMap = null;
 			double bestCost = Double.MAX_VALUE;
 			for (int candidate = 0; candidate < iconPalettes.length; candidate++) {
+				int[] map = closestIndexes(iconPalettes[candidate], ideal, pixelCounts);
 				double cost = 0;
 				for (int i = 1; i < 16; i++) {
-					cost += pixelCounts[i] * PaletteTransfer.distance(iconPalettes[candidate].get(i), ideal.get(i));
+					cost += pixelCounts[i] * iconColorDistance(iconPalettes[candidate].get(map[i]), ideal.get(i));
 				}
-				// ties keep the current palette
-				if (cost < bestCost - 1e-9 || (Math.abs(cost - bestCost) <= 1e-9 && candidate == current)) {
+				// on a tie, the current palette is kept
+				if (cost < bestCost - 1e-6 || (cost <= bestCost + 1e-6 && candidate == current)) {
 					bestCost = cost;
 					best = candidate;
+					bestMap = map;
 				}
 			}
 			arm9[table + iconIndex] = (byte) best;
+			boolean remapped = false;
+			for (int i = 0; i < 16; i++) {
+				remapped |= bestMap[i] != i;
+			}
+			if (remapped && NitroGraphicsFiles.remapNcgr4bpp(icon, bestMap)) {
+				iconsChanged = true;
+			}
+		}
+		if (iconsChanged) {
+			writeNARC(Gen4Constants.hgssPokemonIconsNARC, narc);
 		}
 	}
+
+	/** How far an icon color is from the ideal one; lightness counts double, to keep icons' shading. */
+	private static double iconColorDistance(Color color, Color ideal) {
+		return PaletteTransfer.labDistance(color, ideal, 2);
+	}
+
+	/**
+	 * For each icon palette index in use, the index of the palette color closest to the ideal color for it.
+	 * An index keeps itself if its own color is as close as any. Index 0 (transparency) always keeps itself.
+	 */
+	private static int[] closestIndexes(Palette palette, Palette ideal, int[] pixelCounts) {
+		int[] map = new int[16];
+		for (int i = 0; i < 16; i++) {
+			map[i] = i;
+			if (i == 0 || pixelCounts[i] == 0) {
+				continue;
+			}
+			double own = iconColorDistance(palette.get(i), ideal.get(i));
+			for (int j = 1; j < 16; j++) {
+				double d = iconColorDistance(palette.get(j), ideal.get(i));
+				if (d < own - 1e-6) {
+					own = d;
+					map[i] = j;
+				}
+			}
+		}
+		return map;
+	}
+
 
     protected Collection<Integer> getGraphicalFormePokes() {
         return Gen4Constants.getOtherPokemonGraphicsPalettes(romEntry.getRomType()).keySet();

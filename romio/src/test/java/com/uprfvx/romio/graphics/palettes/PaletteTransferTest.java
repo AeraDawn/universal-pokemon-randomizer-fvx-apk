@@ -63,4 +63,16 @@ public class PaletteTransferTest {
         assertEquals(-1, PaletteTransfer.closestSlot(orange, ref));
         assertEquals(orange, PaletteTransfer.transfer(orange, ref, newRef));
     }
+
+    @Test
+    public void grayFollowsSlightlyTintedGrayIntoAColor() {
+        // Rhyhorn in HeartGold: bluish grays in battle, pure grays in the overworld
+        Palette oldRef = new Palette(new int[]{0, 0x8b94a4, 0x5a6273, 0xc5cdd5});
+        Palette newRef = new Palette(new int[]{0, 0xd5a441, 0x9c6a20, 0xf6d583});
+        Color gray = new Color(0x8b8b8b);
+        Color out = PaletteTransfer.transfer(gray, oldRef, newRef);
+        double[] hsv = out.toHSV();
+        assertTrue(hsv[1] > 0.4, "became colorful: " + out);
+        assertTrue(hsv[0] > 25 && hsv[0] < 55, "gold hue: " + out);
+    }
 }
