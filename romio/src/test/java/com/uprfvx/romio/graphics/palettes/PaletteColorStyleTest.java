@@ -132,7 +132,7 @@ public class PaletteColorStyleTest {
     }
 
     @Test
-    public void avoidClashing_KeepsHuesCloseOrOpposite() {
+    public void avoidClashing_KeepsHuesClose() {
         Random random = new Random(77);
         for (PaletteColorStyle style : new PaletteColorStyle[]{PaletteColorStyle.NORMAL, PaletteColorStyle.PASTEL,
                 PaletteColorStyle.NEON}) {
@@ -146,7 +146,7 @@ public class PaletteColorStyleTest {
                         continue;
                     }
                     double d = Math.abs(PaletteColorStyle.hueDifference(mainHue, after.toHSV()[0]));
-                    assertTrue(d <= 35 + HUE_TOLERANCE || d >= 150 - HUE_TOLERANCE,
+                    assertTrue(d <= 40 + HUE_TOLERANCE,
                             style + " main " + main + ", " + c + " -> " + after + " is " + d + " degrees off");
                 }
             }

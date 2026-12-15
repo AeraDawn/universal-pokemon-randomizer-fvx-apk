@@ -389,6 +389,8 @@ public class Settings {
     private boolean pokemonPalettesShinyFromNormal;
     private PaletteColorStyle pokemonPalettesColorStyle = PaletteColorStyle.NORMAL;
     private boolean pokemonPalettesAvoidClashingColors;
+    private boolean pokemonPalettesIconsFollow;
+    private boolean pokemonPalettesOverworldFollow;
 
     public void writeToFileFormat(FileOutputStream out) throws IOException {
         byte[] settings = toStringWithoutVersion().getBytes(StandardCharsets.UTF_8);
@@ -551,8 +553,11 @@ public class Settings {
                 tmsMod == TMsMod.UNCHANGED, tmLevelUpMoveSanity, keepFieldMoveTMs,
                 tmsHmsCompatibilityMod == TMsHMsCompatibilityMod.FULL));
 
-        // 21 tms part 2
-        out.write(makeByteSelected(fullHMCompat, tmsFollowEvolutions, tutorFollowEvolutions));
+        // 21 tms part 2 (bits 0-2)
+        // + bits 6-7: Pokémon palettes: box icons / overworld sprites follow palettes (byte 55 has no bits left)
+        out.write(makeByteSelected(fullHMCompat, tmsFollowEvolutions, tutorFollowEvolutions)
+                | (pokemonPalettesIconsFollow ? 0x40 : 0)
+                | (pokemonPalettesOverworldFollow ? 0x80 : 0));
 
         // 22 tms good damaging
         out.write((tmsForceGoodDamaging ? 0x80 : 0) | tmsGoodDamagingPercent);
@@ -918,6 +923,8 @@ public class Settings {
         settings.setFullHMCompat(restoreState(data[21], 0));
         settings.setTmsFollowEvolutions(restoreState(data[21], 1));
         settings.setTutorFollowEvolutions(restoreState(data[21], 2));
+        settings.setPokemonPalettesIconsFollow(restoreState(data[21], 6));
+        settings.setPokemonPalettesOverworldFollow(restoreState(data[21], 7));
 
         settings.setTmsForceGoodDamaging(restoreState(data[22], 7));
         settings.setTmsGoodDamagingPercent(data[22] & 0x7F);
@@ -2935,6 +2942,24 @@ public class Settings {
 	public void setPokemonPalettesColorStyle(PaletteColorStyle pokemonPalettesColorStyle) {
 		this.pokemonPalettesColorStyle = pokemonPalettesColorStyle == null ? PaletteColorStyle.NORMAL
 				: pokemonPalettesColorStyle;
+	}
+
+	/** Whether Pokémon box icons get the shared icon palette closest to their new palettes. */
+	public boolean isPokemonPalettesIconsFollow() {
+		return pokemonPalettesIconsFollow;
+	}
+
+	public void setPokemonPalettesIconsFollow(boolean pokemonPalettesIconsFollow) {
+		this.pokemonPalettesIconsFollow = pokemonPalettesIconsFollow;
+	}
+
+	/** Whether Pokémon overworld (following) sprites are recolored to match their new palettes (HGSS). */
+	public boolean isPokemonPalettesOverworldFollow() {
+		return pokemonPalettesOverworldFollow;
+	}
+
+	public void setPokemonPalettesOverworldFollow(boolean pokemonPalettesOverworldFollow) {
+		this.pokemonPalettesOverworldFollow = pokemonPalettesOverworldFollow;
 	}
 
 	public boolean isPokemonPalettesAvoidClashingColors() {

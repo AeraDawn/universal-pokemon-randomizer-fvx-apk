@@ -801,6 +801,22 @@ public interface RomHandler {
 
     boolean pokemonPaletteSupportIsPartial();
 
+    /**
+     * Whether the Pokémon's box/menu icons can follow their (randomized) palettes. Icons share a few
+     * palettes, so each icon gets the shared palette closest to its Pokémon's new colors.
+     */
+    boolean hasPokemonIconPaletteSupport();
+
+    /** Whether the Pokémon's overworld (following) sprites can follow their (randomized) palettes. */
+    boolean hasPokemonOverworldPaletteSupport();
+
+    /**
+     * Sets which other sprites follow the Pokémon palettes when they are saved: box icons (see
+     * {@link #hasPokemonIconPaletteSupport()}) and overworld sprites (see
+     * {@link #hasPokemonOverworldPaletteSupport()}). Unsupported ones are ignored.
+     */
+    void setOtherSpritesFollowPokemonPalettes(boolean icons, boolean overworldSprites);
+
     boolean hasCustomPlayerGraphicsSupport();
 
     void setCustomPlayerGraphics(CustomPlayerGraphics customPlayerGraphics);

@@ -4406,6 +4406,28 @@
                           <toolTipText resource-bundle="com/uprfvx/random/gui/Bundle" key="GUI.ppalAvoidClashingColorsCheckBox.toolTipText"/>
                         </properties>
                       </component>
+                      <component id="c1a61" class="javax.swing.JCheckBox" binding="ppalIconsFollowCheckBox">
+                        <constraints>
+                          <grid row="8" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+                          <gridbag weightx="0.0" weighty="0.0"/>
+                        </constraints>
+                        <properties>
+                          <enabled value="false"/>
+                          <text resource-bundle="com/uprfvx/random/gui/Bundle" key="GUI.ppalIconsFollowCheckBox.text"/>
+                          <toolTipText resource-bundle="com/uprfvx/random/gui/Bundle" key="GUI.ppalIconsFollowCheckBox.toolTipText"/>
+                        </properties>
+                      </component>
+                      <component id="c1a62" class="javax.swing.JCheckBox" binding="ppalOverworldFollowCheckBox">
+                        <constraints>
+                          <grid row="9" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+                          <gridbag weightx="0.0" weighty="0.0"/>
+                        </constraints>
+                        <properties>
+                          <enabled value="false"/>
+                          <text resource-bundle="com/uprfvx/random/gui/Bundle" key="GUI.ppalOverworldFollowCheckBox.text"/>
+                          <toolTipText resource-bundle="com/uprfvx/random/gui/Bundle" key="GUI.ppalOverworldFollowCheckBox.toolTipText"/>
+                        </properties>
+                      </component>
                       <component id="75dcd" class="javax.swing.JLabel" binding="ppalNotExistLabel">
                         <constraints>
                           <grid row="0" column="1" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>

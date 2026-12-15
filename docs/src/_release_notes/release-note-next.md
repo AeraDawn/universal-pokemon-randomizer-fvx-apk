@@ -44,7 +44,7 @@ Download the Randomizer below by clicking on `UPR_FVX-[VERSION]-[OS].zip`. If yo
 
 ### Pokemon Palettes
 - (Gen 2-5) Added a Color Style for random palettes: Normal, Pastel, Neon or Monotones. Each Pokemon still gets random colors; Pastel softens them, Neon makes them vivid, and Monotones uses shades of one random hue per Pokemon (in different tones for each part of the sprite).
-- (Gen 2-5) Added "Avoid Clashing Colors" for random palettes (with every style but Monotones), which keeps each Pokemon's colors close to its main color's hue or opposite it.
+- (Gen 2-5) Added "Avoid Clashing Colors" for random palettes (with every style but Monotones), which keeps each Pokemon's other colors to hues close to its main color's, so they don't clash.
 
 ### Misc. Tweaks
 - (Gen 4+5) [The description of a misc. tweak addition or change here.]

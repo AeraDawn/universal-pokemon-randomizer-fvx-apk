@@ -115,7 +115,7 @@ the style changes their look:
   (darker, lighter, softer), so they stay apart.
 
 With every style except Monotones, **Avoid Clashing Colors** keeps each Pokemon's colors together: its other colors
-are kept close to the hue of its main color, or opposite it, never at an in-between hue that clashes.
+are kept to hues close to its main color's, so no two colors clash (e.g. no blue markings on an orange body).
 Whites, grays and outlines (e.g. eye whites) are never recolored by these options.
 
 ## Custom Player Graphics

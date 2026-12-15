@@ -452,6 +452,29 @@ public class Gen4Constants {
         return spriteID;
     }
 
+    /** How many overworld sprites a Species has (more than one for gender differences or formes). */
+    public static int getOverworldSpriteAmount(int species) {
+        return speciesToOverworldSpriteAmount.getOrDefault(species, 1);
+    }
+
+    /** HGSS: the overworld sprites (BTX0 textures with a normal and a shiny palette each). */
+    public static final String hgssOverworldSpritesNARC = "a/0/8/1";
+
+    /** HGSS: the Pokémon box/menu icons. File 0 holds their shared palettes; icons start at {@link #pokemonIconsFirstFile}. */
+    public static final String hgssPokemonIconsNARC = "a/0/2/0";
+
+    /** The first Pokémon icon file (for species 0, then by species number). */
+    public static final int pokemonIconsFirstFile = 7;
+
+    /** How many palettes the Pokémon icons share. */
+    public static final int pokemonIconPaletteCount = 3;
+
+    /**
+     * HGSS: the start of the arm9 table of which shared palette each icon uses (one byte per icon,
+     * species 0 to 23 here), used to find it.
+     */
+    public static final String hgssIconPaletteTablePrefix = "000101010000000002020101000102020000000201000002";
+
     private final static Map<Integer, Integer> speciesToOverworldSpriteAmount = initSpeciesToOverworldSpriteAmount();
 
     private static Map<Integer, Integer> initSpeciesToOverworldSpriteAmount() {

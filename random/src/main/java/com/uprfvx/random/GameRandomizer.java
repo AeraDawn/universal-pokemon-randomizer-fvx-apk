@@ -699,6 +699,9 @@ public class GameRandomizer {
     private void maybeRandomizePokemonPalettes() {
         if (settings.getPokemonPalettesMod() == Settings.PokemonPalettesMod.RANDOM) {
             paletteRandomizer.randomizePokemonPalettes();
+            // applied when the palettes are saved
+            romHandler.setOtherSpritesFollowPokemonPalettes(settings.isPokemonPalettesIconsFollow(),
+                    settings.isPokemonPalettesOverworldFollow());
         }
     }
 

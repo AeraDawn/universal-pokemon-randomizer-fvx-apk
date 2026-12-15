@@ -55,9 +55,12 @@ public enum PaletteColorStyle {
     /** {@link #NEON} is fully applied from this much saturation above neutral. */
     private static final double NEON_FADE_IN = 0.25;
 
-    /** When avoiding clashing colors: hue differences allowed around the main color, and around its complement. */
-    private static final double ANALOGOUS_RANGE = 35;
-    private static final double COMPLEMENTARY_RANGE = 30;
+    /**
+     * When avoiding clashing colors: how far (in degrees) other colors' hues may be from the main color's.
+     * Opposite (complementary) hues aren't allowed: with the strong shading of Pokémon sprites, e.g. a tan
+     * body with a navy pattern looks harsh rather than balanced.
+     */
+    private static final double ANALOGOUS_RANGE = 40;
 
     /**
      * {@link #MONOTONE}: the tone of each part of a sprite, as {brightness change, saturation factor}.
@@ -121,7 +124,7 @@ public enum PaletteColorStyle {
 
     /**
      * Returns the color with its hue fitted to the main color: the main color's hue for {@link #MONOTONE},
-     * otherwise, if avoiding clashing colors, a hue close to the main color's or opposite it. Neutral
+     * otherwise, if avoiding clashing colors, a hue close to the main color's. Neutral
      * colors, colors that already fit, and all colors when the main color is neutral, are returned
      * unchanged (as new Color objects).
      */
@@ -145,15 +148,11 @@ public enum PaletteColorStyle {
             }
             newHue = mainHue;
         } else {
-            double distance = Math.abs(d);
-            if (distance <= ANALOGOUS_RANGE || distance >= 180 - COMPLEMENTARY_RANGE) {
+            if (Math.abs(d) <= ANALOGOUS_RANGE) {
                 return new Color(color);
             }
-            // in the clashing range in between: move to the nearer allowed hue
-            double toAnalogous = distance - ANALOGOUS_RANGE;
-            double toComplementary = (180 - COMPLEMENTARY_RANGE) - distance;
-            double newDistance = toAnalogous <= toComplementary ? ANALOGOUS_RANGE : 180 - COMPLEMENTARY_RANGE;
-            newHue = mainHue + Math.signum(d) * newDistance;
+            // too far from the main color: move to the nearest allowed hue
+            newHue = mainHue + Math.signum(d) * ANALOGOUS_RANGE;
         }
         return fromHSV(newHue, hsv[1], hsv[2]);
     }

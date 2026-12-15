@@ -1002,6 +1002,21 @@ public abstract class AbstractRomHandler implements RomHandler {
     }
 
     @Override
+    public boolean hasPokemonIconPaletteSupport() {
+        return false;
+    }
+
+    @Override
+    public boolean hasPokemonOverworldPaletteSupport() {
+        return false;
+    }
+
+    @Override
+    public void setOtherSpritesFollowPokemonPalettes(boolean icons, boolean overworldSprites) {
+        // not supported by default
+    }
+
+    @Override
     public boolean hasCustomPlayerGraphicsSupport() {
         return false;
     }

@@ -1,0 +1,123 @@
+package com.uprfvx.romio.graphics;
+
+/*----------------------------------------------------------------------------*/
+/*--  Part of "Universal Pokemon Randomizer" by Dabomstew                   --*/
+/*--  Pokemon and any associated names and the like are                     --*/
+/*--  trademark and (C) Nintendo 1996-2012.                                 --*/
+/*--                                                                        --*/
+/*--  The custom code written here is licensed under the terms of the GPL:  --*/
+/*--                                                                        --*/
+/*--  This program is free software: you can redistribute it and/or modify  --*/
+/*--  it under the terms of the GNU General Public License as published by  --*/
+/*--  the Free Software Foundation, either version 3 of the License, or     --*/
+/*--  (at your option) any later version.                                   --*/
+/*--                                                                        --*/
+/*--  This program is distributed in the hope that it will be useful,       --*/
+/*--  but WITHOUT ANY WARRANTY; without even the implied warranty of        --*/
+/*--  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the          --*/
+/*--  GNU General Public License for more details.                          --*/
+/*--                                                                        --*/
+/*--  You should have received a copy of the GNU General Public License     --*/
+/*--  along with this program. If not, see <http://www.gnu.org/licenses/>.  --*/
+/*----------------------------------------------------------------------------*/
+
+import com.uprfvx.romio.graphics.palettes.Palette;
+
+import java.util.Arrays;
+
+/**
+ * Reads the parts of Nintendo DS ("Nitro") graphics files needed to recolor sprites: palettes in
+ * BTX0 textures (e.g. HGSS overworld sprites) and NCLR palette files, and pixel use in NCGR images.
+ * Every method checks the file's structure, and returns null/-1 for files that don't look as expected,
+ * so callers can leave those alone.
+ */
+public class NitroGraphicsFiles {
+
+    private NitroGraphicsFiles() {
+    }
+
+    /**
+     * Returns the offset in a BTX0 file of its palette data, if it holds the expected number of
+     * 16-color palettes (one after another from that offset), otherwise -1.
+     */
+    public static int btx0PaletteDataOffset(byte[] btx, int expectedPalettes) {
+        if (btx == null || btx.length < 0x14 || !hasMagic(btx, 0, "BTX0")) {
+            return -1;
+        }
+        int tex0 = readInt(btx, 0x10);
+        if (tex0 < 0 || tex0 + 0x3C > btx.length || !hasMagic(btx, tex0, "TEX0")) {
+            return -1;
+        }
+        int paletteDataSize = readInt(btx, tex0 + 0x30) << 3;
+        int paletteInfo = tex0 + readInt(btx, tex0 + 0x34);
+        int paletteData = tex0 + readInt(btx, tex0 + 0x38);
+        if (paletteDataSize != expectedPalettes * 32 || paletteData < 0 || paletteData + paletteDataSize > btx.length
+                || paletteInfo < 0 || paletteInfo + 2 > btx.length) {
+            return -1;
+        }
+        // the palette dictionary: one entry per palette
+        int paletteCount = btx[paletteInfo + 1] & 0xFF;
+        if (paletteCount != expectedPalettes) {
+            return -1;
+        }
+        return paletteData;
+    }
+
+    /** Reads the first {@code count} 16-color palettes of an NCLR file, or returns null if it isn't one. */
+    public static Palette[] readNCLRPalettes(byte[] nclr, int count) {
+        if (nclr == null || nclr.length < 0x28 || !hasMagic(nclr, 0, "RLCN") || !hasMagic(nclr, 0x10, "TTLP")) {
+            return null;
+        }
+        int dataOffset = 0x18 + readInt(nclr, 0x18 + 0x0C);
+        if (dataOffset + count * 32 > nclr.length) {
+            return null;
+        }
+        Palette[] palettes = new Palette[count];
+        for (int p = 0; p < count; p++) {
+            int start = dataOffset + p * 32;
+            palettes[p] = new Palette(Arrays.copyOfRange(nclr, start, start + 32));
+        }
+        return palettes;
+    }
+
+    /**
+     * Counts how many pixels of a 4bpp NCGR image use each of the 16 palette indexes, or returns null
+     * if it isn't a 4bpp NCGR file.
+     */
+    public static int[] ncgr4bppPixelCounts(byte[] ncgr) {
+        if (ncgr == null || ncgr.length < 0x30 || !hasMagic(ncgr, 0, "RGCN") || !hasMagic(ncgr, 0x10, "RAHC")) {
+            return null;
+        }
+        int bitDepth = readInt(ncgr, 0x1C);
+        int dataSize = readInt(ncgr, 0x28);
+        int dataOffset = 0x18 + readInt(ncgr, 0x2C);
+        if (bitDepth != 3 || dataSize <= 0 || dataOffset + dataSize > ncgr.length) {
+            return null;
+        }
+        int[] counts = new int[16];
+        for (int i = dataOffset; i < dataOffset + dataSize; i++) {
+            counts[ncgr[i] & 0xF]++;
+            counts[(ncgr[i] >> 4) & 0xF]++;
+        }
+        return counts;
+    }
+
+    /** Whether the bytes at the offset are the magic, read backwards or forwards. */
+    private static boolean hasMagic(byte[] data, int offset, String magic) {
+        if (offset + 4 > data.length) {
+            return false;
+        }
+        for (int i = 0; i < 4; i++) {
+            if (data[offset + i] != magic.charAt(i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static int readInt(byte[] data, int offset) {
+        return (data[offset] & 0xFF) | (data[offset + 1] & 0xFF) << 8 | (data[offset + 2] & 0xFF) << 16
+                | (data[offset + 3] & 0xFF) << 24;
+    }
+
+}

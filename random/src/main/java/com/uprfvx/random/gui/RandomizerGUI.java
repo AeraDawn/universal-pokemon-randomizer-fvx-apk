@@ -327,6 +327,8 @@ public class RandomizerGUI {
     private JLabel ppalColorStyleLabel;
     private JComboBox<String> ppalColorStyleComboBox;
     private JCheckBox ppalAvoidClashingColorsCheckBox;
+    private JCheckBox ppalIconsFollowCheckBox;
+    private JCheckBox ppalOverworldFollowCheckBox;
     private JPanel graphicsPanel;
     private JLabel ppalNotExistLabel;
     private JLabel ppalPartiallyImplementedLabel;
@@ -2041,6 +2043,8 @@ public class RandomizerGUI {
         ppalShinyFromNormalCheckBox.setSelected(settings.isPokemonPalettesShinyFromNormal());
         ppalColorStyleComboBox.setSelectedIndex(settings.getPokemonPalettesColorStyle().ordinal());
         ppalAvoidClashingColorsCheckBox.setSelected(settings.isPokemonPalettesAvoidClashingColors());
+        ppalIconsFollowCheckBox.setSelected(settings.isPokemonPalettesIconsFollow());
+        ppalOverworldFollowCheckBox.setSelected(settings.isPokemonPalettesOverworldFollow());
 
         int mtsSelected = settings.getCurrentMiscTweaks();
         int mtCount = MiscTweak.allTweaks.size();
@@ -2292,6 +2296,10 @@ public class RandomizerGUI {
         settings.setPokemonPalettesColorStyle(PaletteColorStyle.fromOrdinal(ppalColorStyleComboBox.getSelectedIndex()));
         settings.setPokemonPalettesAvoidClashingColors(ppalAvoidClashingColorsCheckBox.isSelected()
                 && ppalAvoidClashingColorsCheckBox.isVisible());
+        settings.setPokemonPalettesIconsFollow(ppalIconsFollowCheckBox.isSelected()
+                && ppalIconsFollowCheckBox.isVisible());
+        settings.setPokemonPalettesOverworldFollow(ppalOverworldFollowCheckBox.isSelected()
+                && ppalOverworldFollowCheckBox.isVisible());
 
         int currentMiscTweaks = 0;
         int mtCount = MiscTweak.allTweaks.size();
@@ -2594,6 +2602,7 @@ public class RandomizerGUI {
 
         setInitialButtonState(ppalUnchangedRadioButton, ppalRandomRadioButton, ppalFollowTypesCheckBox,
                 ppalFollowEvolutionsCheckBox, ppalShinyFromNormalCheckBox, ppalAvoidClashingColorsCheckBox,
+                ppalIconsFollowCheckBox, ppalOverworldFollowCheckBox,
                         cpgUnchangedRadioButton, cpgCustomRadioButton);
         cpgSelection.setInitialState();
 
@@ -3137,6 +3146,10 @@ public class RandomizerGUI {
             ppalColorStyleComboBox.setEnabled(false);
             ppalAvoidClashingColorsCheckBox.setVisible(ppalColorStyleSupport);
             ppalAvoidClashingColorsCheckBox.setEnabled(false);
+            ppalIconsFollowCheckBox.setVisible(ppalSupport && romHandler.hasPokemonIconPaletteSupport());
+            ppalIconsFollowCheckBox.setEnabled(false);
+            ppalOverworldFollowCheckBox.setVisible(ppalSupport && romHandler.hasPokemonOverworldPaletteSupport());
+            ppalOverworldFollowCheckBox.setEnabled(false);
 
             boolean cpgSupport = romHandler.hasCustomPlayerGraphicsSupport();
             cpgNotExistLabel.setVisible(!cpgSupport);
@@ -3861,11 +3874,12 @@ public class RandomizerGUI {
                 && ppalRandomRadioButton.isEnabled()) {
             enableButtons(ppalFollowTypesCheckBox, ppalFollowEvolutionsCheckBox,
                     ppalShinyFromNormalCheckBox);
+            enableButtonsIfVisible(ppalIconsFollowCheckBox, ppalOverworldFollowCheckBox);
             ppalColorStyleLabel.setEnabled(ppalColorStyleComboBox.isVisible());
             ppalColorStyleComboBox.setEnabled(ppalColorStyleComboBox.isVisible());
         } else {
             disableAndDeselectButtons(ppalFollowTypesCheckBox, ppalFollowEvolutionsCheckBox,
-                    ppalShinyFromNormalCheckBox);
+                    ppalShinyFromNormalCheckBox, ppalIconsFollowCheckBox, ppalOverworldFollowCheckBox);
             ppalColorStyleLabel.setEnabled(false);
             ppalColorStyleComboBox.setEnabled(false);
             // (only when needed: Swing fires an action event even when selecting the selected item)

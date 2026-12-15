@@ -33,6 +33,9 @@ import com.uprfvx.romio.gamedata.*;
 import com.uprfvx.romio.gamedata.basestats.BaseStats;
 import com.uprfvx.romio.gamedata.basestats.ShedinjaBaseStats;
 import com.uprfvx.romio.graphics.palettes.Palette;
+import com.uprfvx.romio.graphics.palettes.PaletteTransfer;
+import com.uprfvx.romio.graphics.NitroGraphicsFiles;
+import com.uprfvx.romio.graphics.palettes.Color;
 import com.uprfvx.romio.newnds.NARCArchive;
 import com.uprfvx.romio.romhandlers.romentries.DSStaticPokemon;
 import com.uprfvx.romio.romhandlers.romentries.Gen4RomEntry;
@@ -5896,6 +5899,9 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 					pk.setNormalPalette(readPalette(pokeGraphicsNARC, pk.getNumber() * 6 + 4));
 					pk.setShinyPalette(readPalette(pokeGraphicsNARC, pk.getNumber() * 6 + 5));
 				}
+				// kept, so other sprites (icons, overworld) can follow changes to them
+				originalNormalPalettes.put(pk, new Palette(pk.getNormalPalette()));
+				originalShinyPalettes.put(pk, new Palette(pk.getShinyPalette()));
 			}
 
 		} catch (IOException e) {
@@ -5922,8 +5928,153 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 			writeNARC(pokeGraphicsNARCPath, pokeGraphicsNARC);
             writeNARC(formeGraphicsNARCPath, formeGraphicsNARC);
 
+			if (overworldSpritesFollowPalettes && hasPokemonOverworldPaletteSupport()) {
+				recolorOverworldSprites();
+			}
+			if (iconsFollowPalettes && hasPokemonIconPaletteSupport()) {
+				matchIconPalettes();
+			}
+
 		} catch (IOException e) {
 			throw new RomIOException(e);
+		}
+	}
+
+	private final Map<Species, Palette> originalNormalPalettes = new IdentityHashMap<>();
+	private final Map<Species, Palette> originalShinyPalettes = new IdentityHashMap<>();
+	private boolean iconsFollowPalettes;
+	private boolean overworldSpritesFollowPalettes;
+
+	@Override
+	public boolean hasPokemonOverworldPaletteSupport() {
+		return romEntry.getRomType() == Gen4Constants.Type_HGSS;
+	}
+
+	@Override
+	public boolean hasPokemonIconPaletteSupport() {
+		// TODO: DPPt have the same kind of icon palettes, but their files and tables are not verified yet
+		return romEntry.getRomType() == Gen4Constants.Type_HGSS && findIconPaletteTable() >= 0;
+	}
+
+	@Override
+	public void setOtherSpritesFollowPokemonPalettes(boolean icons, boolean overworldSprites) {
+		this.iconsFollowPalettes = icons;
+		this.overworldSpritesFollowPalettes = overworldSprites;
+	}
+
+	/** The Species with a forme number of the given base species, or the base species itself. */
+	private Species formeOrBase(Species base, int formeNumber) {
+		if (formeNumber > 0) {
+			for (Species pk : getSpeciesSetInclFormes()) {
+				if (pk.getBaseForme() == base && pk.getFormeNumber() == formeNumber) {
+					return pk;
+				}
+			}
+		}
+		return base;
+	}
+
+	/**
+	 * HGSS: recolors each Pokémon's overworld (following) sprites like its battle sprite palettes were
+	 * changed, normal and shiny. Sprites of formes follow their forme's palettes; gender variants follow
+	 * the species'. Files that don't look as expected are left as they are.
+	 */
+	private void recolorOverworldSprites() throws IOException {
+		NARCArchive narc = readNARC(Gen4Constants.hgssOverworldSpritesNARC);
+		for (Species base : getSpeciesSet()) {
+			int first = Gen4Constants.getOverworldSpriteIDOfSpecies(base.getNumber());
+			int count = Gen4Constants.getOverworldSpriteAmount(base.getNumber());
+			for (int k = 0; k < count; k++) {
+				int file = first + k;
+				if (file >= narc.files.size()) {
+					continue;
+				}
+				// gender variants are not formes; formeOrBase gives the species for them
+				Species pk = formeOrBase(base, k);
+				Palette oldNormal = originalNormalPalettes.get(pk);
+				Palette oldShiny = originalShinyPalettes.get(pk);
+				if (oldNormal == null || oldShiny == null) {
+					continue;
+				}
+				byte[] btx = narc.files.get(file);
+				int paletteData = NitroGraphicsFiles.btx0PaletteDataOffset(btx, 2);
+				if (paletteData < 0) {
+					continue;
+				}
+				recolorPaletteInPlace(btx, paletteData, oldNormal, pk.getNormalPalette());
+				recolorPaletteInPlace(btx, paletteData + 32, oldShiny, pk.getShinyPalette());
+			}
+		}
+		writeNARC(Gen4Constants.hgssOverworldSpritesNARC, narc);
+	}
+
+	/** Recolors the 16-color DS palette at the offset like the reference palette changed. Only changed colors are written. */
+	private static void recolorPaletteInPlace(byte[] data, int offset, Palette oldReference, Palette newReference) {
+		if (oldReference.equals(newReference)) {
+			return;
+		}
+		Palette palette = new Palette(Arrays.copyOfRange(data, offset, offset + 32));
+		for (int i = 1; i < 16; i++) {
+			Color old = palette.get(i);
+			Color recolored = PaletteTransfer.transfer(old, oldReference, newReference);
+			if (!recolored.equals(old)) {
+				byte[] bytes = recolored.toBytes();
+				data[offset + i * 2] = bytes[0];
+				data[offset + i * 2 + 1] = bytes[1];
+			}
+		}
+	}
+
+	/** The offset of the table in arm9 of which icon palette (0-2) each Pokémon icon uses, or a negative number. */
+	private int findIconPaletteTable() {
+		return find(arm9, Gen4Constants.hgssIconPaletteTablePrefix);
+	}
+
+	/**
+	 * HGSS: gives each Pokémon's box icon the shared icon palette closest to the colors it would have if
+	 * it followed its battle sprite's new palette.
+	 */
+	private void matchIconPalettes() throws IOException {
+		int table = findIconPaletteTable();
+		if (table < 0) {
+			return;
+		}
+		NARCArchive narc = readNARC(Gen4Constants.hgssPokemonIconsNARC);
+		Palette[] iconPalettes = NitroGraphicsFiles.readNCLRPalettes(narc.files.get(0), Gen4Constants.pokemonIconPaletteCount);
+		if (iconPalettes == null) {
+			return;
+		}
+		for (Species pk : getSpeciesSet()) {
+			int iconIndex = pk.getNumber();
+			int file = Gen4Constants.pokemonIconsFirstFile + iconIndex;
+			if (file >= narc.files.size()) {
+				continue;
+			}
+			Palette oldReference = originalNormalPalettes.get(pk);
+			if (oldReference == null || oldReference.equals(pk.getNormalPalette())) {
+				continue;
+			}
+			int current = arm9[table + iconIndex] & 0xFF;
+			int[] pixelCounts = NitroGraphicsFiles.ncgr4bppPixelCounts(narc.files.get(file));
+			if (current > 2 || pixelCounts == null) {
+				continue;
+			}
+			// the colors the icon would ideally have now
+			Palette ideal = PaletteTransfer.transfer(iconPalettes[current], oldReference, pk.getNormalPalette());
+			int best = current;
+			double bestCost = Double.MAX_VALUE;
+			for (int candidate = 0; candidate < iconPalettes.length; candidate++) {
+				double cost = 0;
+				for (int i = 1; i < 16; i++) {
+					cost += pixelCounts[i] * PaletteTransfer.distance(iconPalettes[candidate].get(i), ideal.get(i));
+				}
+				// ties keep the current palette
+				if (cost < bestCost - 1e-9 || (Math.abs(cost - bestCost) <= 1e-9 && candidate == current)) {
+					bestCost = cost;
+					best = candidate;
+				}
+			}
+			arm9[table + iconIndex] = (byte) best;
 		}
 	}
 
